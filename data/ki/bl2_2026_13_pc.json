@@ -250,43 +250,41 @@
  "83715": {
   "infos": [
    {
-    "team": "gast",
-    "art": "sonstiges",
-    "text": "Bei Energie Cottbus wachsen die Sorgen in der Abwehr weiter, was Trainer Wollitz kritisiert.",
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Trainer Petrik Sander trifft auf seinen Ex-Verein Energie Cottbus, was als Wiedersehen mit der alten Liebe beschrieben wird.",
     "quellen": [
      {
-      "titel": "Energie Cottbus gegen 1. FC Magdeburg: Sorgen in der FCE-Abwehr wachsen weiter - Lausitzer Rundschau",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQUW1hRENhVDYxek1RdEZ5Q1J0UktJZUhTbS1tX2JHYXJCT3VLQ0FJMnNjTlE5dmRNel8tbUhlZmZmQnlodjBjYzctdVpvY19NWkJPdnpNTnNMZjlkWUF2VEFJeHdCcnVYbGhNNm15ZjJXd0dZMGo0SkJMZVdNV0xfNDNhMVNqdHA1cHVNTHBPa2pnQ0ZVaHZHQ2Y0STdERV9DelcxT1FGc2pPWXFORU9SUTZqNjRkcEc1WmM2c1FDT1BOTmtlSDQ0MU9sVQ?oc=5",
-      "quelle": "Lausitzer Rundschau"
+      "titel": "\"Nicht vergessen\" und doch weit weg – Sanders Wiedersehen mit der alten Liebe - MDR.de",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUTVvem90Q1JpakQyOWJqMG51OEpHbGwtYXprR2l1UDg5VkhQUWhTZjZpd3F5YzRwa0I4M25iMU9uZnluZkJIcjJRRnNKVm13UlpEVjNpRWVicmVhRXpRT0VQYVVSd2V3Njl3cE9ZdHV5aDJPdThHT1hNcHZTTWQ2UHlYWC1ldTVfREdjcmlmeXM5bERSUEladHM3bzF3dVdyR2YxOE93clZhdTRCQ3N4Vl91eERoNVdxekdGUmdxbw?oc=5",
+      "quelle": "MDR.de"
      },
+     {
+      "titel": "Magdeburgs Trainer Petrik Sander gegen seine alte Lieber Energie Cottbus - MDR.de",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNTmlGNUJDVk5pblo0dnlkQ3hDSmVMOGNXWVdlbWtDLVNSc3VDbExKUkFyaFBtM0c3VDBySE5fYkJoRXF2ZVBiZFhWTlc4N1MySktPS0VFMXJEQUVGWmtCYWZBTF9rVXJ1R2RTakZiVjc2WW5NbkhhOWFZaHkxc0g2N2F6YzlWN3FlcG54ZW53Q3huOGN3S1gyaVpyWGc3WFZDME8zNTVDc2N2d083d0ZiUXhxQmxWQ3M?oc=5",
+      "quelle": "MDR.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "sonstiges",
+    "text": "Energie Cottbus reist mit Abwehrsorgen an und befindet sich in einer Phase, in der die 'Joker' verschwunden sind und das Team auf Platz 17 steht.",
+    "quellen": [
      {
       "titel": "Kritik von Wollitz: Cottbus kommt mit Abwehrsorgen nach Magdeburg - Magdeburg Blau-Weiß",
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPX3FNdTF1dUlNRERERnhhTGVjT0hVbHRnZFdkVHJWbzNxbzlMNDRfWVBnUEVWYzZWRlJITWxnY1ozamdpbTJHZ3JZMzNFVzZReVhLWHhhYkFBZm5uSU0zWXdTSVNzM1R0TnVoSVBiWXNaMHllUGQzUzUxWmg5M1JYT1lhaVBuMGJXanVaSDdHb2hzT1ZZYXo0bmZTN3o?oc=5",
       "quelle": "Magdeburg Blau-Weiß"
-     }
-    ]
-   },
-   {
-    "team": "gast",
-    "art": "stimmung",
-    "text": "Energie Cottbus befindet sich in einer Krise, da die Wohlfühloase auf Platz 17 nicht mehr stimmt.",
-    "quellen": [
+     },
      {
       "titel": "Aus der Wohlfühloase auf Platz 17: Was bei Energie Cottbus nicht mehr stimmt - Berliner Zeitung",
       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVHJqUDJITWlkTE0ya0EyVkNjMDdpaFp5MExqc0NPOVNuWGdKbzgzYU1YdDNudzcyM1g5bkhaREM1OEEwVUp4U2dlUHQ1bDg2aGJVbnk1QTB4cFJ4cFVHQkpTVFpuaXZYenpuSDlJb2Y0Y3FXRUkzNEdiem4yT2JtQkpuQ0tCUVpXaGJqSFVPMk81NEoxVGpXYndKVlhINXV5ZkVpV3ZXbkJfY3RmeG9ia1dn?oc=5",
       "quelle": "Berliner Zeitung"
-     }
-    ]
-   },
-   {
-    "team": "heim",
-    "art": "stimmung",
-    "text": "Der 1. FC Magdeburg erwartet eine mentale Herausforderung im Ost-Duell.",
-    "quellen": [
+     },
      {
-      "titel": "FCK erwartet in Magdeburg mentale Herausforderung - SWR",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9DYmJOWVNndHlzX25GcGI2d21UMzQ3U21obm5VMVotd1RWOWVxSTJDZWg5TW9yc0J5TEs4UGd4WHpxeUo5aDFRbV9mbG9BaEJpWU9adk1vcF9FUTVBRE40dmpsb3lzNG5UT0FzakRRTQ?oc=5",
-      "quelle": "SWR"
+      "titel": "Energie Cottbus 2. Liga: Die Joker sind verschwunden - das sind die Gründe - Lausitzer Rundschau",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPVERPd3pKUk5naWxCQTdRU3ZIQm5tcWFJVEpOVEtIYzRpdHRPNUhrOF9iTG1yZklYUENYODBoaFJQZjNWc21CLWJ0VGJUZjlnVGJkU2RFSUhsNEs5ZlpoZWQtYmxYWXhPZGxLSUh6WU91cm9VTTM2U3hlNEl5U3ZOUFhrT0F2eFFPaGNFdHgxcWkxQ0ZNN1dTUWlYRWhIOUduQkhUeDhYZ0dFRlJiLWQwV3FERTZqQk9UNkMwc2JtOUxoLURO?oc=5",
+      "quelle": "Lausitzer Rundschau"
      }
     ]
    }
@@ -300,16 +298,16 @@
    0.21,
    0.21
   ],
-  "vorschau": "Der 1. FC Magdeburg hat die besseren Karten im Ost-Duell, da Energie Cottbus mit wachsenden Abwehrsorgen und einer allgemeinen Krise kämpft. Das Modell prognostiziert einen Heimsieg.",
+  "vorschau": "Der 1. FC Magdeburg empfängt Energie Cottbus in einem Spiel, das für Trainer Petrik Sander eine besondere Bedeutung hat, da er auf seinen Ex-Verein trifft. Cottbus kämpft mit Abwehrproblemen und einem Verlust an spielerischer Breite, was den Gast unter Druck setzen dürfte. Die Hausherren gehen als Favorit in die Partie.",
   "anbieter": "Ollama",
-  "stand": "2026-11-28T11:19+00:00"
+  "stand": "2026-11-29T09:05+00:00"
  },
  "83717": {
   "infos": [
    {
     "team": "heim",
     "art": "verletzung",
-    "text": "Eintracht Braunschweig hat ein Muskel-Drama mit bitteren Ausfällen vor dem Spiel gegen Wolfsburg.",
+    "text": "Eintracht Braunschweig muss vor dem Spiel gegen Wolfsburg auf mehrere Spieler wegen Muskelproblemen verzichten.",
     "quellen": [
      {
       "titel": "Muskel-Drama bei Eintracht Braunschweig: Bittere Ausfälle vor Wolfsburg - News38",
@@ -319,38 +317,31 @@
     ]
    },
    {
-    "team": "heim",
-    "art": "stimmung",
-    "text": "Eintracht Braunschweig hatte eine schwarze Serie, die so alt war wie der Trainer, was die Stimmung beeinflusst.",
+    "team": "gast",
+    "art": "verletzung",
+    "text": "VfL Wolfsburg muss auf den Leistungsträger Shiogai verzichten, der eine schwere Muskelverletzung erlitten hat.",
     "quellen": [
      {
-      "titel": "Eine schwarze Serie, die so alt war wie der Trainer: So motivierte Kornetka das Eintracht-Braunschweig-Team in Nürnberg - WAZ-ONLINE.de",
-      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQZ3Jfak55VnFJcDhJckZKeXVaQzltQUZ3LVg4dmZ5R1dDWGhZMURQcFpWOEU0dHVrTWdFR2Nwc1d5VUR5cllWN2xBUjliM2hXQm5ZTEtTclpfXzQ4MGlmbTU3UjNDQ25mSlJZOTBIM0FJU29RVEVyUVB0Wi1vc015ZEhUQTEzOTJvSjM2b2c1SlpKNl94RXBFODJTd3lNajV0UVJsMHNDbWRNQkE4dmFIU3BNTXBabGRIVmx3NFA4eGY5eU1zNjJWWWM4cldUdUtuNXh6MVJ4VF96ZDFJb0R2LW1Ia2JkeGxsVWVuTlRITVk0Vi1zM1Z5RlUwWTlSdkw1RUtF0gGfAkFVX3lxTE1rU1FiTlEtbVJiVEdFRUVWMlVWVE1YaDJDMHlLQmwxOEMxS3VidzllME1EZVIyVmhfenc2bERmdThpeDVubkp3RnQyU0poYmNJUFIzbjJud3V2azBoNTQ4NXlfaE45WWx4NUpUeXdRWWJMOWFTWUFCcGwxb1BCSVVxempqcjdXQ0FpQ2dyYVdra005ZnFwRV9tbkp4emhLQTlxOE9EUFBfUHZMN213WDZOQnhGV1l6ZW5BUTZ5N0dvSmNwMkhSeHpZNmwtOFptNEJmYVFaSTRyWHlORUtTRHhLVVNZZGtod0RlejhqX3czYkd1MEt5VGpCM0xNTlNQbHFKcUk2NlRPVEJ6REJQNzdCc1ZkeXhuSUZRdVFSZzFZ?oc=5",
-      "quelle": "WAZ-ONLINE.de"
+      "titel": "VfL Wolfsburg will mit Breite an die Spitze - Große Sorgen um Shiogai - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOY3F6M3NrY24zczFraDJ3aUhEMkRiVEU0Mm05NVl2c09ZY0ZVNjZaMVl3dGRIR2JxcVM1TUV4bHlGX2QwMHI3WEZVV3FWVUVtYWFSNHNRSVYwbERUZHJwX1BnNVRZUW80Q19ZTWhNejdQN01IOXNiNVQ5UnYtdW5jLXR2ZTRtLVY3Vndnb0NWLVZSZXJFeEI1SHpzcW9kQTVsbzhDVA?oc=5",
+      "quelle": "Kicker"
+     },
+     {
+      "titel": "\"Schwere Muskelverletzung\": Wolfsburg muss auf Leistungsträger verzichten - fussballdaten.de",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNOWw0RS12RFpHWTdndHA0Vk1Dc0ROWXVDekg2d1NXdHVzUVRaaHU2b1ZWOU0ybWt0TnNzdGkwUHZmWEd1YmpYQW9KSkZkZko1UVoxanVQejRUSVVXMnlaNXZSMGhub1ktbVFfZFVLVEUtd3pFTlg2WGJfemJ1YmxLVFlYNzQtaEdLVnhpNmU4VThWbWhuamF1QkVfaWhmR3JQc1lBZw?oc=5",
+      "quelle": "fussballdaten.de"
      }
     ]
    },
    {
     "team": "gast",
-    "art": "sonstiges",
-    "text": "Der neue Co-Trainer von VfL Wolfsburg ist erst in Braunschweig erstmals dabei.",
+    "art": "trainer",
+    "text": "Der neue Co-Trainer des VfL Wolfsburg ist erst in Braunschweig erstmals im Kader dabei.",
     "quellen": [
      {
       "titel": "VfL Wolfsburg: Warum der neue Co-Trainer erst in Braunschweig erstmals dabei ist - WAZ-ONLINE.de",
       "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOSTMwWlpOQlBsQmhvSWVyR0xWWVdxVHF3MGZQT1RNVlZHZFE0eTViVUU5OHppLTNWTnFnXzM1c09tdndzLWlya3JRWm9qMXliUVRvNGxWdEV4aTdaRHhCemUxM2FHVXVMNTdnLTIxWXFrM3JNYWNadXQ1TzhsTU53ZFg2ZDVNbHdQR1lQUGpvaE5XYjQ3R19PSUJCcVJINDJoRTcwV09yVTBwNmdXMWlsWDJzaGVGTG5sM1N6aklGbXhyNUJfWUlmM3NiUjBENnRJeUMxSGtZVm1ZY3RnMTJRWEFBM1pqUGPSAYMCQVVfeXFMT05Fam9BVzc2ZE1LbFRpejNvWlRDUG5oQzMxTHB4c2xlMmMxWmVxY3Z5c2loTmc3VFk1aWdOLS0tSkJmY3dPcmVFT01RcVFFSUlRcV9jdmo1MjFqZ2kwdEpBMFFxdEcxaDVQMHByLWo3Q0tsVEpDR1g3STJVd2NjcGdIZ05VazRqSm5FUnlzTUItMXlGcnAyVUN2bnJ4X1V2dl84dFZLWWFEWjE0cDhRZnpQWjFpNVFXdmwxaldWYkEwa1NMOVZLaWpzajN6WDY4SXFSSVc5aFg4T2RlNnFRVW5zanc0ZUtad1JoVEprLWtRZVFrVW0wXzBrWC1meUdxbm9vUQ?oc=5",
       "quelle": "WAZ-ONLINE.de"
-     }
-    ]
-   },
-   {
-    "team": "gast",
-    "art": "stimmung",
-    "text": "VfL Wolfsburg gewann zuletzt deutlich mit 3:0 gegen Holstein Kiel.",
-    "quellen": [
-     {
-      "titel": "Aufstellung VfL Wolfsburg - Holstein Kiel 3:0 | 12. Spieltag, 2. Bundesliga 2026/2027 - sport.de",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQYTRCTkpWNjNGaEpFeFYxdklpRDkyYzExb0lnR1ZEZm1idFRETTAtWE5Gb0dqVWVFMV9FaTVScnQ2S184ZWlZYzZlSlF1aGxzQnFZNktWMUJBVnFPdUJ6UXNUVVBSUDk2UXpIVi01dHpnbW1Ld0xFODVMdktXRnZMUkJueXhybzF2R3kzUllxWjlzTVQxaWhxbDczNnZMSmdNNHlranJobkZhUQ?oc=5",
-      "quelle": "sport.de"
      }
     ]
    }
@@ -364,16 +355,16 @@
    0.23,
    0.51
   ],
-  "vorschau": "VfL Wolfsburg reist als Favorit an, nachdem man zuletzt deutlich gewonnen hat, während Braunschweig mit personellen Ausfällen und einer schlechten Serie kämpft. Das Modell sieht einen knappen Auswärtssieg.",
+  "vorschau": "Im Niedersachsen-Derby treffen zwei Teams aufeinander, die beide mit personellen Engpässen kämpfen. Braunschweig hat mit Muskelverletzungen zu kämpfen, während Wolfsburg auf den verletzten Shiogai verzichten muss. Trotz der Ausfälle geht Wolfsburg als Favorit in die Partie, da Braunschweigs Defensive zuletzt wackelig wirkte.",
   "anbieter": "Ollama",
-  "stand": "2026-11-28T11:19+00:00"
+  "stand": "2026-11-29T09:05+00:00"
  },
  "83719": {
   "infos": [
    {
     "team": "heim",
-    "art": "stimmung",
-    "text": "Greuther Fürth sucht noch seine Philosophie und der Trainer singt weiter sein Mantra wegen fehlender Gier.",
+    "art": "sonstiges",
+    "text": "Fürths Führungsspieler Klaus steht vor einem Comeback, während Trainer Heiko Vogel die fehlende Gier seines Teams kritisiert.",
     "quellen": [
      {
       "titel": "Fehlende Gier: Darum singt Kleeblatt-Trainer Heiko Vogel weiter sein Mantra - NN.de",
@@ -381,44 +372,30 @@
       "quelle": "NN.de"
      },
      {
-      "titel": "Arminias Angstgegner Greuther Fürth sucht noch seine Philosophie - Neue Westfälische",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPY0puTXpxZ0dGdjd3M1UzSk9WNGkyQjR1Nzh2Vk54YVA1NjlJQUwwYTZXTmZ3X3k5SG5Cb1BCeG1Ib0hKeXJrbWRjVWdRNEo0VlltY2h0UkhfOE8wLWNZZmcyUEJpTVkxWUVaUHl6aDhRWEQyNDFna19aWW5LMTZZaU5DX2xwakdOZEhkakVKYUR3alMyX3BNRXNlUHM0T1dzeXg5ZGJlcWlCc09XLVdrZnotU3hTbFpxSFUtdDY3ZWJISVRWZEdWV3h4cFE3dlU?oc=5",
-      "quelle": "Neue Westfälische"
-     }
-    ]
-   },
-   {
-    "team": "heim",
-    "art": "verletzung",
-    "text": "Zwei Leistungsträger fehlen bei Greuther Fürth, was die Aufgabe erschwert.",
-    "quellen": [
-     {
-      "titel": "Zwei Leistungsträger fehlen: Fürth steht vor schwieriger Aufgabe in Hannover - NN.de",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNT0hUeFFFbGtqOUhVNmZCTUJJbXZENHhjSDgydktRRVU5YVV5SHdlLXB3czJvdmtFendkeHgzZ05uTXFDMlNDYU9fdTBSQVYwZWwzNG11VGlOY1RaeEIzSHB5YVlVVDhrdEJpbVRlbVlvbmVQM0ZJOF85Ym52SnNZZWdLcHJBLWY5THhYUUp3TFFZNHBHbEpJRHoxSGlMMFZWVmtwTXc5UVpKRmVkNURaRmlLejAwNVdFY1d4THBtRzRoT3VqRFAxbUE5LU8?oc=5",
-      "quelle": "NN.de"
+      "titel": "Fürther Führungsspieler Klaus vor Comeback - Onetz",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONUZWMTRmQ2xaRi0taFpGQUhITXN0bDJxTXozVDIwMTM2dDByNjVlMzJKc1lLS2hFdXRSWXBHbG5yNURhd1FJaTc5ZlgzVE5wTHRBQlppUzluZGJsZ21SZHE3S1FMZWtfV0t1QWI0NDBRbmZYc1FwaWwzZVBTTTFSemxsNkhxV1BBOU5OeEtrbmJ6VjQ?oc=5",
+      "quelle": "Onetz"
      }
     ]
    },
    {
     "team": "gast",
     "art": "sonstiges",
-    "text": "Bei Arminia Bielefeld ist die Entscheidung über den Einsatz von Keeper Kersken gefallen.",
+    "text": "Die Einsatzfrage für Torwart Kersken ist geklärt; er ist fit, nachdem er zuvor mit einem Crash und Unsicherheiten zu kämpfen hatte.",
     "quellen": [
      {
       "titel": "Arminia Bielefeld: Entscheidung über Einsatz von Keeper Kersken gefallen - Neue Westfälische",
       "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMFRMaFNNMXNVVFZ6MmxubHg5bUdfVW9MVk1BLUI0dGEwZWF5ZlBhN0ZaWjZYbGZTQkFqR2VZRmtRUWdpTmZ4SHVBOWxoTGRkWGRzZUlPWkNtbjByVTUzWjRZWXdqUllEQkozaFB2X0pMZDZ1YTlrdC1XV1J6UmxOVjFDM1BSanhhLTh6U1hyZlFFcVhiYmlIZERWOHJEdWV5bkpDWlpUTWJjWUJmT2FNcmg5OEhpeGlzLUhmazEybHpjOGsyckhRZW41R2VxbzlOS0tJZi03S0k?oc=5",
       "quelle": "Neue Westfälische"
-     }
-    ]
-   },
-   {
-    "team": "gast",
-    "art": "stimmung",
-    "text": "Arminia Bielefeld verlor zuletzt, aber das Publikum wurde mitgerissen, was als positive Energie gilt.",
-    "quellen": [
+     },
      {
-      "titel": "Arminia Bielefeld reißt das Publikum mit: „Die allerbeste Art, ein Spiel zu verlieren“ - Neue Westfälische",
-      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQMGRRNzRrRHhYSjlxOXRTZzdOWTZlM3VVeVdTZUotQ3c0UXBuREFHbkEta29aenNTM0ExUGV3QWR6LXUyUno2dmYzR0hKQzJ5dk1mVjlyNDJYZ2Z1V1llcnBacV9MY2QwbmdRVHZVajJOZlR2MG1yX1U3S3ZuYi1sLXFQaDR5bk53SmZjOTI5eWQ5dzg5bV9aUVRDYU1tcGtwcUE0SmdxdWVncjBVX1dOZHgzWU40dlhpc1VUUEE3azg3a2swOG5UUFRpMWd5Nl9UbjlGUl9OOURWcGI0dWhNSUxSTGhKb1k?oc=5",
+      "titel": "Arminia-Keeper Kersken fit, Hildesheim reist trotzdem mit - Westfalen-Blatt",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWXlUQjVkU2lWV25wM1BTdm1fVGdDNWxxd2MxWDNRMUVHNkRUa3h1NGtmM2hvRncyTE8tbDlhX1ZLSm9EWnNfYU81cEVVWGdkNnZMdG1kTnY0eFVSbVBWSDk5M2ZNNXgyQ2dXX042bDhLODZ6X191Vmx6UGxsNzExVnpDU2V3Qk1WN0NZWkdfeThtb2gwVHpRZGoyRUpqbkdPZk1iM3k5SmdQRWhtTnVlNTJrb2I0bGV3?oc=5",
+      "quelle": "Westfalen-Blatt"
+     },
+     {
+      "titel": "Arminia-Trainer Kirch über Torwart Kerskens Crash: „So richtig da war er nicht“ - Neue Westfälische",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQUzd2OUFCeVVDSTRUNXFubDlQcFp3QTd4ajFrVEwtX0YwNmxob2M5cHdRSjMyVEE5TlpLaGFocG5xS2JjTmx2T3pMWmN0RHQzT0VGczJEUU5uS2pZTXpjT2FyMlFfSng4XzhwVFJoTkxpanhMX3FoTlduWS1hcFpjNkZoaG9nVmxCb2p5cWlPdGJhdUp0cE9vTnlFc2FNNmJzMXFGbXowMjVFZzJmQVN2LWtKNnQtY3lGVjEwV1E3V082bllrUVQtMzl1TFU2Uk11S2J5Yl85cGMxbE5tdEFj?oc=5",
       "quelle": "Neue Westfälische"
      }
     ]
@@ -433,8 +410,8 @@
    0.27,
    0.43
   ],
-  "vorschau": "Greuther Fürth kämpft mit fehlender Gier und personellen Ausfällen, während Arminia Bielefeld trotz der letzten Niederlage mit gutem Publikumssupport anreist. Das Modell favorisiert den Gast.",
+  "vorschau": "Greuther Fürth sucht noch nach seiner Philosophie und muss auf die Rückkehr von Klaus hoffen, während Trainer Vogel an der Mentalität seiner Mannschaft feilt. Arminia Bielefeld reist mit der Gewissheit an, dass Torwart Kersken einsatzbereit ist, was der Defensive Stabilität geben soll. Die Gäste gehen als leichter Favorit in die Begegnung.",
   "anbieter": "Ollama",
-  "stand": "2026-11-28T11:19+00:00"
+  "stand": "2026-11-29T09:05+00:00"
  }
 }

@@ -342,7 +342,7 @@
    {
     "team": "heim",
     "art": "stimmung",
-    "text": "Viktoria Köln ist Spitzenreiter und Trainer Marian Wilhelm weckt Interesse bei Bundesligisten.",
+    "text": "Viktoria Köln steht als Spitzenreiter in der Tabelle und der Trainer weckt Interesse bei Bundesligisten.",
     "quellen": [
      {
       "titel": "Viktoria auf Platz eins – und ihr Trainer weckt weiter oben Interesse - n-tv.de",
@@ -357,49 +357,37 @@
     ]
    },
    {
-    "team": "heim",
-    "art": "sonstiges",
-    "text": "Viktoria Köln feierte zuletzt einen 6:1-Sieg und der Trainer lobt die Arbeit der Mannschaft.",
-    "quellen": [
-     {
-      "titel": "Die Ballermänner ballern weiter: Viktoria Kölns Trainer Wilhelm lobt Arbeit hinter dem 6:1 - WEB.DE",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSXRaZkQtVHdMbExxVWNZVzlBSW1TdFVCeGNqYWRWT1c5UTRZZk5IUFAwV0ZPUnR5emZxVFNkMlRTcWF6S29VU0lXTmpJZlNWdDNMUjN5b0NPdnRTUl9kUFYtUkNNZlAyOE0zVzZKcjliMHpWTDd2SHR0eXk2THd2dU84N2ZyUkp6OVYwNkVqbkVYM19lT25fVmY2M0Rrek9tZkU4c25lUDNDUk5iQm80Qm5rQks?oc=5",
-      "quelle": "WEB.DE"
-     }
-    ]
-   },
-   {
     "team": "gast",
     "art": "stimmung",
-    "text": "Fortuna Köln verlor zuletzt 1:2 gegen SV Meppen.",
+    "text": "Das Derby ist von Rivalität geprägt, wobei Hitzköpfe in der Vergangenheit für Höhepunkte sorgten.",
     "quellen": [
      {
-      "titel": "SV Meppens Trainer Beniermann über das 1:2 bei Fortuna Köln - noz.de",
-      "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPUXl2OU9ISjFkUUJ2UWJ4WlVXUGlRNEM5a2NLODJEWmFrdjNuZF9IekNsWnVJWUY1czdMMVU5ZUh1N2NkYVNRS0Z5enUwcEhneXVVaXZqZDUxMVpqX0lxTVNBZl9EeGJ0ZzNmNDJNejAtMjYycGdMNTA4Z3lxZDZuQlg1YjRRXy1LSlZNYmpxR2RZYXBLcTBURXRUQVl1MEczT19hMUpvT29TOWtMN0d4SHpWdHNOMEJfaUZwU0JJeGtTSUVXdjFxbzhwNTBhVWVCM0t1NkdqYnBDcC1pR2o5MTBiR1JtUl9YYWVURTdBQVphNThnVnczVw?oc=5",
-      "quelle": "noz.de"
+      "titel": "Endlich wieder Liga-Derby in Köln: Viktoria gegen Fortuna – Hitzköpfe sorgten für Höhepunkt der Rivalität - Express",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQNExzb0Q1Zy1penpHajNrRTc3dnREUmx0UlI0c3VvMm45YnVsTVNiR1FNV3FaZUhKOTV1UDJ1WUpyY2Rfb3JZZGZIT1IwOHJOYk1kQ1VwRFNmeFhKczV4NkZQTzl6WDBmVnY3YUQxUVJOUGQ2dGY5NThhcmlHc3BkV2syZ2lQa2dIdmFPNktIT1RQWWVPLWtWNXdTcC05ekIyRGhEYU1NN2xRcmJEQVdPWVd3M3IzV0lDN3NWSUVnM205Y2hWN29NVEZqdUhhNG0xN2ZKaXhYUXd0Y2c0VkFN?oc=5",
+      "quelle": "Express"
      }
     ]
    }
   ],
   "tipp": [
-   2,
+   1,
    0
   ],
   "p": [
-   0.62,
-   0.22,
+   0.61,
+   0.23,
    0.16
   ],
-  "vorschau": "Viktoria Köln ist als Tabellenführer in exzellenter Form und hat zuletzt deutlich gewonnen. Fortuna Köln steckt in einer kleineren Krise nach der Niederlage gegen Meppen. Der Heimvorteil und die aktuelle Form sprechen klar für Viktoria Köln.",
+  "vorschau": "Viktoria Köln geht als Tabellenführer in das rheinische Derby und profitiert von der aktuellen Form des Trainers Marian Wilhelm. Fortuna Köln muss als Gast antreten, wobei die hitzige Atmosphäre des Derbys ein Faktor sein könnte. Das Modell sieht den Heimvorteil klar auf der Seite der Viktoria.",
   "anbieter": "Ollama",
-  "stand": "2026-11-28T11:24+00:00"
+  "stand": "2026-11-29T09:07+00:00"
  },
  "84889": {
   "infos": [
    {
     "team": "heim",
     "art": "stimmung",
-    "text": "SV Wehen Wiesbaden hatte die erste Niederlage unter Trainer Seitz und hadert mit der Chancenverwertung.",
+    "text": "SV Wehen Wiesbaden kassierte die erste Niederlage unter Trainer Seitz und will nun zurück in die Erfolgsspur.",
     "quellen": [
      {
       "titel": "Erste Niederlage unter Seitz: SV Wehen Wiesbaden trotzt dem ungewohnten Gefühl - hessenschau.de",
@@ -407,8 +395,8 @@
       "quelle": "hessenschau.de"
      },
      {
-      "titel": "SV Wehen Wiesbaden hadert mit Chancenverwertung - Wochenblatt Reporter",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNExmWHFMaC1wT3lySzNRQnZRSENraUhiU1YxMHVGSTJkVTJzdG5CQU9qY3lyVFBGcERTRGdqTFRpY2hIVkJDYnEtVk5SS1hqdWQtelp6T2F1SFFBMXc0aHNBck5TNFRFOFJ1MmNheXFwXzdheHd0NGlXWldXNERtT2ZCN0NmRjZuanVKM2s2MFNmTzRkX2VIRWJld3hFT0lu?oc=5",
+      "titel": "SV Wehen Wiesbaden will zurück in die Erfolgsspur - Wochenblatt Reporter",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQaVRwNXNzUU9hczdlQm9tMWRTQzdvZmdKcUZxNlUxTHlKOWxiVlJOSWZtYzBWM2lTUmxFOEtyeUpGSHdicVl5TUszVE1ZZkpIRGdkempRdFNJekpqTEpjeENTWHduMjMzODFtUVVlZzA1MlFkS2t5TEprYXFVblhWZXBTenFtZ1JiNWVmOGxxbDZLM0tSbVdlLS1Ub3d0cG8zRWFtcA?oc=5",
       "quelle": "Wochenblatt Reporter"
      }
     ]
@@ -416,7 +404,7 @@
    {
     "team": "gast",
     "art": "verletzung",
-    "text": "Kasra Ghawilu erlitt eine Verletzung beim SV Meppen.",
+    "text": "Kasra Ghawilu erlitt beim SV Meppen eine Verletzung, die er als 'Schlag in die Fresse' bezeichnete.",
     "quellen": [
      {
       "titel": "Kasra Ghawilu über die Verletzung beim SV Meppen: „Es war ein Schlag in die Fresse“ - noz.de",
@@ -431,35 +419,37 @@
    0
   ],
   "p": [
-   0.5,
+   0.51,
    0.25,
-   0.25
+   0.24
   ],
-  "vorschau": "Wehen Wiesbaden steht unter Druck nach der ersten Niederlage unter dem neuen Trainer und muss die Chancenverwertung verbessern. SV Meppen hat mit der Verletzung von Ghawilu einen Ausfall, was die Offensive schwächen könnte. Ein enges Spiel ist zu erwarten, in dem Details entscheiden.",
+  "vorschau": "Wehen Wiesbaden möchte nach der ersten Niederlage unter dem neuen Trainer Seitz wieder punkten und steht unter Druck. SV Meppen reist mit der Verletzung von Kasra Ghawilu an, was die personelle Situation erschweren könnte. Die Statistik spricht leicht für den Heimvorteil der Wiesbadener.",
   "anbieter": "Ollama",
-  "stand": "2026-11-28T11:24+00:00"
+  "stand": "2026-11-29T09:07+00:00"
  },
  "84892": {
   "infos": [
    {
     "team": "gast",
-    "art": "stimmung",
-    "text": "Jahn Regensburg feierte einen 2:1-Heimsieg gegen Würzburg und ist die Mannschaft der Stunde.",
+    "art": "sonstiges",
+    "text": "Beim SC Regensburg (vermutlich Bezug zur Region oder Verwechslung mit Jahn Regensburg in der Schlagzeile) verstarb ein langjähriger Co-Trainer.",
     "quellen": [
      {
-      "titel": "Aufstellung Jahn Regensburg - Würzburger Kickers 2:1 | 14. Spieltag, 3. Liga 2026/2027 - sport.de",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNU254cUJnN2IxczVZdUlKZ3ZUeFNVbzFWLXNEaUtmam0wODdNQWh1eEctM2NZQ0JNYnZOdEtvVFVnRTVlbDRUNnBiRWh4ZHV3OERTeDRFTVJLcVozQnhGOFRzOGEzUjhIV0YtY0VGQUZNZWxyNTNuSTZGU1ZTWjNFRmozRDJ1WmJnQ3pjR19icUhRRHExRWJKblVNMkZsc3NsMDhzeWFHZncwTjRC?oc=5",
-      "quelle": "sport.de"
-     },
+      "titel": "Trauer beim SC Regensburg: Langjähriger Co-Trainer verstorben - FuPa ⚽️",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZm1tRk1XNU93ZWdVNXotLXFjcG16ZW1pZjRSMVJUY0ozYzV2RW1SLU5CT25vRzBDVXNPVlItaGtJRjRmUzZkVlczUVVOQklodjFRcmVuTHRodmF4WFhvWXVfS19SZXFOV3pWRk9zQV9TbXFnbnB1M0NnM1hMdVdqekxzQkFzYzYySW82bi1VX0h3SklHZmhfbmdxYw?oc=5",
+      "quelle": "FuPa ⚽️"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "trainer",
+    "text": "Es gibt ein brisantes Wiedersehen mit Achim Beierlorzer im Kontext des SSV Jahn Regensburg.",
+    "quellen": [
      {
-      "titel": "SSV Jahn mit Glück und Hermes zum Heimsieg - Onetz",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSXlPOVFnY2lubmc2M2pNZko0VHcwckJsMXVTSnhqWkoydTFIX1M2X0hyUWNmTDFmYVd3dE9SX3ROQURKcHNOQzFvODdGemVNOE92NHZTOEsxOUF0QUg4cFh0MUQ2aENlRU4xM1FYcVhpR05ueUt0MWg4YUlTVFVEbWwtdVp4dXNGekhibQ?oc=5",
+      "titel": "Der SSV Jahn und das brisante Wiedersehen mit Achim Beierlorzer - Onetz",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPV2l2VWY4cFlqcVFVVHNHTTBFTk45UEFxcFY0RWROS3FNeGM5Zmh1c0tNdWk3b1VVMXN5blc4aUtpT2pNV3dMVmExcHB3WlJUV2x4MmdmdkJTalplYmRwblZhd1NvR3VfNU9aaDNXTXZSLXBrdDJvTXJEYVZHUXpKWEgyd2UxZFFudVFBU0tVSGIxaDZ2OVUwQ3VHQ1NhMk93NVE?oc=5",
       "quelle": "Onetz"
-     },
-     {
-      "titel": "Stimmen zum 2:1-Heimsieg des SSV Jahn gegen Würzburg - waidler.com",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNM0xOcS1zWEdqSDctYzNLazZ1emxNQXhUd2lKQS1xbld2ZVN2RURBRFFWUjlKdDNISkV2Q2FQOHZUYVRLVjVPdDVET0FNYUdjQ0pFTno4QXJTTGY5dG0zcFgtVGxiV1BRQWNyZUQ0SldER3llWkU4eG45WVA4MUJHMA?oc=5",
-      "quelle": "waidler.com"
      }
     ]
    }
@@ -473,8 +463,8 @@
    0.24,
    0.29
   ],
-  "vorschau": "FC Ingolstadt 04 hat zuletzt gegen Krefeld gewonnen und ist in guter Form. Jahn Regensburg kommt mit einem Heimsieg und viel Selbstvertrauen. Beide Teams haben offensive Stärken, was auf ein offenes Spiel hindeutet. Ingolstadt hat den Heimvorteil, muss aber die Defensive stabil halten.",
+  "vorschau": "FC Ingolstadt 04 erwartet Jahn Regensburg in einem umkämpften Spiel, das laut Modell knapp ausgehen könnte. Bei Jahn Regensburg gibt es personelle und emotionale Umstände, darunter das Wiedersehen mit Achim Beierlorzer. Ingolstadt hat zu Hause leichte Vorteile, muss aber mit der Motivation des Gastes rechnen.",
   "anbieter": "Ollama",
-  "stand": "2026-11-28T11:24+00:00"
+  "stand": "2026-11-29T09:07+00:00"
  }
 }

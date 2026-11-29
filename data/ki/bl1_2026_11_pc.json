@@ -266,36 +266,43 @@
  "83249": {
   "infos": [
    {
-    "team": "gast",
+    "team": "heim",
     "art": "sonstiges",
-    "text": "RB Leipzig hat in der Champions League 3:1 gegen Lens gewonnen und zündet einen Offensiv-Turbo, bleibt aber bei der Euphorie kontrolliert.",
+    "text": "Der SC Freiburg hat im intensiven Spiel gegen Twente mit einem verwandelten Elfmeter von Beste einen Sieg geholt.",
     "quellen": [
      {
-      "titel": "Nach frühem Doppelschlag: Leipzig zittert sich zum Pflichtsieg gegen Lens - Kicker",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxORHJWR25VS3gtUnhVcGtnR0tsbFIycC1qQW1kS09sbmNqTWN4cHR4OFM2NGxFVTZhMnB2ZS1DSUdMNE1iMlZhaHpiTDRSMzBLUk93UUFmVldMTXYyRWdnRlVZN3JoVHVsUFdQTFR1T3o0X3JSX2xLZUxxODlDLTVDSldYUUVkSTRCX1E?oc=5",
-      "quelle": "Kicker"
-     },
-     {
-      "titel": "RB Leipzig zündet Offensiv-Turbo, aber Demichelis tritt auf Euphorie-Bremse - MDR.de",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNR1JEVnpkN2EwdVFvSUtTQkxRdDV0eXh2cm1fckNtRThXbzBzbVk2b2FodDAySU9CcGJDek1SelNWTTlSVEJJWWRJdlVONkYxRElCdFZNVmFhcXZFc0pJTnptZU1RdjNvTTlUYXBVTkltX01ERFVhUjZWLW43UktyVkZLeWNraXZEZnhqbmo3UVFuUThOUnc?oc=5",
-      "quelle": "MDR.de"
-     },
-     {
-      "titel": "RB Leipzig gewinnt 3:1 gegen RC Lens in Champions League - FAZ",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOaVl3NG1fOHhzRTRURDNGYS1NeU9qejZ4X0w2Z1A4X3hRZnBPcnVqMGJoZkQ1VVpZVlNjc1pkdGpReGYyX2dQWk1tRllqb1l2QlRPa1dVWktiS2djZnYtRE4yOVBXM3NET1NsdGUxOVAwMkVBbWlnandkbmJId1hVYWtydUVKNVBOcXFwSEt3NEJLa2N3QnM3bjQ4dF9Fdjd6VWVDS1RuMjFZRUxQZldlQlNacjRqTkMwb1QzZUZBTDd6X19ycnp6WFN6TQ?oc=5",
-      "quelle": "FAZ"
+      "titel": "Intensives Spiel gegen Twente: Ginters vergebener Elfmeter verwertet Beste zum SCF-Sieg - fussballdaten.de",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOb2ptUFdoOU90QURtem4xUVJwZTBieVFhRzJ0QmFRb2h3ZjB2YVZ3UTN1VWR2bnBpdmFBZ2l0SzdxcURhY1VCRmh0V0kyQkNIWUN3MldfWGp3X21WcU5DUFpITmdXSzg3Z2g0Ym1yU3cxNUlyQ2s3Q3k4VktnM2MwcHlRWmc0VWs?oc=5",
+      "quelle": "fussballdaten.de"
      }
     ]
    },
    {
     "team": "gast",
     "art": "stimmung",
-    "text": "Kapitän Raum betont nach dem Sieg gegen Lens die Wichtigkeit des Ergebnisses, unabhängig vom Spielverlauf.",
+    "text": "RB Leipzig zündet den Offensiv-Turbo, allerdings tritt Trainer Demichelis auf die Euphorie-Bremse.",
     "quellen": [
      {
-      "titel": "RB Leipzig: Kapitän Raum nach Lens-Sieg - „Egal wie, Hauptsache gewonnen“ - News vom 26.11.2026 - LVZ - Leipziger Volkszeitung",
-      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPSXo0X0VtaVZXakFBbUhfMDlrYzVHYzQxMHNBMXB0MmRoUmZWXzJuUWJsYWFuU3gyUnZHVTBJLTJCWHJLZmN2NVVQUi1rd3dQZmNBWFI0dTF1alRWX0JMWTVpYnJuZFljWE53NUZTT2tfNnFzQ3JBblAzVllxRnFmR0NabFZmRlRFYkVNNVFlcy10bUk4ajFuN0V4dzdFT05aTDVMb050dUhVQVVsa3V0anB2X3ZabVZSWVZRVHp6X1JaRkxrTWxxT3dvZEhmZ0ZqWTJTXzFwUW5nN2t5bUhFOFpBTnlvM082dWfSAYYCQVVfeXFMT1dERWdHWDlfM2dkZ0ozRzlMbnBsdzNRelpEMmFaeUhaSURxTWhid2I4Q3k0eWNjeWpIbkd0OWpqWmc3dnJNZXFWSVo2MklZTUEzZ00xS2lFTzRMZHRkekpYNDh4dFI2a2RFLVJHanc0N1hwOWVBMlFyS0lLX2U0d0xMcjJ3Q1RkZlZYYkxiQm1SSlR4Q3R5ak5kOVhBaEh5T2pTR19CRDAwRGE4SHc1dksxZnpqNGpYRHdSNXNkaVJ6TE5HZlVxTzVYTl94Q2lBNGplejg5bF9xT0tkUGpZZE05VlBuMWtrRmZGcFFfdWJlQlJPc01VYm53Qmx5YkZtUGs5Vi1BQQ?oc=5",
-      "quelle": "LVZ - Leipziger Volkszeitung"
+      "titel": "RB Leipzig zündet Offensiv-Turbo, aber Demichelis tritt auf Euphorie-Bremse - MDR.de",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNR1JEVnpkN2EwdVFvSUtTQkxRdDV0eXh2cm1fckNtRThXbzBzbVk2b2FodDAySU9CcGJDek1SelNWTTlSVEJJWWRJdlVONkYxRElCdFZNVmFhcXZFc0pJTnptZU1RdjNvTTlUYXBVTkltX01ERFVhUjZWLW43UktyVkZLeWNraXZEZnhqbmo3UVFuUThOUnc?oc=5",
+      "quelle": "MDR.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "sonstiges",
+    "text": "RB Leipzig gewann das Champions-League-Spiel gegen RC Lens mit 3:1, wobei der Trainer auf Youngster setzte.",
+    "quellen": [
+     {
+      "titel": "Demichelis überrascht im Schlüsselspiel: RB-Coach setzt gegen Lens auf diese Youngster - RBLive",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQalQ1SXpobmdaZ1ZCbG5VakpSeThudTVRbzFETTMydEMtUFplSnEyUFB6WFpyMFRHajdJcUN5VmFON2I2M2ptV3FmVzZsTE5Fb0pndmEydEhxeWgxNWtVbjR1cDRaRkxqZTdfXzk0aDRhWlNTYXJuRTFjbmQ4cWJTb0Q3NkMtdVl3ZTJ5bjJFXzJ5TE5qU2Y2M3YxN0NORTlGdEpDVVAxNURCMTNpTWc?oc=5",
+      "quelle": "RBLive"
+     },
+     {
+      "titel": "RB Leipzig gewinnt 3:1 gegen RC Lens in Champions League - FAZ",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOaVl3NG1fOHhzRTRURDNGYS1NeU9qejZ4X0w2Z1A4X3hRZnBPcnVqMGJoZkQ1VVpZVlNjc1pkdGpReGYyX2dQWk1tRllqb1l2QlRPa1dVWktiS2djZnYtRE4yOVBXM3NET1NsdGUxOVAwMkVBbWlnandkbmJId1hVYWtydUVKNVBOcXFwSEt3NEJLa2N3QnM3bjQ4dF9Fdjd6VWVDS1RuMjFZRUxQZldlQlNacjRqTkMwb1QzZUZBTDd6X19ycnp6WFN6TQ?oc=5",
+      "quelle": "FAZ"
      }
     ]
    }
@@ -309,9 +316,9 @@
    0.25,
    0.4
   ],
-  "vorschau": "RB Leipzig reist mit gutem Selbstvertrauen aus dem Champions-League-Sieg gegen Lens an und zeigt offensive Stärke. SC Freiburg muss zu Hause gegen den formstarken Gast bestehen. Das Modell sieht Leipzig als leichten Favoriten.",
+  "vorschau": "Der SC Freiburg will nach dem Sieg gegen Twente im Heimspiel gegen den Tabellenführer punkten. RB Leipzig reist mit Selbstvertrauen aus dem Champions-League-Sieg an, wobei Trainer Demichelis die Euphorie zu zügeln scheint. Das Modell sieht den Gast leicht im Vorteil.",
   "anbieter": "Ollama",
-  "stand": "2026-11-28T11:15+00:00"
+  "stand": "2026-11-29T09:02+00:00"
  },
  "83248": {
   "infos": [
@@ -335,7 +342,7 @@
    {
     "team": "gast",
     "art": "sperre",
-    "text": "FC Augsburg-Trainer Manuel Baum ist für das Spiel gegen Hoffenheim gesperrt, nachdem er eine Rote Karte gesehen hatte.",
+    "text": "Trainer Manuel Baum ist wegen einer Roten Karte für das Spiel gegen Hoffenheim gesperrt.",
     "quellen": [
      {
       "titel": "FC Augsburg: So lange fehlt Manuel Baum nach Roter Karte - Joyn",
@@ -351,11 +358,6 @@
       "titel": "FC Augsburg ohne Manuel Baum: DFB sperrt Trainer für Hoffenheim-Spiel - Sky.de",
       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOTHNSNXZrdFA2UjRHcTFBZkZPV2FCM25rMl9VTEtkOXpWeW81enJnYkRRS0s1NnJpeU50ME1GcnBRR3JKUVJqcDlBRHFUWXpHanQzbEtnNGFBb0ltUEh2R25ULTdGQmlrOGtuenI0dkJuUzBtTFAwV1pqclAxRkZmSTdLem1KRzJrU0NVT2xsWUk0Z2hMQW8xLUhFNWR3Z3YwTXF1T1dHOUpuVHREeGpfdHp4cGdieEliR2tHemdsdw?oc=5",
       "quelle": "Sky.de"
-     },
-     {
-      "titel": "FCA-Coach sieht Rote Karte: Augsburgs Trainer Baum - \"Rein regeltechnisch in Ordnung\" - sportschau.de",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNZWEyLWZpaXFUcHBDRXNpZHRHMXdLY0xxSGN4QXlPdFdMSWtBczl4aFJCT040cnlkUnBmeG96ME5ibFJJRHZjOXlESGxoWlByOFc4ejFFbnN3UnpXZ0FJS2FaWlg3ZGo3cl9yNTgyamZrTkE1VzhCWV9lQzBUS2JGWWdSZ3hqQUV1a2tINEV5WUZMalpRaWdYYUo1eDVFQU0zeW9NTXZfd19NU2FWQ0RZZ1pRak4?oc=5",
-      "quelle": "sportschau.de"
      }
     ]
    }
@@ -369,16 +371,16 @@
    0.21,
    0.24
   ],
-  "vorschau": "TSG Hoffenheim muss ohne den gesperrten Ozan Kabak auskommen, was die Defensive schwächt. FC Augsburg ist ohne Trainer Manuel Baum, der für das Spiel gesperrt ist. Das Modell sieht Hoffenheim trotz der Ausfälle als Favoriten.",
+  "vorschau": "Die TSG Hoffenheim muss ohne ihren Verteidiger Ozan Kabak auskommen, der bis zur Winterpause gesperrt ist. Beim FC Augsburg fehlt Trainer Manuel Baum aufgrund einer Sperre am Spielfeldrand. Trotz der personellen Engpässe beider Seiten favorisiert das Modell einen Heimsieg für die Kraichgauer.",
   "anbieter": "Ollama",
-  "stand": "2026-11-28T11:15+00:00"
+  "stand": "2026-11-29T09:02+00:00"
  },
  "83246": {
   "infos": [
    {
     "team": "gast",
     "art": "sonstiges",
-    "text": "Facundo Medina saß in der letzten Partie auf der Bank, obwohl eine Sperre drohte; dies deutet auf interne Disziplinierungsmaßnahmen hin.",
+    "text": "Facundo Medina saß im letzten Spiel auf der Bank, obwohl eine Sperre drohte.",
     "quellen": [
      {
       "titel": "Bayer Leverkusen: Sperre gegen BVB drohte: Darum blieb Facundo Medina auf der Bayer-Bank! - BILD",
@@ -390,7 +392,7 @@
    {
     "team": "gast",
     "art": "sonstiges",
-    "text": "Bayer Leverkusen hat Paderborn mit 4:0 abgefertigt, wobei Moreira doppelt traf, was auf starke Form hindeutet.",
+    "text": "Bayer Leverkusen gewann zuletzt deutlich gegen Paderborn, wobei Moreira doppelt traf.",
     "quellen": [
      {
       "titel": "Moreira trifft doppelt: Bayer Leverkusen schießt Paderborn ab - sportschau.de",
@@ -409,8 +411,8 @@
    0.24,
    0.31
   ],
-  "vorschau": "Borussia Dortmund erwartet Bayer 04 Leverkusen, das mit einer starken Form aus der 4:0-Niederlage von Paderborn kommt. Bei Leverkusen gab es interne Diskussionen um Facundo Medina, der auf der Bank saß. Das Modell sieht Dortmund als leichten Favoriten im Heimspiel.",
+  "vorschau": "Borussia Dortmund empfängt Bayer 04 Leverkusen in einem Topspiel der Bundesliga. Die Gäste kommen mit guter Form aus dem letzten Spiel gegen Paderborn, während der BVB zu Hause auf Punkte angewiesen ist. Das Modell sieht einen knappen Heimsieg für Dortmund.",
   "anbieter": "Ollama",
-  "stand": "2026-11-28T11:15+00:00"
+  "stand": "2026-11-29T09:02+00:00"
  }
 }
