@@ -21,6 +21,12 @@ Ein privates Prognose-Tool für die 1. Bundesliga, die 2. Bundesliga und die 3. 
 | KI | Google News (RSS) → Gemini (kostenlos) oder Ollama lokal: Infos mit Quellenlink, eigener KI-Tipp, Vorschau |
 | Live | die Seite holt während der Spiele jede Minute die Stände von OpenLigaDB und rechnet Siegchancen, Tabelle und Tabellenprognose im Browser neu |
 
+## Aufs Handy (oder den PC) holen
+
+1. <https://fyti-09.github.io/fussball-prognose/> öffnen (oder den QR-Code scannen)
+2. Oben auf **⬇ App** tippen: Android und PC installieren direkt, das iPhone zeigt eine Anleitung in 3 Schritten
+3. Fertig – die App aktualisiert sich selbst und zeigt ohne Internet den letzten Stand
+
 ## Lokal ausführen
 
 ```powershell

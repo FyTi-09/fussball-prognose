@@ -1123,8 +1123,41 @@ async function wechsleLiga(liga) {
   liveAktualisieren();
 }
 
+/* Als App auf den Startbildschirm: Android/PC mit einem Klick, iPhone mit kurzer Anleitung */
+function installKnopf() {
+  const knopf = $("#installieren"), hilfe = $("#install-hilfe");
+  const istApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (istApp || !knopf) return;
+  const ua = navigator.userAgent;
+  const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const android = /android/i.test(ua);
+  let ereignis = null;
+  const schritte = ios
+    ? ["Unten (bzw. oben) auf das <b>Teilen-Symbol</b> tippen (Quadrat mit Pfeil nach oben)", "<b>„Zum Home-Bildschirm“</b> wählen (evtl. etwas nach unten wischen)", "Oben rechts <b>„Hinzufügen“</b> tippen"]
+    : ["Im Browser oben rechts das <b>Menü ⋮</b> öffnen", "<b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b> wählen", "Bestätigen"];
+  hilfe.innerHTML = `<div class="schritt-titel">So kommt die App auf deinen ${ios || android ? "Startbildschirm" : "Computer"}:</div>
+    <ol class="schritte">${schritte.map((s) => `<li>${s}</li>`).join("")}</ol>
+    <div class="small muted">Danach startet die Prognose wie eine eigene App, aktualisiert sich selbst und zeigt ohne Internet den letzten Stand.</div>
+    <button class="knopf" id="install-ok" style="margin-top:10px">Verstanden</button>`;
+  $("#install-ok").addEventListener("click", () => { hilfe.hidden = true; });
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); ereignis = e; knopf.hidden = false; });
+  addEventListener("appinstalled", () => { knopf.hidden = true; hilfe.hidden = true; });
+  if (ios || android) knopf.hidden = false;
+  knopf.addEventListener("click", async () => {
+    if (ereignis) {
+      ereignis.prompt();
+      const wahl = await ereignis.userChoice;
+      if (wahl.outcome === "accepted") knopf.hidden = true;
+      ereignis = null;
+      return;
+    }
+    hilfe.hidden = !hilfe.hidden;
+  });
+}
+
 async function start() {
   bindeTooltips();
+  installKnopf();
   // als App installierbar und offline nutzbar (zuletzt geladener Stand)
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   // Hell/Dunkel
