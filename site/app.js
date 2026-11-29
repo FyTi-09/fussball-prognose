@@ -497,11 +497,13 @@ function highlights(spiele) {
   const offen = spiele.filter((s) => s.prognose && !s.beendet);
   if (offen.length < 3) return "";
   const name = (s) => `${team(s.heim).kurz} – ${team(s.gast).kurz}`;
-  const elo = (s) => (team(s.heim).elo || 0) + (team(s.gast).elo || 0);
+  // Spitzenspiel = beide Teams stark: das Spiel, dessen schwächeres Team am stärksten ist
+  const eloH = (s) => team(s.heim).elo || 0, eloG = (s) => team(s.gast).elo || 0;
+  const elo = (s) => Math.min(eloH(s), eloG(s)) + (eloH(s) + eloG(s)) / 1e6;
   const favorit = (s) => Math.max(s.prognose.p[0], s.prognose.p[2]);
   const karten = [];
   const top = offen.reduce((a, b) => (elo(b) > elo(a) ? b : a));
-  karten.push(["Spitzenspiel", name(top), `Elo zusammen ${elo(top)}`, top.id]);
+  karten.push(["Spitzenspiel", name(top), `Elo ${Math.round(eloH(top))} gegen ${Math.round(eloG(top))}`, top.id]);
   const klar = offen.reduce((a, b) => (favorit(b) > favorit(a) ? b : a));
   const klarHeim = klar.prognose.p[0] >= klar.prognose.p[2];
   karten.push(["Klarster Favorit", team(klarHeim ? klar.heim : klar.gast).kurz, `${pct(favorit(klar))} Siegchance gegen ${team(klarHeim ? klar.gast : klar.heim).kurz}`, klar.id]);
