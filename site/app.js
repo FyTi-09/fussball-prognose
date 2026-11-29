@@ -947,13 +947,20 @@ function zeichneTipprunde() {
   const summe = [...tipps.values()].reduce((x, t) => x + t.erw, 0);
   const mitMarkt = [...tipps.values()].filter((t) => t.quelle === "Buchmacher").length;
   const naechster = offen.map((s) => new Date(s.anstoss).getTime()).filter((t) => t > Date.now()).sort((a, b) => a - b)[0];
+  // Ohne Buchmacherquote rechnet der Tipp nur mit dem Modell. Im Rückwärtstest
+  // (1./2. BL, 2023–2025) brachten Quoten rund 0,06 Kicktipp-Punkte mehr pro Spiel.
+  const ohneQuote = (t) => r.modus === "punkte" && t.quelle !== "Buchmacher";
+  const fehlend = [...tipps.values()].filter(ohneQuote).length;
+  const quotenHinweis = !fehlend ? "" : `<div class="card quoten-hinweis"><b>${fehlend === offen.length ? "Noch keine Buchmacherquoten" : `Bei ${fehlend} von ${offen.length} Spielen fehlen noch Quoten`}</b> –
+    ${fehlend === offen.length ? "die Tipps beruhen nur auf dem Rechenmodell" : "diese Tipps (grau) beruhen nur auf dem Rechenmodell"}. Mit Quoten gab es im Rückwärtstest rund 0,06 Punkte mehr pro Spiel.
+    ${d.liga === "bl3" ? "Für die 3. Liga gibt es Quoten nur über The Odds API (Schlüssel <code>ODDS_API_KEY</code>)." : "Quoten erscheinen meist ein paar Tage vor dem Spieltag – <b>am besten kurz vor Tippschluss tippen</b>."}</div>`;
 
   const zeilen = offen.map((s) => {
     const t = tipps.get(s.id);
     return `<div class="tz-zeile" data-tip="${esc(`Heim ${pct(t.p[0])} · Remis ${pct(t.p[1])} · Gast ${pct(t.p[2])} (${t.quelle}) · im Schnitt ${zahl(t.erw, 2)} Punkte`)}">
       <span class="tz-zeit">${datum(s.anstoss)}</span>
       <span class="tz-paar"><span class="tz-team">${logo(team(s.heim))}${esc(team(s.heim).kurz)}</span><span class="muted">–</span><span class="tz-team">${logo(team(s.gast))}${esc(team(s.gast).kurz)}</span></span>
-      <span class="tz-tipp">${t.tipp[0]}:${t.tipp[1]}</span></div>`;
+      <span class="tz-tipp${ohneQuote(t) ? " ohne-quote" : ""}"${ohneQuote(t) ? ' title="noch ohne Buchmacherquote"' : ""}>${t.tipp[0]}:${t.tipp[1]}</span></div>`;
   }).join("");
   const schonGespielt = spiele.length - offen.length;
 
@@ -974,8 +981,9 @@ function zeichneTipprunde() {
         <div class="small muted">${naechster ? `erster Anpfiff ${datum(new Date(naechster).toISOString())}` : ""}</div></div>
       <button class="knopf" id="tz-kopieren">Tipps kopieren</button>
     </div>
+    ${quotenHinweis}
     <div class="card tz-liste">${zeilen}</div>
-    <p class="small muted tz-fuss">${schonGespielt ? `${schonGespielt} ${schonGespielt === 1 ? "Spiel" : "Spiele"} schon angepfiffen, nicht aufgeführt. ` : ""}Erwartet: ${zahl(summe, 1)} Punkte.${mitMarkt < offen.length ? ` Quoten bei ${mitMarkt} von ${offen.length} Spielen.` : ""}</p>`
+    <p class="small muted tz-fuss">${schonGespielt ? `${schonGespielt} ${schonGespielt === 1 ? "Spiel" : "Spiele"} schon angepfiffen, nicht aufgeführt. ` : ""}Erwartet: ${zahl(summe, 1)} Punkte.${r.modus === "punkte" && mitMarkt < offen.length ? ` Quoten bei ${mitMarkt} von ${offen.length} Spielen.` : ""}</p>`
     : `<div class="card leer">Alle Spiele dieses Spieltags sind schon angepfiffen.</div>`}
 
     <details class="mehr card regel"><summary>Punkteregel: <b>${esc(regelName)}</b> · ändern</summary>

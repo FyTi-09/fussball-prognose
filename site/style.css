@@ -275,6 +275,9 @@ table.t tr.aktiv td { font-weight: 600; background: var(--surface-2); }
 .tz-team img { width: 20px; height: 20px; object-fit: contain; flex: none; }
 .tz-tipp { font-size: 19px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .tz-fuss { margin: 8px 2px 0; }
+.tz-tipp.ohne-quote { color: var(--text-3); }
+.quoten-hinweis { padding: 10px 14px; margin-bottom: 10px; font-size: 13.5px; color: var(--text-2); border-left: 3px solid var(--gast); }
+.quoten-hinweis b { color: var(--text); }
 details.regel { margin-top: 18px; padding: 10px 14px; }
 details.regel summary { font-size: 13.5px; }
 .regel-inhalt { display: grid; gap: 10px; padding-top: 12px; font-size: 13.5px; }
