@@ -336,9 +336,8 @@ function gruendeListe(sp) {
 }
 
 // Wichtigste Gründe für die getippte Tendenz (kurz, für die Karte)
-function hauptgrund(sp) {
-  const p = sp.prognose;
-  const t = tendenz(p.tipp[0], p.tipp[1]);
+function hauptgrund(sp, bt) {
+  const t = tendenz(bt.tipp[0], bt.tipp[1]);
   const liste = gruendeListe(sp).filter((x) => x.pp[t] > 0.5).sort((a, b) => b.pp[t] - a.pp[t]);
   if (!liste.length) return "";
   const ohneHeim = liste.filter((x) => x.art !== "heimvorteil");
@@ -346,9 +345,9 @@ function hauptgrund(sp) {
   return `<div class="hauptgrund small">Grund: ${wahl.map((x) => `${esc(x.kurz)} <span class="pp plus">+${zahl(x.pp[t])}</span>`).join(" · ")}</div>`;
 }
 
-function warumBlock(sp) {
+function warumBlock(sp, bt) {
   const p = sp.prognose, h = team(sp.heim), g = team(sp.gast), d = daten();
-  const t = tendenz(p.tipp[0], p.tipp[1]);
+  const t = tendenz(bt.tipp[0], bt.tipp[1]);
   const liste = gruendeListe(sp);
   if (!liste.length) return "";
   const ziel = TENDENZ_NAME(t, h, g);
@@ -360,11 +359,42 @@ function warumBlock(sp) {
       <span class="warum-balken"><i class="${v >= 0 ? "plus" : "minus"}" style="width:${breite}%"></i></span>
       <span class="pp ${v >= 0 ? "plus" : "minus"}">${v >= 0 ? "+" : "−"}${zahl(Math.abs(v))}</span></div>`;
   }).join("");
-  const tw = (p.top || []).find((x) => x.e === `${p.tipp[0]}:${p.tipp[1]}`);
-  return `<div><h4>Warum ${p.tipp[0]}:${p.tipp[1]}?</h4>
+  return `<div><h4>Warum ${esc(ziel)}?</h4>
     <div class="small muted" style="margin-bottom:6px">Ausgangslage: zwei durchschnittliche Teams der ${esc(d.name)} auf neutralem Platz – Heim ${pct(b[0])} · Remis ${pct(b[1])} · Gast ${pct(b[2])}. So verändert jeder Punkt die Chance auf <b>${esc(ziel)}</b> (in Prozentpunkten):</div>
     ${zeilen}
-    <div class="warum-ergebnis">Ergebnis: <b>${esc(ziel)} ${pct(p.p[t])}</b> – die wahrscheinlichste Tendenz. Darin ist <b>${p.tipp[0]}:${p.tipp[1]}</b> das häufigste Ergebnis${tw ? ` (${pct(tw.p, 1)})` : ""}; erwartete Tore ${zahl(p.lam, 1)} : ${zahl(p.mu, 1)}.</div></div>`;
+    <div class="warum-ergebnis">Ergebnis: <b>${esc(ziel)} ${pct(bt.p[t])}</b>.</div></div>`;
+}
+
+/* Woher kommt der Tipp? Drei Schritte, für jedes Spiel gleich aufgebaut. */
+function quelleMarke(bt) {
+  const text = { Buchmacher: "aus Buchmacherquoten", Gemischt: "Modell + Quoten", Modell: "aus Rechenmodell" }[bt.quelle];
+  const tip = bt.quelle === "Modell" ? "Für dieses Spiel gibt es noch keine Buchmacherquoten – der Tipp beruht nur auf dem Rechenmodell."
+    : "Die Chancen kommen von den Buchmachern (im Rückwärtstest die meisten Punkte).";
+  return `<span class="quelle-marke ${bt.quelle === "Modell" ? "modell" : "markt"}" data-tip="${esc(tip)}">${text}</span>`;
+}
+function entstehung(sp, bt) {
+  const p = sp.prognose, r = ladeRegel(), h = team(sp.heim), g = team(sp.gast);
+  const drei = (x) => `${pct(x[0])} / ${pct(x[1])} / ${pct(x[2])}`;
+  const quellen = [
+    ["Buchmacherquoten", p.p_markt, bt.quelle === "Buchmacher"],
+    ["Rechenmodell", p.p_modell, bt.quelle === "Modell"],
+    ...(bt.quelle === "Gemischt" ? [["Mischung", p.p, true]] : []),
+    ["KI (nur zum Vergleich)", sp.ki?.p, false],
+  ];
+  const regelText = r.vorlage !== "eigen" && REGEL_VORLAGEN[r.vorlage] ? REGEL_VORLAGEN[r.vorlage].name : `eigene Regel (${r.exakt} / ${r.diff} / ${r.tendenz})`;
+  const gewaehlt = (x) => x.tipp[0] === bt.tipp[0] && x.tipp[1] === bt.tipp[1];
+  return `<div class="entstehung"><h4>So entsteht der Tipp ${bt.tipp[0]}:${bt.tipp[1]}</h4>
+    <ol class="schritte">
+      <li><div class="schritt-titel">Chancen ${esc(h.kurz)} / Remis / ${esc(g.kurz)}</div>
+        ${quellen.map(([name, w, aktiv]) => `<div class="grund${aktiv ? " aktiv" : ""}"><span>${aktiv ? "✓ " : ""}${esc(name)}</span><span class="wert">${w ? drei(w) : '<span class="muted">noch keine</span>'}</span></div>`).join("")}
+        <div class="small muted">✓ = verwendet. ${bt.quelle === "Modell" ? "Sobald Buchmacherquoten da sind, werden sie verwendet – im Rückwärtstest brachten sie rund 0,06 Punkte mehr pro Spiel." : "Buchmacherquoten brachten im Rückwärtstest die meisten Punkte."}</div></li>
+      <li><div class="schritt-titel">Wahrscheinlichste Ergebnisse</div>
+        <div class="chips">${bt.ergebnisse.map((x) => `<span class="chip">${x.e} · ${pct(x.p)}</span>`).join("")}</div>
+        <div class="small muted">aus erwarteten Toren ${zahl(p.lam, 1)} : ${zahl(p.mu, 1)}, passend zu den verwendeten Chancen</div></li>
+      <li><div class="schritt-titel">Tipp mit den meisten erwarteten Punkten (${esc(regelText)})</div>
+        ${bt.rangliste.map((x) => `<div class="grund${gewaehlt(x) ? " aktiv" : ""}"><span>${gewaehlt(x) ? "✓ " : ""}${x.tipp[0]}:${x.tipp[1]}</span><span class="wert">Ø ${zahl(x.erw, 2)} Pkt.</span></div>`).join("")}
+        <div class="small muted">Nicht immer das häufigste Ergebnis: Gezählt wird, wie viele Punkte ein Tipp im Schnitt über alle möglichen Ausgänge bringt. Die Regel stellst du im Tab Tippen ein.</div></li>
+    </ol></div>`;
 }
 
 // Faktencheck: echte Zahlen dieser Saison (Einordnung; das Modell rechnet mit allen Spielen)
@@ -410,16 +440,14 @@ function spielKarte(sp) {
 
   let unten = "";
   if (live) {
-    unten += balken(live.p) + `<div class="tipp" style="margin-top:6px">Vor dem Spiel: Heimsieg ${pct(p.p[0])} · Tipp <b>${p.tipp[0]}:${p.tipp[1]}</b></div>`;
+    const bt = besterTipp(sp, ladeRegel());
+    unten += balken(live.p) + `<div class="tipp" style="margin-top:6px">Vor dem Spiel: Heimsieg ${pct(bt.p[0])} · Tipp <b>${bt.tipp[0]}:${bt.tipp[1]}</b></div>`;
   } else if (p && !sp.beendet) {
-    const tipps = [`Tipp <b>${p.tipp[0]}:${p.tipp[1]}</b>`];
-    if (p.tipp_kicktipp && (p.tipp_kicktipp[0] !== p.tipp[0] || p.tipp_kicktipp[1] !== p.tipp[1])) {
-      tipps.push(`<span data-tip="Tipp mit den meisten erwarteten Kicktipp-Punkten">Kicktipp <b>${p.tipp_kicktipp[0]}:${p.tipp_kicktipp[1]}</b></span>`);
-    }
-    if (sp.ki?.tipp) tipps.push(`KI <b>${sp.ki.tipp[0]}:${sp.ki.tipp[1]}</b>`);
-    unten += balken(p.p) + `<div class="tipp" style="margin-top:6px">${tipps.join(" · ")}</div>` + hauptgrund(sp);
+    const bt = besterTipp(sp, ladeRegel());
+    unten += balken(bt.p) + `<div class="tipp" style="margin-top:6px">Tipp <b class="tipp-gross">${bt.tipp[0]}:${bt.tipp[1]}</b> ${quelleMarke(bt)}
+      <span class="muted">· Ø ${zahl(bt.erw, 2)} Pkt.</span>${sp.ki?.tipp ? ` <span class="muted">· KI meint ${sp.ki.tipp[0]}:${sp.ki.tipp[1]}</span>` : ""}</div>` + hauptgrund(sp, bt);
   } else if (vorher && sp.erg) {
-    const ep = vorher.endprognose;
+    const ep = vorher.tipprunde || vorher.kicktipp || vorher.endprognose;
     const treffer = (t) => {
       if (!t) return "";
       const ok = tendenz(t[0], t[1]) === tendenz(sp.erg[0], sp.erg[1]);
@@ -440,25 +468,14 @@ function spielKarte(sp) {
     teile.push(`<div><h4>Tore</h4><div class="tore-liste">${sp.tore.map((t) => `${t.minute ?? "?"}' ${esc(t.name || "?")} (${t.heim}:${t.gast})${t.elfmeter ? " Elfmeter" : ""}${t.eigentor ? " Eigentor" : ""}`).join(" · ")}</div></div>`);
   }
   if (p) {
-    teile.push(`<div><h4>Wahrscheinlichste Ergebnisse</h4><div class="chips">${p.top.map((t) => `<span class="chip">${t.e} · ${pct(t.p)}</span>`).join("")}</div>
-      <div class="small muted" style="margin-top:6px">Erwartete Tore ${zahl(p.lam, 2)} : ${zahl(p.mu, 2)}</div></div>`);
     const markte = [["Über 2,5 Tore", p.ueber25], ["Beide treffen", p.beide_treffen],
       [`${h.kurz} zu Null`, p.zu_null?.[0]], [`${g.kurz} zu Null`, p.zu_null?.[1]]].filter(([, w]) => w != null);
     teile.push(`<div><h4>Tor-Wahrscheinlichkeiten</h4><div class="chips">${markte.map(([n, w]) => `<span class="chip">${esc(n)} · ${pct(w)}</span>`).join("")}</div></div>`);
-    if (p.tipp_kicktipp) {
-      const gleich = p.tipp_kicktipp[0] === p.tipp[0] && p.tipp_kicktipp[1] === p.tipp[1];
-      teile.push(`<div><h4>Für Kicktipp</h4><div class="grund"><span>Bester Tipp <b>${p.tipp_kicktipp[0]}:${p.tipp_kicktipp[1]}</b>${gleich ? " (gleich dem Haupttipp)" : ""}</span><span class="wert">Ø ${zahl(p.kicktipp_erw, 2)} Pkt.</span></div>
-        ${!gleich && p.kicktipp_erw_tipp != null ? `<div class="grund small muted"><span>Haupttipp ${p.tipp[0]}:${p.tipp[1]}</span><span class="wert">Ø ${zahl(p.kicktipp_erw_tipp, 2)} Pkt.</span></div>` : ""}
-        <div class="small muted">Erwartete Punkte bei 4 / 3 / 2 für exakt / Tordifferenz / Tendenz (bei Remis keine Differenz-Punkte).</div></div>`);
-    }
-    let quellen = `<div class="grund"><span>Modell allein</span><span class="wert">${pct(p.p_modell[0])} / ${pct(p.p_modell[1])} / ${pct(p.p_modell[2])}</span></div>`;
-    if (p.p_markt) quellen += `<div class="grund"><span>Buchmacher</span><span class="wert">${pct(p.p_markt[0])} / ${pct(p.p_markt[1])} / ${pct(p.p_markt[2])}</span></div>`;
-    if (sp.ki?.p) quellen += `<div class="grund"><span>KI</span><span class="wert">${pct(sp.ki.p[0])} / ${pct(sp.ki.p[1])} / ${pct(sp.ki.p[2])}</span></div>`;
-    teile.push(`<div><h4>Heim / Remis / Gast nach Quelle</h4>${quellen}</div>`);
     if (!sp.beendet) {
-      const warum = warumBlock(sp);
-      // Begründung und Faktencheck stehen ganz oben in den Details
-      teile.unshift(warum || `<div><h4>Begründung</h4><div class="small">Reines Modell aus Angriffs- und Abwehrstärke, Heimvorteil und Liga-Niveau.</div></div>`, einordnung(sp));
+      const bt = besterTipp(sp, ladeRegel());
+      const warum = warumBlock(sp, bt);
+      // Herkunft des Tipps, Begründung und Faktencheck stehen ganz oben in den Details
+      teile.unshift(entstehung(sp, bt), warum || `<div><h4>Begründung</h4><div class="small">Reines Modell aus Angriffs- und Abwehrstärke, Heimvorteil und Liga-Niveau.</div></div>`, einordnung(sp));
     }
   }
   if (sp.h2h) {
@@ -740,11 +757,13 @@ function zeichneTreffer() {
   const tl = tq?.je_liga?.[d.liga] || {};
   const bl = bt?.je_liga?.[d.liga];
   const echt = tl.endprognose?.n ? tl : null;
+  // Der Tipp, der überall angezeigt wird (Tab Tippen, Kicktipp-Regel); ältere Daten: Kicktipp-Tipp
+  const deinTipp = (k) => (k?.tipprunde?.n ? k.tipprunde : k?.kicktipp);
   const saisons = bt ? bt.saisons.map((s) => `${s}/${String((s + 1) % 100).padStart(2, "0")}`).join(", ") : "";
 
   // 1) Auf einen Blick: echte Prognosen, sobald genug Spiele da sind, sonst Rückwärtstest
-  const basisEcht = echt && echt.endprognose.n >= 30;
-  const haupt = basisEcht ? echt.endprognose : bl?.modell;
+  const basisEcht = echt && deinTipp(echt)?.n >= 30;
+  const haupt = basisEcht ? deinTipp(echt) : deinTipp(bl);
   const regel = basisEcht ? echt.grundregel : bl?.grundregel;
   let blick = "";
   if (haupt?.n) {
@@ -763,11 +782,9 @@ function zeichneTreffer() {
 
   // 2) Wer tippt am besten?
   const tipper = (k) => [
-    ["Angezeigter Tipp", k.endprognose || k.modell, "haupt"],
-    ["Kicktipp-Tipp", k.kicktipp],
-    ["Tipprunde-Tipp", k.tipprunde],
-    ["Rechenmodell allein", k.endprognose ? k.modell : k.nur_modell_ohne_einfluesse],
-    ["Buchmacher", k.markt || k.nur_markt],
+    ["Dein Tipp", deinTipp(k), "haupt"],
+    ["Nur Rechenmodell", k.endprognose ? k.modell : k.nur_modell_ohne_einfluesse],
+    ["Buchmacher, häufigstes Ergebnis", k.markt || k.nur_markt],
     ["KI-Tipp", k.ki],
     ["Immer 2:1", k.grundregel, "regel"],
   ];
@@ -787,16 +804,16 @@ function zeichneTreffer() {
     return `<span class="tipp-urteil ${kl}" data-tip="${exakt ? "exakt (4 Pkt.)" : diff ? "Tordifferenz (3 Pkt.)" : ok ? "Tendenz (2 Pkt.)" : "falsch (0 Pkt.)"}">${t[0]}:${t[1]}</span>`;
   };
   const letzteHtml = letzte.length ? `<div class="card tabelle-wrap"><table class="t">
-      <thead><tr><th>ST</th><th class="l">Spiel</th><th>Ergebnis</th><th>Tipp</th><th>KI</th></tr></thead>
+      <thead><tr><th>ST</th><th class="l">Spiel</th><th>Ergebnis</th><th>Dein Tipp</th><th>KI</th></tr></thead>
       <tbody>${letzte.map((x) => `<tr><td>${x.spieltag}</td><td class="l">${esc(team(x.heim).kurz)} – ${esc(team(x.gast).kurz)}</td>
-        <td><b>${x.ergebnis[0]}:${x.ergebnis[1]}</b></td><td>${urteil(x.tipps.endprognose, x.ergebnis)}</td><td>${urteil(x.tipps.ki, x.ergebnis)}</td></tr>`).join("")}</tbody></table></div>
+        <td><b>${x.ergebnis[0]}:${x.ergebnis[1]}</b></td><td>${urteil(x.tipps.tipprunde || x.tipps.kicktipp || x.tipps.endprognose, x.ergebnis)}</td><td>${urteil(x.tipps.ki, x.ergebnis)}</td></tr>`).join("")}</tbody></table></div>
       <div class="legende" style="margin-top:8px"><span><i class="tu exakt"></i>exakt</span><span><i class="tu diff"></i>Tordifferenz</span><span><i class="tu ok"></i>Tendenz</span><span><i class="tu falsch"></i>falsch</span></div>` : "";
 
   // 4) Ligen im Vergleich (Rückwärtstest)
   const ligenHtml = bt ? `<div class="card tabelle-wrap"><table class="t">
       <thead><tr><th class="l">Liga</th><th>Tendenz</th><th>Ø Punkte</th><th>Exakt</th><th>Tendenz bei „immer 2:1“</th></tr></thead>
       <tbody>${ZUSTAND.index.ligen.map((l) => { const k = bt.je_liga[l.id]; if (!k) return ""; return `<tr class="${l.id === d.liga ? "aktiv" : ""}">
-        <td class="l">${esc(l.name)}</td><td>${pct(k.modell.tendenz, 1)}</td><td>${zahl(k.modell.punkte_schnitt, 2)}</td><td>${pct(k.modell.exakt, 1)}</td><td class="muted">${pct(k.grundregel.tendenz, 1)}</td></tr>`; }).join("")}</tbody></table></div>` : "";
+        <td class="l">${esc(l.name)}</td><td>${pct(deinTipp(k).tendenz, 1)}</td><td>${zahl(deinTipp(k).punkte_schnitt, 2)}</td><td>${pct(deinTipp(k).exakt, 1)}</td><td class="muted">${pct(k.grundregel.tendenz, 1)}</td></tr>`; }).join("")}</tbody></table></div>` : "";
 
   // 5) Technik, eingeklappt
   let technik = "";
@@ -810,7 +827,7 @@ function zeichneTreffer() {
     const gew = Object.entries(e.quoten_gewichte).map(([k, v]) => `<div class="grund small"><span>${Math.round(k * 100)} % Quoten${+k === e.quoten_gewicht ? " ✓" : ""}</span><span class="wert">${zahl(v, 4)}</span></div>`).join("");
     technik = `
       <details class="mehr card technik"><summary>Alle Kennzahlen des Rückwärtstests</summary><div class="mehr-inhalt">
-        ${kennzahlTabelle([["Angezeigter Tipp", bl?.modell], ["Kicktipp-Tipp", bl?.kicktipp], ["Tipprunde-Tipp", bl?.tipprunde], ["Modell ohne Einflüsse/Quoten", bl?.nur_modell_ohne_einfluesse], ["Nur Buchmacher", bl?.nur_markt], ["Immer 2:1", bl?.grundregel]])}
+        ${kennzahlTabelle([["Dein Tipp", deinTipp(bl)], ["Häufigstes Ergebnis statt Punkte-Tipp", bl?.modell], ["Modell ohne Einflüsse/Quoten", bl?.nur_modell_ohne_einfluesse], ["Nur Buchmacher", bl?.nur_markt], ["Immer 2:1", bl?.grundregel]])}
         <div class="small muted">Tordiff. = Tendenz und Tordifferenz richtig. Brier = Güte der Prozentangaben, 0 = perfekt, kleiner = besser.</div></div></details>
       <details class="mehr card technik"><summary>Wie sich das Modell selbst einstellt</summary><div class="mehr-inhalt">
         <div class="small">Jede Woche prüft der Rückwärtstest, welche Zusatz-Einflüsse und wie viel Buchmacher-Anteil die Prognosen verbessern. Die Einflüsse werden Schritt für Schritt dazugenommen: immer der, der am meisten bringt, solange er den Log-Loss um mindestens 0,001 senkt (kleiner = besser). ✓ = aktiv. Stand ${esc(datum(bt.stand))}.</div>
@@ -853,7 +870,7 @@ function zeichneTreffer() {
 
     ${bl ? `<div class="abschnitt"><h3>Rückwärtstest</h3><span class="small muted">${saisons}, nur mit dem Wissen vor jedem Spiel</span></div>
     ${vergleich(bl)}
-    <div class="abschnitt"><h3>Ligen im Vergleich</h3><span class="small muted">angezeigter Tipp im Rückwärtstest</span></div>
+    <div class="abschnitt"><h3>Ligen im Vergleich</h3><span class="small muted">dein Tipp im Rückwärtstest</span></div>
     ${ligenHtml}` : ""}
 
     <div style="display:grid;gap:10px;margin-top:22px">${technik}</div>
@@ -892,15 +909,19 @@ function besterTipp(sp, r) {
   const ziel = markt ? p.p_markt : p.p;
   const m = passeAn(matrix(p.lam, p.mu, p.rho, 10), ziel);
   let best = null;
+  const alle = [];
   for (let a = 0; a <= 5; a++) {
     for (let b = 0; b <= 5; b++) {
       let e = 0;
       for (let i = 0; i < m.length; i++) for (let j = 0; j < m.length; j++) e += m[i][j] * punkteFuer(a, b, i, j, r);
+      alle.push({ tipp: [a, b], erw: e });
       if (!best || e > best.erw + 1e-12) best = { tipp: [a, b], erw: e };
     }
   }
+  best.rangliste = alle.sort((x, y) => y.erw - x.erw).slice(0, 4);
+  best.ergebnisse = m.flatMap((z, i) => z.map((w, j) => ({ e: `${i}:${j}`, p: w }))).sort((x, y) => y.p - x.p).slice(0, 6);
   best.p = ziel;
-  best.quelle = markt ? "Buchmacher" : "Modell";
+  best.quelle = markt ? "Buchmacher" : (p.p_markt && p.quoten_gewicht > 0 ? "Gemischt" : "Modell");
   best.sicher = ziel[tendenz(best.tipp[0], best.tipp[1])];
   return best;
 }

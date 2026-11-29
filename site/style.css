@@ -339,6 +339,15 @@ details.regel summary { font-size: 13.5px; }
 
 /* Begründungen */
 .hauptgrund { margin-top: 4px; color: var(--text-2); }
+.tipp-gross { font-size: 15px; color: var(--text); }
+.quelle-marke { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; vertical-align: 1px; }
+.quelle-marke.markt { background: rgba(var(--seq-rgb), .14); color: var(--accent); }
+.quelle-marke.modell { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+.schritte { margin: 0; padding-left: 1.4em; display: grid; gap: 12px; }
+.schritte li::marker { font-weight: 700; color: var(--accent); }
+.schritt-titel { font-weight: 600; font-size: 13.5px; margin-bottom: 4px; }
+.schritte .grund.aktiv { font-weight: 600; }
+.schritte .grund:not(.aktiv) { color: var(--text-2); }
 .pp { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 .pp.plus { color: var(--good); }
 .pp.minus { color: var(--bad); }
