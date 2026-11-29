@@ -15,7 +15,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-from prognose import archiv, backtest, config, daten, elo, ki, quoten, simulation, verletzungen
+from prognose import archiv, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen
 from prognose.einfluesse import MERKMALE, Einfluesse
 from prognose.modell import ergebnis_matrix
 from prognose.vorhersage import passe_matrix_an, prognose, trainiere
@@ -158,6 +158,7 @@ def main() -> int:
             "zonen": info["zonen"], "aktueller_spieltag": akt_spieltag,
             "spieltage": max(s.spieltag for s in spiele),
             "teams": teams, "spiele": spiele_aus, "tabelle": tab, "simulation": sim, "simulationen": config.SIMULATIONEN,
+            "statistik_vorjahre": statistik.vorjahre(bestand.spiele, liga, config.AKTUELLE_SAISON),
             "liga_staerke": {"angriff": round(float(modell.liga_angriff[list(config.LIGEN).index(liga)]), 3),
                              "abwehr": round(float(modell.liga_abwehr[list(config.LIGEN).index(liga)]), 3)},
         })

@@ -17,6 +17,7 @@ Ein privates Prognose-Tool für die 1. Bundesliga, die 2. Bundesliga und die 3. 
 | Tabellenprognose | 100.000 simulierte Restsaisons (im Browser live 10.000), Schwere des Restprogramms (Ø Elo der Gegner), Formtabelle der letzten 5 Spiele |
 | Stärkewert / Form | Elo-Rating über alle drei Ligen |
 | Tab Tippen | Tippzettel des nächsten Spieltags mit Kopier-Knopf, Tipps passend zur eigenen Punkteregel (Kicktipp, 3/2/1, eigene), Buchmacherquoten voll genutzt, Bonusfragen (Meister, Zonen, Torschützenkönig); fehlen noch Quoten, steht das deutlich darüber |
+| Tab Statistik | je Liga: Tore pro Spiel, Heimsiege, Remis, Über 2,5, beide treffen (jeweils gegen den Schnitt der 5 Vorjahre), häufigste Ergebnisse, Tore nach Spielminute, Serien, Torjäger, Heim- und Auswärtstabelle |
 | Tab Treffer | eingefrorene Prognosen (vor Anpfiff gespeichert), Rückwärtstest über drei Spielzeiten, Liste getesteter Ideen (eingebaut / verworfen), Links zum Selbst-Nachprüfen |
 | KI | Google News (RSS) → Gemini (kostenlos) oder Ollama lokal: Infos mit Quellenlink, eigener KI-Tipp, Vorschau |
 | Live | die Seite holt während der Spiele jede Minute die Stände von OpenLigaDB und rechnet Siegchancen, Tabelle und Tabellenprognose im Browser neu |
@@ -98,6 +99,7 @@ prognose/
   ki.py                Nachrichten + KI
   verletzungen.py      API-Football
   archiv.py            eingefrorene Prognosen, Trefferquote
+  statistik.py         Vergleichszahlen der Vorjahre für den Tab Statistik
 site/                  statische Webseite (index.html, app.js, style.css)
 data/                  Archiv, KI-Ergebnisse, Einstellungen, Zwischenspeicher
 .github/workflows/     automatische Läufe und Veröffentlichung
