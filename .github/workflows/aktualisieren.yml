@@ -3,12 +3,10 @@ name: Prognosen aktualisieren
 
 on:
   schedule:
-    - cron: "0 5 * * *"        # täglich 06:00 (Winterzeit) bzw. 07:00 (Sommerzeit)
-    - cron: "0 22 * * 5,6,0,1"  # Fr–Mo abends 23:00 (Winterzeit) nach den Spielen
-    - cron: "0 17 * * 5"        # Fr 18:00 (Winterzeit): Quoten fürs Freitagsspiel holen, bevor es angepfiffen wird
+    - cron: "0 * * * *"        # stündlich zur vollen Stunde (GitHub startet teils einige Minuten später)
   push:                       # neue Version von Seite oder Programm sofort veröffentlichen
     branches: [main]
-    paths: ["site/**", "prognose/**", "run.py", "requirements.txt", ".github/workflows/**"]
+    paths: ["site/**", "prognose/**", "run.py", "requirements.txt", ".github/workflows/**", "data/ki/**"]  # data/ki: neue KI-Tipps vom PC sofort zeigen
   workflow_dispatch:
     inputs:
       backtest:
@@ -23,7 +21,7 @@ permissions:
 
 concurrency:
   group: prognosen
-  cancel-in-progress: false
+  cancel-in-progress: false   # ein laufender Lauf wird nicht abgebrochen, der nächste wartet
 
 jobs:
   rechnen:

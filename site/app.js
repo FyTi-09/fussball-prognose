@@ -262,6 +262,137 @@ function kiBox(ki, sp) {
     <div class="muted small" style="margin-top:4px">Automatisch erstellt, Stand ${esc(datum(ki.stand))}. Nur Aussagen mit Quelle werden angezeigt.</div></div>`;
 }
 
+/* ---------- Begründungen: warum dieser Tipp? ---------- */
+const TENDENZ_NAME = (t, h, g) => [`Sieg ${h.kurz}`, "Remis", `Sieg ${g.kurz}`][t];
+function prozentText(k) { return `${Math.abs(Math.round((k - 1) * 100))} %`; }
+
+// Jeder Modellteil als Satz mit echter Kennzahl, dazu sein Beitrag (Prozentpunkte je Ausgang)
+// Satz und Kurzform für einen Einfluss aus dem Rückwärtstest (Form, Elo, Heimstärke …)
+function einflussText(art, sp, h, g) {
+  const i = sp.info || {};
+  const vz = (x) => (x > 0 ? "+" : x < 0 ? "−" : "±") + zahl(Math.abs(x), 1);
+  const wer = (paar) => [h, g].filter((_, k) => paar?.[k]).map((t) => t.kurz).join(" und ");
+  switch (art) {
+    case "einfluss_form": {
+      const besser = i.form_heim >= i.form_gast ? h : g;
+      return { text: `Form (letzte 5): ${h.kurz} ${vz(i.form_heim)} Tore/Spiel, ${g.kurz} ${vz(i.form_gast)}`, kurz: `Form ${besser.kurz}` };
+    }
+    case "einfluss_elo": {
+      const besser = i.elo_heim >= i.elo_gast ? h : g;
+      return { text: `Elo-Stärke: ${h.kurz} ${i.elo_heim} gegen ${g.kurz} ${i.elo_gast}`, kurz: `Elo ${besser.kurz}` };
+    }
+    case "einfluss_heimstaerke":
+      return { text: `${h.kurz} ist zu Hause ${i.heimstaerke >= 0 ? "stärker" : "schwächer"} als auswärts – mehr als bei anderen Teams üblich`,
+        kurz: `Heimstärke ${h.kurz}` };
+    case "einfluss_aufsteiger":
+      return { text: `Aufsteiger-Schwung: ${wer(i.aufsteiger) || "Aufsteiger"} (wirkt in der Hinrunde)`, kurz: `Aufsteiger ${wer(i.aufsteiger)}` };
+    case "einfluss_absteiger":
+      return { text: `Nach dem Abstieg: ${wer(i.absteiger) || "Absteiger"} (wirkt in der Hinrunde)`, kurz: `Absteiger ${wer(i.absteiger)}` };
+    case "einfluss_ruhetage":
+      return { text: `Ruhetage: ${h.kurz} ${zahl(i.ruhe_heim, 0)}, ${g.kurz} ${zahl(i.ruhe_gast, 0)}`, kurz: "Ruhetage" };
+    case "einfluss_nichts_eigen":
+    case "einfluss_nichts_gegner": {
+      const w = [[h, i.nichts_heim], [g, i.nichts_gast]].filter(([, f]) => f).map(([t]) => t.kurz).join(" und ");
+      return { text: `${w || "Ein Team"} hat tabellarisch nichts mehr zu spielen`, kurz: "Motivation" };
+    }
+    case "einfluss_weitere":
+      return { text: "Weitere kleine Einflüsse zusammen", kurz: "weitere Einflüsse" };
+    default:
+      return null;
+  }
+}
+
+function gruendeListe(sp) {
+  const p = sp.prognose, h = team(sp.heim), g = team(sp.gast), d = daten();
+  if (!p?.warum) return [];
+  const liste = p.warum.faktoren.map((f) => {
+    const k = f.kennzahl, mehr = k >= 1;
+    const text = {
+      heimvorteil: `Heimvorteil: In der ${d.name} treffen Heimteams ${prozentText(k)} öfter`,
+      angriff_heim: `${h.kurz} trifft ${prozentText(k)} ${mehr ? "mehr" : "weniger"} als der Liga-Schnitt`,
+      abwehr_gast: `${g.kurz} kassiert ${prozentText(k)} ${mehr ? "mehr" : "weniger"} Gegentore als der Schnitt`,
+      angriff_gast: `${g.kurz} trifft ${prozentText(k)} ${mehr ? "mehr" : "weniger"} als der Liga-Schnitt`,
+      abwehr_heim: `${h.kurz} kassiert ${prozentText(k)} ${mehr ? "mehr" : "weniger"} Gegentore als der Schnitt`,
+      spielplan: `Spielplan: ${(p.begruendung || []).filter((x) => !x.text.startsWith("Buchmacher")).map((x) => x.text).join(", ") || "Ruhetage und Motivation"}`,
+    }[f.art] || f.art;
+    const kurz = {
+      heimvorteil: "Heimvorteil",
+      angriff_heim: `${mehr ? "starker" : "schwacher"} Angriff ${h.kurz}`,
+      abwehr_gast: `${mehr ? "anfällige" : "starke"} Abwehr ${g.kurz}`,
+      angriff_gast: `${mehr ? "starker" : "schwacher"} Angriff ${g.kurz}`,
+      abwehr_heim: `${mehr ? "anfällige" : "starke"} Abwehr ${h.kurz}`,
+      spielplan: "Spielplan",
+    }[f.art] || f.art;
+    const ein = f.art.startsWith("einfluss_") ? einflussText(f.art, sp, h, g) : null;
+    return { art: f.art, text: ein ? ein.text : text, kurz: ein ? ein.kurz : kurz, pp: f.pp };
+  });
+  if (p.p_markt && p.quoten_gewicht > 0) {
+    liste.push({ art: "markt", kurz: "Buchmacherquoten",
+      text: `Buchmacher sehen ${pct(p.p_markt[0])} / ${pct(p.p_markt[1])} / ${pct(p.p_markt[2])} (zu ${Math.round(p.quoten_gewicht * 100)} % eingerechnet)`,
+      pp: [0, 1, 2].map((i) => Math.round((p.p[i] - p.p_modell[i]) * 1000) / 10) });
+  }
+  return liste;
+}
+
+// Wichtigste Gründe für die getippte Tendenz (kurz, für die Karte)
+function hauptgrund(sp) {
+  const p = sp.prognose;
+  const t = tendenz(p.tipp[0], p.tipp[1]);
+  const liste = gruendeListe(sp).filter((x) => x.pp[t] > 0.5).sort((a, b) => b.pp[t] - a.pp[t]);
+  if (!liste.length) return "";
+  const ohneHeim = liste.filter((x) => x.art !== "heimvorteil");
+  const wahl = (ohneHeim[0] && ohneHeim[0].pp[t] >= 3) ? ohneHeim.slice(0, 2) : liste.slice(0, 2);
+  return `<div class="hauptgrund small">Grund: ${wahl.map((x) => `${esc(x.kurz)} <span class="pp plus">+${zahl(x.pp[t])}</span>`).join(" · ")}</div>`;
+}
+
+function warumBlock(sp) {
+  const p = sp.prognose, h = team(sp.heim), g = team(sp.gast), d = daten();
+  const t = tendenz(p.tipp[0], p.tipp[1]);
+  const liste = gruendeListe(sp);
+  if (!liste.length) return "";
+  const ziel = TENDENZ_NAME(t, h, g);
+  const b = p.warum.basis;
+  const zeilen = liste.slice().sort((x, y) => Math.abs(y.pp[t]) - Math.abs(x.pp[t])).map((x) => {
+    const v = x.pp[t];
+    const breite = Math.min(100, Math.abs(v) * 4);
+    return `<div class="warum-zeile"><span>${esc(x.text)}</span>
+      <span class="warum-balken"><i class="${v >= 0 ? "plus" : "minus"}" style="width:${breite}%"></i></span>
+      <span class="pp ${v >= 0 ? "plus" : "minus"}">${v >= 0 ? "+" : "−"}${zahl(Math.abs(v))}</span></div>`;
+  }).join("");
+  const tw = (p.top || []).find((x) => x.e === `${p.tipp[0]}:${p.tipp[1]}`);
+  return `<div><h4>Warum ${p.tipp[0]}:${p.tipp[1]}?</h4>
+    <div class="small muted" style="margin-bottom:6px">Ausgangslage: zwei durchschnittliche Teams der ${esc(d.name)} auf neutralem Platz – Heim ${pct(b[0])} · Remis ${pct(b[1])} · Gast ${pct(b[2])}. So verändert jeder Punkt die Chance auf <b>${esc(ziel)}</b> (in Prozentpunkten):</div>
+    ${zeilen}
+    <div class="warum-ergebnis">Ergebnis: <b>${esc(ziel)} ${pct(p.p[t])}</b> – die wahrscheinlichste Tendenz. Darin ist <b>${p.tipp[0]}:${p.tipp[1]}</b> das häufigste Ergebnis${tw ? ` (${pct(tw.p, 1)})` : ""}; erwartete Tore ${zahl(p.lam, 1)} : ${zahl(p.mu, 1)}.</div></div>`;
+}
+
+// Faktencheck: echte Zahlen dieser Saison (Einordnung; das Modell rechnet mit allen Spielen)
+function einordnung(sp) {
+  const d = daten(), h = team(sp.heim), g = team(sp.gast);
+  const formHtml = (t) => {
+    const f = (t.elo_verlauf || []).slice(-5);
+    if (!f.length) return '<span class="muted">–</span>';
+    const pkt = f.reduce((a, x) => a + (x.e === "S" ? 3 : x.e === "U" ? 1 : 0), 0);
+    return `<span class="form">${f.map((x) => `<i class="f-${x.e}" title="${x.heim ? "H" : "A"} ${esc(x.tore)} gegen ${esc(team(x.geg).kurz)}">${x.e}</i>`).join("")}</span> <span class="muted">${pkt} Pkt.</span>`;
+  };
+  const tab = (id) => (d.tabelle || []).find((z) => z.id === id);
+  const bilanz = (id, heim) => {
+    const liste = d.spiele.filter((x) => x.beendet && x.erg && (heim ? x.heim === id : x.gast === id));
+    const r = [0, 0, 0]; let tore = 0, gegen = 0;
+    liste.forEach((x) => { const [a, b] = heim ? x.erg : [x.erg[1], x.erg[0]]; tore += a; gegen += b; r[a > b ? 0 : a === b ? 1 : 2]++; });
+    return liste.length ? `${r[0]}-${r[1]}-${r[2]} <span class="muted">(${tore}:${gegen})</span>` : '<span class="muted">–</span>';
+  };
+  const th = tab(sp.heim), tg = tab(sp.gast);
+  const zeile = (name, a, b) => `<tr><td>${a}</td><th>${name}</th><td>${b}</td></tr>`;
+  return `<div><h4>Faktencheck</h4><table class="fakten"><thead><tr><td><b>${esc(h.kurz)}</b></td><th></th><td><b>${esc(g.kurz)}</b></td></tr></thead><tbody>
+    ${zeile("Tabelle", th ? `${th.platz}. · ${th.pkt} Pkt.` : "–", tg ? `${tg.platz}. · ${tg.pkt} Pkt.` : "–")}
+    ${zeile("Form (5)", formHtml(h), formHtml(g))}
+    ${zeile("Heim / Auswärts", bilanz(sp.heim, true), bilanz(sp.gast, false))}
+    ${zeile("Elo", h.elo ?? "–", g.elo ?? "–")}
+    ${sp.info ? zeile("Ruhetage", zahl(sp.info.ruhe_heim, 0), zahl(sp.info.ruhe_gast, 0)) : ""}
+  </tbody></table><div class="small muted" style="margin-top:4px">Bilanz als Siege-Remis-Niederlagen, in Klammern Tore. Zur Einordnung: Das Modell bewertet die Stärke aus allen Spielen der letzten Jahre, neuere zählen mehr.</div></div>`;
+}
+
 function spielKarte(sp) {
   const h = team(sp.heim), g = team(sp.gast);
   const p = sp.prognose;
@@ -285,7 +416,7 @@ function spielKarte(sp) {
       tipps.push(`<span title="Tipp mit den meisten erwarteten Kicktipp-Punkten">Kicktipp <b>${p.tipp_kicktipp[0]}:${p.tipp_kicktipp[1]}</b></span>`);
     }
     if (sp.ki?.tipp) tipps.push(`KI <b>${sp.ki.tipp[0]}:${sp.ki.tipp[1]}</b>`);
-    unten += balken(p.p) + `<div class="tipp" style="margin-top:6px">${tipps.join(" · ")}</div>`;
+    unten += balken(p.p) + `<div class="tipp" style="margin-top:6px">${tipps.join(" · ")}</div>` + hauptgrund(sp);
   } else if (vorher && sp.erg) {
     const ep = vorher.endprognose;
     const treffer = (t) => {
@@ -323,9 +454,11 @@ function spielKarte(sp) {
     if (p.p_markt) quellen += `<div class="grund"><span>Buchmacher</span><span class="wert">${pct(p.p_markt[0])} / ${pct(p.p_markt[1])} / ${pct(p.p_markt[2])}</span></div>`;
     if (sp.ki?.p) quellen += `<div class="grund"><span>KI</span><span class="wert">${pct(sp.ki.p[0])} / ${pct(sp.ki.p[1])} / ${pct(sp.ki.p[2])}</span></div>`;
     teile.push(`<div><h4>Heim / Remis / Gast nach Quelle</h4>${quellen}</div>`);
-    const gruende = (p.begruendung || []).map((g) => `<div class="grund"><span>${esc(g.text)}</span><span class="wert">${g.heimsieg_pp > 0 ? "+" : ""}${zahl(g.heimsieg_pp)} %-Pkt. Heimsieg</span></div>`).join("");
-    const info = sp.info ? `<div class="small muted">Ruhetage vor dem Spiel: ${esc(h.kurz)} ${zahl(sp.info.ruhe_heim, 0)}, ${esc(g.kurz)} ${zahl(sp.info.ruhe_gast, 0)}</div>` : "";
-    teile.push(`<div><h4>Begründung</h4>${gruende || `<div class="small">Reines Modell aus Angriffs- und Abwehrstärke, Heimvorteil und Liga-Niveau.</div>`}${info}</div>`);
+    if (!sp.beendet) {
+      const warum = warumBlock(sp);
+      // Begründung und Faktencheck stehen ganz oben in den Details
+      teile.unshift(warum || `<div><h4>Begründung</h4><div class="small">Reines Modell aus Angriffs- und Abwehrstärke, Heimvorteil und Liga-Niveau.</div></div>`, einordnung(sp));
+    }
   }
   if (sp.h2h) {
     if (sp.h2h.length) {
@@ -668,17 +801,20 @@ function zeichneTreffer() {
   let technik = "";
   if (bt) {
     const e = bt.einfluesse;
-    const NAMEN_E = { ruhetage: "Ruhetage", nichts_eigen: "„nichts mehr zu spielen“ (eigene Tore)", nichts_gegner: "„nichts mehr zu spielen“ (Gegentore)" };
-    const getestet = Object.entries(e.getestet).sort((a, b) => a[1] - b[1]).map(([k, v]) => `<div class="grund small"><span>${k === "ohne" ? "ohne Zusatz-Einflüsse" : k.split("+").map((x) => NAMEN_E[x] || x).join(" + ")}</span><span class="wert">${zahl(v, 4)}</span></div>`).join("");
+    const NAMEN_E = { ruhetage: "Ruhetage", nichts_eigen: "„nichts mehr zu spielen“ (eigene Tore)", nichts_gegner: "„nichts mehr zu spielen“ (Gegentore)",
+      form: "Form (letzte 5 Spiele)", elo: "Elo-Stärke", heimstaerke: "persönliche Heimstärke", aufsteiger: "Aufsteiger-Schwung", absteiger: "Absteiger" };
+    const getestet = e.einzeln
+      ? Object.entries(e.einzeln).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="grund small"><span>${esc(NAMEN_E[k] || k)}${e.aktiv.includes(k) ? " ✓" : ""}</span><span class="wert ${v > 0 ? "pp plus" : v < 0 ? "pp minus" : ""}">${v > 0 ? "besser" : v < 0 ? "schlechter" : "gleich"} um ${zahl(Math.abs(v), 4)}</span></div>`).join("")
+      : Object.entries(e.getestet).sort((a, b) => a[1] - b[1]).map(([k, v]) => `<div class="grund small"><span>${k === "ohne" ? "ohne Zusatz-Einflüsse" : k.split("+").map((x) => NAMEN_E[x] || x).join(" + ")}</span><span class="wert">${zahl(v, 4)}</span></div>`).join("");
     const gew = Object.entries(e.quoten_gewichte).map(([k, v]) => `<div class="grund small"><span>${Math.round(k * 100)} % Quoten${+k === e.quoten_gewicht ? " ✓" : ""}</span><span class="wert">${zahl(v, 4)}</span></div>`).join("");
     technik = `
       <details class="mehr card technik"><summary>Alle Kennzahlen des Rückwärtstests</summary><div class="mehr-inhalt">
         ${kennzahlTabelle([["Angezeigter Tipp", bl?.modell], ["Kicktipp-Tipp", bl?.kicktipp], ["Tipprunde-Tipp", bl?.tipprunde], ["Modell ohne Einflüsse/Quoten", bl?.nur_modell_ohne_einfluesse], ["Nur Buchmacher", bl?.nur_markt], ["Immer 2:1", bl?.grundregel]])}
         <div class="small muted">Tordiff. = Tendenz und Tordifferenz richtig. Brier = Güte der Prozentangaben, 0 = perfekt, kleiner = besser.</div></div></details>
       <details class="mehr card technik"><summary>Wie sich das Modell selbst einstellt</summary><div class="mehr-inhalt">
-        <div class="small">Jede Woche prüft der Rückwärtstest, welche Zusatz-Einflüsse und wie viel Buchmacher-Anteil die Prognosen verbessern. Übernommen wird nur, was den Log-Loss um mindestens 0,001 senkt (kleiner = besser). Stand ${esc(datum(bt.stand))}.</div>
-        <div><h4>Spielplan-Einflüsse</h4>${getestet}<div class="small" style="margin-top:4px">Aktiv: <b>${e.aktiv.length ? e.aktiv.map((x) => NAMEN_E[x] || x).join(", ") : "keine"}</b></div></div>
-        <div><h4>Anteil Buchmacherquoten (${e.spiele_mit_quoten} Spiele, 1./2. BL)</h4>${gew}<div class="small" style="margin-top:4px">Gewählt: <b>${Math.round(e.quoten_gewicht * 100)} %</b> (höchstens 50 %)</div></div>
+        <div class="small">Jede Woche prüft der Rückwärtstest, welche Zusatz-Einflüsse und wie viel Buchmacher-Anteil die Prognosen verbessern. Die Einflüsse werden Schritt für Schritt dazugenommen: immer der, der am meisten bringt, solange er den Log-Loss um mindestens 0,001 senkt (kleiner = besser). ✓ = aktiv. Stand ${esc(datum(bt.stand))}.</div>
+        <div><h4>Einflüsse einzeln getestet (Log-Loss gegenüber ohne)</h4>${getestet}<div class="small" style="margin-top:4px">Aktiv: <b>${e.aktiv.length ? e.aktiv.map((x) => NAMEN_E[x] || x).join(", ") : "keine"}</b></div></div>
+        <div><h4>Anteil Buchmacherquoten (${e.spiele_mit_quoten} Spiele, 1./2. BL)</h4>${gew}<div class="small" style="margin-top:4px">Gewählt: <b>${Math.round(e.quoten_gewicht * 100)} %</b></div></div>
       </div></details>`;
   }
 
