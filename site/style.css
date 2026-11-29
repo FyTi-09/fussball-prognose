@@ -200,8 +200,11 @@ td.heat { min-width: 44px; }
 .tooltip {
   position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
   border-radius: 8px; padding: 6px 9px; font-size: 12.5px; box-shadow: 0 4px 12px rgba(0,0,0,.12);
-  white-space: nowrap; transform: translate(-50%, -110%); display: none; z-index: 5;
+  white-space: normal; max-width: min(320px, calc(100vw - 16px)); width: max-content;
+  transform: translate(-50%, -110%); display: none; z-index: 50;
 }
+[data-tip] { cursor: help; }
+@media (hover: none) { th[data-tip], .grund span[data-tip] { text-decoration: underline dotted var(--text-3); text-underline-offset: 3px; } }
 
 /* Trefferquote */
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
@@ -275,6 +278,9 @@ table.t tr.aktiv td { font-weight: 600; background: var(--surface-2); }
 .tz-team img { width: 20px; height: 20px; object-fit: contain; flex: none; }
 .tz-tipp { font-size: 19px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .tz-fuss { margin: 8px 2px 0; }
+.tz-tipp.ohne-quote { color: var(--text-3); }
+.quoten-hinweis { padding: 10px 14px; margin-bottom: 10px; font-size: 13.5px; color: var(--text-2); border-left: 3px solid var(--gast); }
+.quoten-hinweis b { color: var(--text); }
 details.regel { margin-top: 18px; padding: 10px 14px; }
 details.regel summary { font-size: 13.5px; }
 .regel-inhalt { display: grid; gap: 10px; padding-top: 12px; font-size: 13.5px; }
@@ -333,6 +339,15 @@ details.regel summary { font-size: 13.5px; }
 
 /* Begründungen */
 .hauptgrund { margin-top: 4px; color: var(--text-2); }
+.tipp-gross { font-size: 15px; color: var(--text); }
+.quelle-marke { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; vertical-align: 1px; }
+.quelle-marke.markt { background: rgba(var(--seq-rgb), .14); color: var(--accent); }
+.quelle-marke.modell { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+.schritte { margin: 0; padding-left: 1.4em; display: grid; gap: 12px; }
+.schritte li::marker { font-weight: 700; color: var(--accent); }
+.schritt-titel { font-weight: 600; font-size: 13.5px; margin-bottom: 4px; }
+.schritte .grund.aktiv { font-weight: 600; }
+.schritte .grund:not(.aktiv) { color: var(--text-2); }
 .pp { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 .pp.plus { color: var(--good); }
 .pp.minus { color: var(--bad); }
@@ -354,3 +369,9 @@ table.fakten th { color: var(--text-3); font-weight: 500; text-align: center; wh
 .form .f-U { background: #9a988f; }
 .form .f-N { background: var(--bad); }
 @media (max-width: 560px) { .warum-zeile { grid-template-columns: 1fr 40px 3.4em; font-size: 13px; } }
+
+/* App installieren */
+[hidden] { display: none !important; }
+.kopf-knoepfe { display: flex; gap: 8px; align-items: center; }
+#installieren { font-weight: 600; color: var(--accent); }
+.install-hilfe { padding: 14px 16px; margin: 0 0 14px; font-size: 14px; display: grid; gap: 8px; }

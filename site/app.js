@@ -9,7 +9,8 @@
 
 const API = "https://api.openligadb.de";
 const LIVE_INTERVALL = 60_000;
-const LIVE_SIMULATIONEN = 4000;
+const LIVE_SIMULATIONEN = 10000;
+const QUELLE = "https://github.com/FyTi-09/fussball-prognose";   // für „Selbst nachprüfen“   // im Browser, jede Minute während der Spiele
 const ZUSTAND = {
   index: null, daten: {}, treffer: null, backtest: null,
   liga: null, ansicht: "spieltag", spieltag: {}, team: null,
@@ -335,9 +336,8 @@ function gruendeListe(sp) {
 }
 
 // Wichtigste Gründe für die getippte Tendenz (kurz, für die Karte)
-function hauptgrund(sp) {
-  const p = sp.prognose;
-  const t = tendenz(p.tipp[0], p.tipp[1]);
+function hauptgrund(sp, bt) {
+  const t = tendenz(bt.tipp[0], bt.tipp[1]);
   const liste = gruendeListe(sp).filter((x) => x.pp[t] > 0.5).sort((a, b) => b.pp[t] - a.pp[t]);
   if (!liste.length) return "";
   const ohneHeim = liste.filter((x) => x.art !== "heimvorteil");
@@ -345,9 +345,9 @@ function hauptgrund(sp) {
   return `<div class="hauptgrund small">Grund: ${wahl.map((x) => `${esc(x.kurz)} <span class="pp plus">+${zahl(x.pp[t])}</span>`).join(" · ")}</div>`;
 }
 
-function warumBlock(sp) {
+function warumBlock(sp, bt) {
   const p = sp.prognose, h = team(sp.heim), g = team(sp.gast), d = daten();
-  const t = tendenz(p.tipp[0], p.tipp[1]);
+  const t = tendenz(bt.tipp[0], bt.tipp[1]);
   const liste = gruendeListe(sp);
   if (!liste.length) return "";
   const ziel = TENDENZ_NAME(t, h, g);
@@ -359,11 +359,42 @@ function warumBlock(sp) {
       <span class="warum-balken"><i class="${v >= 0 ? "plus" : "minus"}" style="width:${breite}%"></i></span>
       <span class="pp ${v >= 0 ? "plus" : "minus"}">${v >= 0 ? "+" : "−"}${zahl(Math.abs(v))}</span></div>`;
   }).join("");
-  const tw = (p.top || []).find((x) => x.e === `${p.tipp[0]}:${p.tipp[1]}`);
-  return `<div><h4>Warum ${p.tipp[0]}:${p.tipp[1]}?</h4>
+  return `<div><h4>Warum ${esc(ziel)}?</h4>
     <div class="small muted" style="margin-bottom:6px">Ausgangslage: zwei durchschnittliche Teams der ${esc(d.name)} auf neutralem Platz – Heim ${pct(b[0])} · Remis ${pct(b[1])} · Gast ${pct(b[2])}. So verändert jeder Punkt die Chance auf <b>${esc(ziel)}</b> (in Prozentpunkten):</div>
     ${zeilen}
-    <div class="warum-ergebnis">Ergebnis: <b>${esc(ziel)} ${pct(p.p[t])}</b> – die wahrscheinlichste Tendenz. Darin ist <b>${p.tipp[0]}:${p.tipp[1]}</b> das häufigste Ergebnis${tw ? ` (${pct(tw.p, 1)})` : ""}; erwartete Tore ${zahl(p.lam, 1)} : ${zahl(p.mu, 1)}.</div></div>`;
+    <div class="warum-ergebnis">Ergebnis: <b>${esc(ziel)} ${pct(bt.p[t])}</b>.</div></div>`;
+}
+
+/* Woher kommt der Tipp? Drei Schritte, für jedes Spiel gleich aufgebaut. */
+function quelleMarke(bt) {
+  const text = { Buchmacher: "aus Buchmacherquoten", Gemischt: "Modell + Quoten", Modell: "aus Rechenmodell" }[bt.quelle];
+  const tip = bt.quelle === "Modell" ? "Für dieses Spiel gibt es noch keine Buchmacherquoten – der Tipp beruht nur auf dem Rechenmodell."
+    : "Die Chancen kommen von den Buchmachern (im Rückwärtstest die meisten Punkte).";
+  return `<span class="quelle-marke ${bt.quelle === "Modell" ? "modell" : "markt"}" data-tip="${esc(tip)}">${text}</span>`;
+}
+function entstehung(sp, bt) {
+  const p = sp.prognose, r = ladeRegel(), h = team(sp.heim), g = team(sp.gast);
+  const drei = (x) => `${pct(x[0])} / ${pct(x[1])} / ${pct(x[2])}`;
+  const quellen = [
+    ["Buchmacherquoten", p.p_markt, bt.quelle === "Buchmacher"],
+    ["Rechenmodell", p.p_modell, bt.quelle === "Modell"],
+    ...(bt.quelle === "Gemischt" ? [["Mischung", p.p, true]] : []),
+    ["KI (nur zum Vergleich)", sp.ki?.p, false],
+  ];
+  const regelText = r.vorlage !== "eigen" && REGEL_VORLAGEN[r.vorlage] ? REGEL_VORLAGEN[r.vorlage].name : `eigene Regel (${r.exakt} / ${r.diff} / ${r.tendenz})`;
+  const gewaehlt = (x) => x.tipp[0] === bt.tipp[0] && x.tipp[1] === bt.tipp[1];
+  return `<div class="entstehung"><h4>So entsteht der Tipp ${bt.tipp[0]}:${bt.tipp[1]}</h4>
+    <ol class="schritte">
+      <li><div class="schritt-titel">Chancen ${esc(h.kurz)} / Remis / ${esc(g.kurz)}</div>
+        ${quellen.map(([name, w, aktiv]) => `<div class="grund${aktiv ? " aktiv" : ""}"><span>${aktiv ? "✓ " : ""}${esc(name)}</span><span class="wert">${w ? drei(w) : '<span class="muted">noch keine</span>'}</span></div>`).join("")}
+        <div class="small muted">✓ = verwendet. ${bt.quelle === "Modell" ? "Sobald Buchmacherquoten da sind, werden sie verwendet – im Rückwärtstest brachten sie rund 0,06 Punkte mehr pro Spiel." : "Buchmacherquoten brachten im Rückwärtstest die meisten Punkte."}</div></li>
+      <li><div class="schritt-titel">Wahrscheinlichste Ergebnisse</div>
+        <div class="chips">${bt.ergebnisse.map((x) => `<span class="chip">${x.e} · ${pct(x.p)}</span>`).join("")}</div>
+        <div class="small muted">aus erwarteten Toren ${zahl(p.lam, 1)} : ${zahl(p.mu, 1)}, passend zu den verwendeten Chancen</div></li>
+      <li><div class="schritt-titel">Tipp mit den meisten erwarteten Punkten (${esc(regelText)})</div>
+        ${bt.rangliste.map((x) => `<div class="grund${gewaehlt(x) ? " aktiv" : ""}"><span>${gewaehlt(x) ? "✓ " : ""}${x.tipp[0]}:${x.tipp[1]}</span><span class="wert">Ø ${zahl(x.erw, 2)} Pkt.</span></div>`).join("")}
+        <div class="small muted">Nicht immer das häufigste Ergebnis: Gezählt wird, wie viele Punkte ein Tipp im Schnitt über alle möglichen Ausgänge bringt. Die Regel stellst du im Tab Tippen ein.</div></li>
+    </ol></div>`;
 }
 
 // Faktencheck: echte Zahlen dieser Saison (Einordnung; das Modell rechnet mit allen Spielen)
@@ -373,7 +404,7 @@ function einordnung(sp) {
     const f = (t.elo_verlauf || []).slice(-5);
     if (!f.length) return '<span class="muted">–</span>';
     const pkt = f.reduce((a, x) => a + (x.e === "S" ? 3 : x.e === "U" ? 1 : 0), 0);
-    return `<span class="form">${f.map((x) => `<i class="f-${x.e}" title="${x.heim ? "H" : "A"} ${esc(x.tore)} gegen ${esc(team(x.geg).kurz)}">${x.e}</i>`).join("")}</span> <span class="muted">${pkt} Pkt.</span>`;
+    return `<span class="form">${f.map((x) => `<i class="f-${x.e}" data-tip="${x.heim ? "Heim" : "Auswärts"} ${esc(x.tore)} gegen ${esc(team(x.geg).kurz)}">${x.e}</i>`).join("")}</span> <span class="muted">${pkt} Pkt.</span>`;
   };
   const tab = (id) => (d.tabelle || []).find((z) => z.id === id);
   const bilanz = (id, heim) => {
@@ -409,16 +440,14 @@ function spielKarte(sp) {
 
   let unten = "";
   if (live) {
-    unten += balken(live.p) + `<div class="tipp" style="margin-top:6px">Vor dem Spiel: Heimsieg ${pct(p.p[0])} · Tipp <b>${p.tipp[0]}:${p.tipp[1]}</b></div>`;
+    const bt = besterTipp(sp, ladeRegel());
+    unten += balken(live.p) + `<div class="tipp" style="margin-top:6px">Vor dem Spiel: Heimsieg ${pct(bt.p[0])} · Tipp <b>${bt.tipp[0]}:${bt.tipp[1]}</b></div>`;
   } else if (p && !sp.beendet) {
-    const tipps = [`Tipp <b>${p.tipp[0]}:${p.tipp[1]}</b>`];
-    if (p.tipp_kicktipp && (p.tipp_kicktipp[0] !== p.tipp[0] || p.tipp_kicktipp[1] !== p.tipp[1])) {
-      tipps.push(`<span title="Tipp mit den meisten erwarteten Kicktipp-Punkten">Kicktipp <b>${p.tipp_kicktipp[0]}:${p.tipp_kicktipp[1]}</b></span>`);
-    }
-    if (sp.ki?.tipp) tipps.push(`KI <b>${sp.ki.tipp[0]}:${sp.ki.tipp[1]}</b>`);
-    unten += balken(p.p) + `<div class="tipp" style="margin-top:6px">${tipps.join(" · ")}</div>` + hauptgrund(sp);
+    const bt = besterTipp(sp, ladeRegel());
+    unten += balken(bt.p) + `<div class="tipp" style="margin-top:6px">Tipp <b class="tipp-gross">${bt.tipp[0]}:${bt.tipp[1]}</b> ${quelleMarke(bt)}
+      <span class="muted">· Ø ${zahl(bt.erw, 2)} Pkt.</span>${sp.ki?.tipp ? ` <span class="muted">· KI meint ${sp.ki.tipp[0]}:${sp.ki.tipp[1]}</span>` : ""}</div>` + hauptgrund(sp, bt);
   } else if (vorher && sp.erg) {
-    const ep = vorher.endprognose;
+    const ep = vorher.tipprunde || vorher.kicktipp || vorher.endprognose;
     const treffer = (t) => {
       if (!t) return "";
       const ok = tendenz(t[0], t[1]) === tendenz(sp.erg[0], sp.erg[1]);
@@ -439,25 +468,14 @@ function spielKarte(sp) {
     teile.push(`<div><h4>Tore</h4><div class="tore-liste">${sp.tore.map((t) => `${t.minute ?? "?"}' ${esc(t.name || "?")} (${t.heim}:${t.gast})${t.elfmeter ? " Elfmeter" : ""}${t.eigentor ? " Eigentor" : ""}`).join(" · ")}</div></div>`);
   }
   if (p) {
-    teile.push(`<div><h4>Wahrscheinlichste Ergebnisse</h4><div class="chips">${p.top.map((t) => `<span class="chip">${t.e} · ${pct(t.p)}</span>`).join("")}</div>
-      <div class="small muted" style="margin-top:6px">Erwartete Tore ${zahl(p.lam, 2)} : ${zahl(p.mu, 2)}</div></div>`);
     const markte = [["Über 2,5 Tore", p.ueber25], ["Beide treffen", p.beide_treffen],
       [`${h.kurz} zu Null`, p.zu_null?.[0]], [`${g.kurz} zu Null`, p.zu_null?.[1]]].filter(([, w]) => w != null);
     teile.push(`<div><h4>Tor-Wahrscheinlichkeiten</h4><div class="chips">${markte.map(([n, w]) => `<span class="chip">${esc(n)} · ${pct(w)}</span>`).join("")}</div></div>`);
-    if (p.tipp_kicktipp) {
-      const gleich = p.tipp_kicktipp[0] === p.tipp[0] && p.tipp_kicktipp[1] === p.tipp[1];
-      teile.push(`<div><h4>Für Kicktipp</h4><div class="grund"><span>Bester Tipp <b>${p.tipp_kicktipp[0]}:${p.tipp_kicktipp[1]}</b>${gleich ? " (gleich dem Haupttipp)" : ""}</span><span class="wert">Ø ${zahl(p.kicktipp_erw, 2)} Pkt.</span></div>
-        ${!gleich && p.kicktipp_erw_tipp != null ? `<div class="grund small muted"><span>Haupttipp ${p.tipp[0]}:${p.tipp[1]}</span><span class="wert">Ø ${zahl(p.kicktipp_erw_tipp, 2)} Pkt.</span></div>` : ""}
-        <div class="small muted">Erwartete Punkte bei 4 / 3 / 2 für exakt / Tordifferenz / Tendenz (bei Remis keine Differenz-Punkte).</div></div>`);
-    }
-    let quellen = `<div class="grund"><span>Modell allein</span><span class="wert">${pct(p.p_modell[0])} / ${pct(p.p_modell[1])} / ${pct(p.p_modell[2])}</span></div>`;
-    if (p.p_markt) quellen += `<div class="grund"><span>Buchmacher</span><span class="wert">${pct(p.p_markt[0])} / ${pct(p.p_markt[1])} / ${pct(p.p_markt[2])}</span></div>`;
-    if (sp.ki?.p) quellen += `<div class="grund"><span>KI</span><span class="wert">${pct(sp.ki.p[0])} / ${pct(sp.ki.p[1])} / ${pct(sp.ki.p[2])}</span></div>`;
-    teile.push(`<div><h4>Heim / Remis / Gast nach Quelle</h4>${quellen}</div>`);
     if (!sp.beendet) {
-      const warum = warumBlock(sp);
-      // Begründung und Faktencheck stehen ganz oben in den Details
-      teile.unshift(warum || `<div><h4>Begründung</h4><div class="small">Reines Modell aus Angriffs- und Abwehrstärke, Heimvorteil und Liga-Niveau.</div></div>`, einordnung(sp));
+      const bt = besterTipp(sp, ladeRegel());
+      const warum = warumBlock(sp, bt);
+      // Herkunft des Tipps, Begründung und Faktencheck stehen ganz oben in den Details
+      teile.unshift(entstehung(sp, bt), warum || `<div><h4>Begründung</h4><div class="small">Reines Modell aus Angriffs- und Abwehrstärke, Heimvorteil und Liga-Niveau.</div></div>`, einordnung(sp));
     }
   }
   if (sp.h2h) {
@@ -497,11 +515,13 @@ function highlights(spiele) {
   const offen = spiele.filter((s) => s.prognose && !s.beendet);
   if (offen.length < 3) return "";
   const name = (s) => `${team(s.heim).kurz} – ${team(s.gast).kurz}`;
-  const elo = (s) => (team(s.heim).elo || 0) + (team(s.gast).elo || 0);
+  // Spitzenspiel = beide Teams stark: das Spiel, dessen schwächeres Team am stärksten ist
+  const eloH = (s) => team(s.heim).elo || 0, eloG = (s) => team(s.gast).elo || 0;
+  const elo = (s) => Math.min(eloH(s), eloG(s)) + (eloH(s) + eloG(s)) / 1e6;
   const favorit = (s) => Math.max(s.prognose.p[0], s.prognose.p[2]);
   const karten = [];
   const top = offen.reduce((a, b) => (elo(b) > elo(a) ? b : a));
-  karten.push(["Spitzenspiel", name(top), `Elo zusammen ${elo(top)}`, top.id]);
+  karten.push(["Spitzenspiel", name(top), `Elo ${Math.round(eloH(top))} gegen ${Math.round(eloG(top))}`, top.id]);
   const klar = offen.reduce((a, b) => (favorit(b) > favorit(a) ? b : a));
   const klarHeim = klar.prognose.p[0] >= klar.prognose.p[2];
   karten.push(["Klarster Favorit", team(klarHeim ? klar.heim : klar.gast).kurz, `${pct(favorit(klar))} Siegchance gegen ${team(klarHeim ? klar.gast : klar.heim).kurz}`, klar.id]);
@@ -613,7 +633,7 @@ function zeichneTabelle() {
   const zeilenProg = sortiert.map((id, i) => {
     const s = sim[id];
     const spanne = s.punkte_p10 != null ? `<span class="muted small"> (${s.punkte_p10}–${s.punkte_p90})</span>` : "";
-    const verteilung = `<div class="pos-heat" style="grid-template-columns: repeat(${T}, 1fr)" title="Platzverteilung 1 bis ${T}">${s.plaetze.map((p, r) => `<div style="${heat(Math.min(1, p * 2.2))}" data-tip="Platz ${r + 1}: ${pct(p, 1)}"></div>`).join("")}</div>`;
+    const verteilung = `<div class="pos-heat" style="grid-template-columns: repeat(${T}, 1fr)" data-tip="Wie oft auf welchem Platz: links Platz 1, rechts Platz ${T}. Je dunkler, desto häufiger.">${s.plaetze.map((p, r) => `<div style="${heat(Math.min(1, p * 2.2))}" data-tip="Platz ${r + 1}: ${pct(p, 1)}"></div>`).join("")}</div>`;
     return `<tr class="${zonenKlasse(d, i + 1)}"><td>${i + 1}</td>
       <td class="l teamzelle">${logo(team(id))}<span>${esc(team(id).kurz)}</span></td>
       <td>${zahl(s.punkte_schnitt, 1)}${spanne}</td>
@@ -637,10 +657,10 @@ function zeichneTabelle() {
 
   inhalt.innerHTML = `
     <div class="abschnitt"><h3>Tabellenprognose ${simLive ? '<span class="badge live">Live</span>' : ""}</h3>
-      <span class="small muted">${simLive ? `Live neu simuliert (${LIVE_SIMULATIONEN.toLocaleString("de")} Durchläufe), ${ZUSTAND.liveStand.toLocaleTimeString("de")}` : `10.000 simulierte Restsaisons, Stand ${datum(d.stand)}`}</span></div>
+      <span class="small muted">${simLive ? `Live neu simuliert (${LIVE_SIMULATIONEN.toLocaleString("de")} Durchläufe), ${ZUSTAND.liveStand.toLocaleTimeString("de")}` : `${(d.simulationen || 10000).toLocaleString("de")} simulierte Restsaisons, Stand ${datum(d.stand)}`}</span></div>
     <p class="hinweis">Wahrscheinlichkeit für jede Zone am Saisonende. Rechts die Verteilung über alle Plätze (links = Platz 1); dunkler = wahrscheinlicher.</p>
     <div class="card tabelle-wrap"><table class="t">
-      <thead><tr><th>#</th><th class="l">Team</th><th>Ø Pkt.</th>${zonen.map((z) => `<th>${esc(z)}</th>`).join("")}<th title="Durchschnittliche Elo der restlichen Gegner">Restprogramm</th><th class="l">Plätze 1–${T}</th></tr></thead>
+      <thead><tr><th>#</th><th class="l">Team</th><th>Ø Pkt.</th>${zonen.map((z) => `<th>${esc(z)}</th>`).join("")}<th data-tip="Durchschnittliche Stärke (Elo) der restlichen Gegner – höher = schwereres Restprogramm">Restprogramm</th><th class="l">Plätze 1–${T}</th></tr></thead>
       <tbody>${zeilenProg}</tbody></table></div>
     <p class="hinweis small" style="margin-top:6px">Restprogramm: durchschnittlicher Elo-Wert der verbleibenden Gegner. „schwer“ / „leicht“ = oberstes / unterstes Viertel der Liga.</p>
     <div class="abschnitt"><h3>Aktuelle Tabelle ${liveAktiv ? '<span class="badge live">Live</span>' : ""}</h3>
@@ -652,7 +672,6 @@ function zeichneTabelle() {
     <div class="card tabelle-wrap"><table class="t">
       <thead><tr><th>#</th><th class="l">Team</th><th class="l">Form</th><th>Tore</th><th>Pkt</th></tr></thead>
       <tbody>${zeilenForm}</tbody></table></div>`;
-  bindeTooltips(inhalt);
 }
 
 function eloChart(t) {
@@ -680,7 +699,7 @@ function eloChart(t) {
 function zeichneTeams() {
   const d = daten();
   const ids = Object.keys(d.teams).map(Number).sort((a, b) => d.teams[b].elo - d.teams[a].elo);
-  const form = (t) => t.elo_verlauf.slice(-5).map((v) => `<span class="${v.e}" title="${esc(`${v.st}. ST ${v.tore}`)}">${v.e}</span>`).join("");
+  const form = (t) => t.elo_verlauf.slice(-5).map((v) => `<span class="${v.e}" data-tip="${esc(`${v.st}. Spieltag: ${v.tore}`)}">${v.e}</span>`).join("");
   let detail = "";
   if (ZUSTAND.team && d.teams[ZUSTAND.team]) {
     const t = d.teams[ZUSTAND.team];
@@ -710,7 +729,6 @@ function zeichneTeams() {
     ZUSTAND.team = +b.dataset.team; zeichne(); window.scrollTo({ top: 0, behavior: "smooth" });
   }));
   $("#team-zu")?.addEventListener("click", () => { ZUSTAND.team = null; zeichne(); });
-  bindeTooltips(inhalt);
 }
 
 function kennzahlTabelle(zeilen) {
@@ -739,11 +757,13 @@ function zeichneTreffer() {
   const tl = tq?.je_liga?.[d.liga] || {};
   const bl = bt?.je_liga?.[d.liga];
   const echt = tl.endprognose?.n ? tl : null;
+  // Der Tipp, der überall angezeigt wird (Tab Tippen, Kicktipp-Regel); ältere Daten: Kicktipp-Tipp
+  const deinTipp = (k) => (k?.tipprunde?.n ? k.tipprunde : k?.kicktipp);
   const saisons = bt ? bt.saisons.map((s) => `${s}/${String((s + 1) % 100).padStart(2, "0")}`).join(", ") : "";
 
   // 1) Auf einen Blick: echte Prognosen, sobald genug Spiele da sind, sonst Rückwärtstest
-  const basisEcht = echt && echt.endprognose.n >= 30;
-  const haupt = basisEcht ? echt.endprognose : bl?.modell;
+  const basisEcht = echt && deinTipp(echt)?.n >= 30;
+  const haupt = basisEcht ? deinTipp(echt) : deinTipp(bl);
   const regel = basisEcht ? echt.grundregel : bl?.grundregel;
   let blick = "";
   if (haupt?.n) {
@@ -762,10 +782,9 @@ function zeichneTreffer() {
 
   // 2) Wer tippt am besten?
   const tipper = (k) => [
-    ["Angezeigter Tipp", k.endprognose || k.modell, "haupt"],
-    ["Kicktipp-Tipp", k.kicktipp],
-    ["Rechenmodell allein", k.endprognose ? k.modell : k.nur_modell_ohne_einfluesse],
-    ["Buchmacher", k.markt || k.nur_markt],
+    ["Dein Tipp", deinTipp(k), "haupt"],
+    ["Nur Rechenmodell", k.endprognose ? k.modell : k.nur_modell_ohne_einfluesse],
+    ["Buchmacher, häufigstes Ergebnis", k.markt || k.nur_markt],
     ["KI-Tipp", k.ki],
     ["Immer 2:1", k.grundregel, "regel"],
   ];
@@ -782,19 +801,19 @@ function zeichneTreffer() {
     const ok = tendenz(t[0], t[1]) === tendenz(e[0], e[1]), exakt = t[0] === e[0] && t[1] === e[1];
     const diff = ok && t[0] !== t[1] && t[0] - t[1] === e[0] - e[1];   // bei Remis keine Differenz-Punkte
     const kl = exakt ? "exakt" : diff ? "diff" : ok ? "ok" : "falsch";
-    return `<span class="tipp-urteil ${kl}" title="${exakt ? "exakt (4 Pkt.)" : diff ? "Tordifferenz (3 Pkt.)" : ok ? "Tendenz (2 Pkt.)" : "falsch (0 Pkt.)"}">${t[0]}:${t[1]}</span>`;
+    return `<span class="tipp-urteil ${kl}" data-tip="${exakt ? "exakt (4 Pkt.)" : diff ? "Tordifferenz (3 Pkt.)" : ok ? "Tendenz (2 Pkt.)" : "falsch (0 Pkt.)"}">${t[0]}:${t[1]}</span>`;
   };
   const letzteHtml = letzte.length ? `<div class="card tabelle-wrap"><table class="t">
-      <thead><tr><th>ST</th><th class="l">Spiel</th><th>Ergebnis</th><th>Tipp</th><th>KI</th></tr></thead>
+      <thead><tr><th>ST</th><th class="l">Spiel</th><th>Ergebnis</th><th>Dein Tipp</th><th>KI</th></tr></thead>
       <tbody>${letzte.map((x) => `<tr><td>${x.spieltag}</td><td class="l">${esc(team(x.heim).kurz)} – ${esc(team(x.gast).kurz)}</td>
-        <td><b>${x.ergebnis[0]}:${x.ergebnis[1]}</b></td><td>${urteil(x.tipps.endprognose, x.ergebnis)}</td><td>${urteil(x.tipps.ki, x.ergebnis)}</td></tr>`).join("")}</tbody></table></div>
+        <td><b>${x.ergebnis[0]}:${x.ergebnis[1]}</b></td><td>${urteil(x.tipps.tipprunde || x.tipps.kicktipp || x.tipps.endprognose, x.ergebnis)}</td><td>${urteil(x.tipps.ki, x.ergebnis)}</td></tr>`).join("")}</tbody></table></div>
       <div class="legende" style="margin-top:8px"><span><i class="tu exakt"></i>exakt</span><span><i class="tu diff"></i>Tordifferenz</span><span><i class="tu ok"></i>Tendenz</span><span><i class="tu falsch"></i>falsch</span></div>` : "";
 
   // 4) Ligen im Vergleich (Rückwärtstest)
   const ligenHtml = bt ? `<div class="card tabelle-wrap"><table class="t">
       <thead><tr><th class="l">Liga</th><th>Tendenz</th><th>Ø Punkte</th><th>Exakt</th><th>Tendenz bei „immer 2:1“</th></tr></thead>
       <tbody>${ZUSTAND.index.ligen.map((l) => { const k = bt.je_liga[l.id]; if (!k) return ""; return `<tr class="${l.id === d.liga ? "aktiv" : ""}">
-        <td class="l">${esc(l.name)}</td><td>${pct(k.modell.tendenz, 1)}</td><td>${zahl(k.modell.punkte_schnitt, 2)}</td><td>${pct(k.modell.exakt, 1)}</td><td class="muted">${pct(k.grundregel.tendenz, 1)}</td></tr>`; }).join("")}</tbody></table></div>` : "";
+        <td class="l">${esc(l.name)}</td><td>${pct(deinTipp(k).tendenz, 1)}</td><td>${zahl(deinTipp(k).punkte_schnitt, 2)}</td><td>${pct(deinTipp(k).exakt, 1)}</td><td class="muted">${pct(k.grundregel.tendenz, 1)}</td></tr>`; }).join("")}</tbody></table></div>` : "";
 
   // 5) Technik, eingeklappt
   let technik = "";
@@ -808,7 +827,7 @@ function zeichneTreffer() {
     const gew = Object.entries(e.quoten_gewichte).map(([k, v]) => `<div class="grund small"><span>${Math.round(k * 100)} % Quoten${+k === e.quoten_gewicht ? " ✓" : ""}</span><span class="wert">${zahl(v, 4)}</span></div>`).join("");
     technik = `
       <details class="mehr card technik"><summary>Alle Kennzahlen des Rückwärtstests</summary><div class="mehr-inhalt">
-        ${kennzahlTabelle([["Angezeigter Tipp", bl?.modell], ["Kicktipp-Tipp", bl?.kicktipp], ["Modell ohne Einflüsse/Quoten", bl?.nur_modell_ohne_einfluesse], ["Nur Buchmacher", bl?.nur_markt], ["Immer 2:1", bl?.grundregel]])}
+        ${kennzahlTabelle([["Dein Tipp", deinTipp(bl)], ["Häufigstes Ergebnis statt Punkte-Tipp", bl?.modell], ["Modell ohne Einflüsse/Quoten", bl?.nur_modell_ohne_einfluesse], ["Nur Buchmacher", bl?.nur_markt], ["Immer 2:1", bl?.grundregel]])}
         <div class="small muted">Tordiff. = Tendenz und Tordifferenz richtig. Brier = Güte der Prozentangaben, 0 = perfekt, kleiner = besser.</div></div></details>
       <details class="mehr card technik"><summary>Wie sich das Modell selbst einstellt</summary><div class="mehr-inhalt">
         <div class="small">Jede Woche prüft der Rückwärtstest, welche Zusatz-Einflüsse und wie viel Buchmacher-Anteil die Prognosen verbessern. Die Einflüsse werden Schritt für Schritt dazugenommen: immer der, der am meisten bringt, solange er den Log-Loss um mindestens 0,001 senkt (kleiner = besser). ✓ = aktiv. Stand ${esc(datum(bt.stand))}.</div>
@@ -816,6 +835,30 @@ function zeichneTreffer() {
         <div><h4>Anteil Buchmacherquoten (${e.spiele_mit_quoten} Spiele, 1./2. BL)</h4>${gew}<div class="small" style="margin-top:4px">Gewählt: <b>${Math.round(e.quoten_gewicht * 100)} %</b></div></div>
       </div></details>`;
   }
+  // Einmalige Versuche (Rückwärtstest 2023–2025, 1./2. BL, Kicktipp-Punkte pro Spiel).
+  // Eingebaut wird nur, was mehr Punkte bringt.
+  const versuche = [
+    ["Buchmacherquoten statt nur Rechenmodell", "1,28 → 1,34", true],
+    ["Tipp mit den meisten erwarteten Kicktipp-Punkten statt wahrscheinlichstem Ergebnis", "1,339 → 1,342", true],
+    ["Über/Unter-2,5-Tore-Quoten für die Ergebniswahl", "1,342 → 1,331", false],
+    ["Schüsse aufs Tor für die Teamstärke (Idee hinter Kickform)", "1,342 → 1,336 bis 1,345", false],
+  ];
+  technik += `
+      <details class="mehr card technik"><summary>Getestet: was eingebaut ist und was nicht</summary><div class="mehr-inhalt">
+        <div class="small">Jede Idee wird am Rückwärtstest gemessen (1./2. Bundesliga, 1.836 Spiele, nur mit dem Wissen vor jedem Spiel). Eingebaut wird nur, was mehr Kicktipp-Punkte bringt – Unterschiede unter etwa 0,03 Punkten pro Spiel sind bei dieser Spielzahl Zufall.</div>
+        ${versuche.map(([was, wert, drin]) => `<div class="grund small"><span>${drin ? "✓" : "✗"} ${esc(was)}</span><span class="wert">${esc(wert)}</span></div>`).join("")}
+        <div class="small muted">✓ eingebaut · ✗ verworfen. Die Zusatz-Einflüsse (Form, Elo, Ruhetage …) prüft der Rückwärtstest jede Woche neu, siehe oben.</div>
+        <div class="small muted">Tabellenprognose: ${(d.simulationen || 10000).toLocaleString("de")} simulierte Restsaisons (Zufallsschwankung etwa ±${d.simulationen >= 100000 ? "0,3" : "1"} Prozentpunkte). Einzelne Spiele werden nicht simuliert, sondern exakt berechnet.</div>
+      </div></details>
+      <details class="mehr card technik"><summary>Selbst nachprüfen</summary><div class="mehr-inhalt">
+        <div class="small">Alles ist offen einsehbar:</div>
+        <div class="grund small"><span>Jeder Tipp vor Anpfiff, mit Zeitstempel</span><a class="wert" href="${QUELLE}/commits/main/data/archiv/prognosen.json" target="_blank" rel="noopener">Verlauf ↗</a></div>
+        <div class="grund small"><span>Ergebnisse des Rückwärtstests</span><a class="wert" href="${QUELLE}/blob/main/data/backtest.json" target="_blank" rel="noopener">Datei ↗</a></div>
+        <div class="grund small"><span>Rechenweg (Programmcode)</span><a class="wert" href="${QUELLE}/tree/main/prognose" target="_blank" rel="noopener">Code ↗</a></div>
+        <div class="grund small"><span>Spieldaten</span><a class="wert" href="https://www.openligadb.de" target="_blank" rel="noopener">OpenLigaDB ↗</a></div>
+        <div class="grund small"><span>Quoten (1./2. BL)</span><a class="wert" href="https://www.football-data.co.uk/germanym.php" target="_blank" rel="noopener">football-data ↗</a></div>
+        <div class="small muted">Ein gespeicherter Tipp wird nach Anpfiff nie mehr geändert – der Verlauf auf GitHub zeigt jede Änderung davor.</div>
+      </div></details>`;
 
   inhalt.innerHTML = `
     <div class="abschnitt"><h3>Auf einen Blick</h3><span class="small muted">${esc(d.name)}</span></div>
@@ -827,12 +870,11 @@ function zeichneTreffer() {
 
     ${bl ? `<div class="abschnitt"><h3>Rückwärtstest</h3><span class="small muted">${saisons}, nur mit dem Wissen vor jedem Spiel</span></div>
     ${vergleich(bl)}
-    <div class="abschnitt"><h3>Ligen im Vergleich</h3><span class="small muted">angezeigter Tipp im Rückwärtstest</span></div>
+    <div class="abschnitt"><h3>Ligen im Vergleich</h3><span class="small muted">dein Tipp im Rückwärtstest</span></div>
     ${ligenHtml}` : ""}
 
     <div style="display:grid;gap:10px;margin-top:22px">${technik}</div>
-    <p class="small muted" style="margin-top:12px">Kicktipp-Punkte: 4 exakt, 3 richtige Tordifferenz (nicht bei Remis), 2 richtige Tendenz. Fahre über einen Balken für alle Werte.</p>`;
-  bindeTooltips(inhalt);
+    <p class="small muted" style="margin-top:12px">Kicktipp-Punkte: 4 exakt, 3 richtige Tordifferenz (nicht bei Remis), 2 richtige Tendenz. Für alle Werte über einen Balken fahren (Handy: antippen).</p>`;
 }
 
 /* ---------- Tipprunde: Punkteregel, Tippzettel, Bonusfragen ---------- */
@@ -867,15 +909,19 @@ function besterTipp(sp, r) {
   const ziel = markt ? p.p_markt : p.p;
   const m = passeAn(matrix(p.lam, p.mu, p.rho, 10), ziel);
   let best = null;
+  const alle = [];
   for (let a = 0; a <= 5; a++) {
     for (let b = 0; b <= 5; b++) {
       let e = 0;
       for (let i = 0; i < m.length; i++) for (let j = 0; j < m.length; j++) e += m[i][j] * punkteFuer(a, b, i, j, r);
+      alle.push({ tipp: [a, b], erw: e });
       if (!best || e > best.erw + 1e-12) best = { tipp: [a, b], erw: e };
     }
   }
+  best.rangliste = alle.sort((x, y) => y.erw - x.erw).slice(0, 4);
+  best.ergebnisse = m.flatMap((z, i) => z.map((w, j) => ({ e: `${i}:${j}`, p: w }))).sort((x, y) => y.p - x.p).slice(0, 6);
   best.p = ziel;
-  best.quelle = markt ? "Buchmacher" : "Modell";
+  best.quelle = markt ? "Buchmacher" : (p.p_markt && p.quoten_gewicht > 0 ? "Gemischt" : "Modell");
   best.sicher = ziel[tendenz(best.tipp[0], best.tipp[1])];
   return best;
 }
@@ -944,13 +990,20 @@ function zeichneTipprunde() {
   const summe = [...tipps.values()].reduce((x, t) => x + t.erw, 0);
   const mitMarkt = [...tipps.values()].filter((t) => t.quelle === "Buchmacher").length;
   const naechster = offen.map((s) => new Date(s.anstoss).getTime()).filter((t) => t > Date.now()).sort((a, b) => a - b)[0];
+  // Ohne Buchmacherquote rechnet der Tipp nur mit dem Modell. Im Rückwärtstest
+  // (1./2. BL, 2023–2025) brachten Quoten rund 0,06 Kicktipp-Punkte mehr pro Spiel.
+  const ohneQuote = (t) => r.modus === "punkte" && t.quelle !== "Buchmacher";
+  const fehlend = [...tipps.values()].filter(ohneQuote).length;
+  const quotenHinweis = !fehlend ? "" : `<div class="card quoten-hinweis"><b>${fehlend === offen.length ? "Noch keine Buchmacherquoten" : `Bei ${fehlend} von ${offen.length} Spielen fehlen noch Quoten`}</b> –
+    ${fehlend === offen.length ? "die Tipps beruhen nur auf dem Rechenmodell" : "diese Tipps (grau) beruhen nur auf dem Rechenmodell"}. Mit Quoten gab es im Rückwärtstest rund 0,06 Punkte mehr pro Spiel.
+    ${d.liga === "bl3" ? "Für die 3. Liga gibt es Quoten nur über The Odds API (Schlüssel <code>ODDS_API_KEY</code>)." : "Quoten erscheinen meist ein paar Tage vor dem Spieltag – <b>am besten kurz vor Tippschluss tippen</b>."}</div>`;
 
   const zeilen = offen.map((s) => {
     const t = tipps.get(s.id);
     return `<div class="tz-zeile" data-tip="${esc(`Heim ${pct(t.p[0])} · Remis ${pct(t.p[1])} · Gast ${pct(t.p[2])} (${t.quelle}) · im Schnitt ${zahl(t.erw, 2)} Punkte`)}">
       <span class="tz-zeit">${datum(s.anstoss)}</span>
       <span class="tz-paar"><span class="tz-team">${logo(team(s.heim))}${esc(team(s.heim).kurz)}</span><span class="muted">–</span><span class="tz-team">${logo(team(s.gast))}${esc(team(s.gast).kurz)}</span></span>
-      <span class="tz-tipp">${t.tipp[0]}:${t.tipp[1]}</span></div>`;
+      <span class="tz-tipp${ohneQuote(t) ? " ohne-quote" : ""}"${ohneQuote(t) ? ' data-tip="noch ohne Buchmacherquote – nur Rechenmodell"' : ""}>${t.tipp[0]}:${t.tipp[1]}</span></div>`;
   }).join("");
   const schonGespielt = spiele.length - offen.length;
 
@@ -971,8 +1024,9 @@ function zeichneTipprunde() {
         <div class="small muted">${naechster ? `erster Anpfiff ${datum(new Date(naechster).toISOString())}` : ""}</div></div>
       <button class="knopf" id="tz-kopieren">Tipps kopieren</button>
     </div>
+    ${quotenHinweis}
     <div class="card tz-liste">${zeilen}</div>
-    <p class="small muted tz-fuss">${schonGespielt ? `${schonGespielt} ${schonGespielt === 1 ? "Spiel" : "Spiele"} schon angepfiffen, nicht aufgeführt. ` : ""}Erwartet: ${zahl(summe, 1)} Punkte.${mitMarkt < offen.length ? ` Quoten bei ${mitMarkt} von ${offen.length} Spielen.` : ""}</p>`
+    <p class="small muted tz-fuss">${schonGespielt ? `${schonGespielt} ${schonGespielt === 1 ? "Spiel" : "Spiele"} schon angepfiffen, nicht aufgeführt. ` : ""}Erwartet: ${zahl(summe, 1)} Punkte.${r.modus === "punkte" && mitMarkt < offen.length ? ` Quoten bei ${mitMarkt} von ${offen.length} Spielen.` : ""}</p>`
     : `<div class="card leer">Alle Spiele dieses Spieltags sind schon angepfiffen.</div>`}
 
     <details class="mehr card regel"><summary>Punkteregel: <b>${esc(regelName)}</b> · ändern</summary>
@@ -989,7 +1043,7 @@ function zeichneTipprunde() {
       </div>
     </details>
 
-    <div class="abschnitt"><h3>Bonusfragen</h3><span class="small muted">Saisonende, aus 10.000 Simulationen</span></div>
+    <div class="abschnitt"><h3>Bonusfragen</h3><span class="small muted">Saisonende, aus ${(d.simulationen || 10000).toLocaleString("de")} Simulationen</span></div>
     ${bonusfragen(d)}`;
 
   // Bedienung
@@ -1015,7 +1069,6 @@ function zeichneTipprunde() {
   det.addEventListener("toggle", () => { ZUSTAND.regelOffen = det.open; });
   inhalt.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", () => { ZUSTAND.tippSt[d.liga] = +b.dataset.st; zeichne(); }));
   $("#tz-kopieren")?.addEventListener("click", (e) => kopiere(text, e.currentTarget));
-  bindeTooltips(inhalt);
   ladeTorjaeger(d);
 }
 
@@ -1026,27 +1079,33 @@ function zeichne() {
   ({ spieltag: zeichneSpieltag, tabelle: zeichneTabelle, teams: zeichneTeams, treffer: zeichneTreffer, tipprunde: zeichneTipprunde })[ZUSTAND.ansicht]();
 }
 
-/* Tooltips für Elemente mit data-tip */
-function bindeTooltips(root) {
+/* Hinweise (data-tip): am PC beim Drüberfahren, am Handy beim Antippen – überall gleich.
+   Ein zentraler Handler für die ganze Seite, damit kein Tab vergessen werden kann. */
+let tooltipsAktiv = false;
+function bindeTooltips() {
+  if (tooltipsAktiv) return;
+  tooltipsAktiv = true;
   const tip = $("#tooltip");
-  const touch = matchMedia("(hover: none)").matches;
-  root.querySelectorAll("[data-tip]").forEach((el) => {
-    if (touch) {
-      // Handy: Antippen zeigt den Hinweis über dem Element, nächstes Antippen schließt ihn
-      el.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const r = el.getBoundingClientRect();
-        tip.textContent = el.dataset.tip; tip.style.display = "block";
-        const halb = tip.offsetWidth / 2;
-        const x = Math.min(Math.max(r.left + r.width / 2, halb + 8), document.documentElement.clientWidth - halb - 8);
-        tip.style.left = x + scrollX + "px"; tip.style.top = r.top + scrollY - 6 + "px";
-        clearTimeout(tip._t); tip._t = setTimeout(() => { tip.style.display = "none"; }, 4000);
-      });
-      return;
-    }
-    el.addEventListener("mouseenter", () => { tip.textContent = el.dataset.tip; tip.style.display = "block"; });
-    el.addEventListener("mousemove", (e) => { tip.style.left = e.pageX + "px"; tip.style.top = e.pageY - 8 + "px"; });
-    el.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+  const zeige = (el) => {
+    tip.textContent = el.dataset.tip; tip.style.display = "block";
+    const r = el.getBoundingClientRect(), halb = tip.offsetWidth / 2;
+    const x = Math.min(Math.max(r.left + r.width / 2, halb + 8), document.documentElement.clientWidth - halb - 8);
+    tip.style.left = x + scrollX + "px"; tip.style.top = r.top + scrollY - 6 + "px";
+  };
+  const verstecke = () => { tip.style.display = "none"; };
+  if (matchMedia("(hover: none)").matches) {
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest("[data-tip]");
+      if (!el) return verstecke();
+      zeige(el); clearTimeout(tip._t); tip._t = setTimeout(verstecke, 5000);
+    });
+    addEventListener("scroll", verstecke, { passive: true });
+    return;
+  }
+  document.addEventListener("mouseover", (e) => { const el = e.target.closest("[data-tip]"); if (el) zeige(el); });
+  document.addEventListener("mouseout", (e) => {
+    const el = e.target.closest("[data-tip]");
+    if (el && !el.contains(e.relatedTarget)) verstecke();
   });
 }
 
@@ -1064,10 +1123,43 @@ async function wechsleLiga(liga) {
   liveAktualisieren();
 }
 
+/* Als App auf den Startbildschirm: Android/PC mit einem Klick, iPhone mit kurzer Anleitung */
+function installKnopf() {
+  const knopf = $("#installieren"), hilfe = $("#install-hilfe");
+  const istApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (istApp || !knopf) return;
+  const ua = navigator.userAgent;
+  const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const android = /android/i.test(ua);
+  let ereignis = null;
+  const schritte = ios
+    ? ["Unten (bzw. oben) auf das <b>Teilen-Symbol</b> tippen (Quadrat mit Pfeil nach oben)", "<b>„Zum Home-Bildschirm“</b> wählen (evtl. etwas nach unten wischen)", "Oben rechts <b>„Hinzufügen“</b> tippen"]
+    : ["Im Browser oben rechts das <b>Menü ⋮</b> öffnen", "<b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b> wählen", "Bestätigen"];
+  hilfe.innerHTML = `<div class="schritt-titel">So kommt die App auf deinen ${ios || android ? "Startbildschirm" : "Computer"}:</div>
+    <ol class="schritte">${schritte.map((s) => `<li>${s}</li>`).join("")}</ol>
+    <div class="small muted">Danach startet die Prognose wie eine eigene App, aktualisiert sich selbst und zeigt ohne Internet den letzten Stand.</div>
+    <button class="knopf" id="install-ok" style="margin-top:10px">Verstanden</button>`;
+  $("#install-ok").addEventListener("click", () => { hilfe.hidden = true; });
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); ereignis = e; knopf.hidden = false; });
+  addEventListener("appinstalled", () => { knopf.hidden = true; hilfe.hidden = true; });
+  if (ios || android) knopf.hidden = false;
+  knopf.addEventListener("click", async () => {
+    if (ereignis) {
+      ereignis.prompt();
+      const wahl = await ereignis.userChoice;
+      if (wahl.outcome === "accepted") knopf.hidden = true;
+      ereignis = null;
+      return;
+    }
+    hilfe.hidden = !hilfe.hidden;
+  });
+}
+
 async function start() {
+  bindeTooltips();
+  installKnopf();
   // als App installierbar und offline nutzbar (zuletzt geladener Stand)
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-  document.addEventListener("click", () => { const t = $("#tooltip"); if (t) t.style.display = "none"; });
   // Hell/Dunkel
   try { const th = localStorage.getItem("fp-theme"); if (th) document.documentElement.dataset.theme = th; } catch { /* egal */ }
   $("#theme").addEventListener("click", () => {

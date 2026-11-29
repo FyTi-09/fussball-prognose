@@ -157,7 +157,7 @@ def main() -> int:
             "saison": config.AKTUELLE_SAISON, "stand": index["stand"],
             "zonen": info["zonen"], "aktueller_spieltag": akt_spieltag,
             "spieltage": max(s.spieltag for s in spiele),
-            "teams": teams, "spiele": spiele_aus, "tabelle": tab, "simulation": sim,
+            "teams": teams, "spiele": spiele_aus, "tabelle": tab, "simulation": sim, "simulationen": config.SIMULATIONEN,
             "liga_staerke": {"angriff": round(float(modell.liga_angriff[list(config.LIGEN).index(liga)]), 3),
                              "abwehr": round(float(modell.liga_abwehr[list(config.LIGEN).index(liga)]), 3)},
         })
