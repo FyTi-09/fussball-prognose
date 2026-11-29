@@ -9,6 +9,7 @@ Aufruf:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 import sys
@@ -114,7 +115,10 @@ def main() -> int:
              "ligen": [], "einstellungen": einst,
              "ki_aktiv": bool(config.GEMINI_API_KEY) or ki.ollama_erreichbar(),
              "quellen": {"odds_api": bool(config.ODDS_API_KEY),
-                         "api_football": bool(config.API_FOOTBALL_KEY)}}
+                         "api_football": bool(config.API_FOOTBALL_KEY)},
+             # ändert sich mit jeder neuen Programmversion der Seite -> App lädt sich neu
+             "version": hashlib.sha1(b"".join((config.SEITE / f).read_bytes()
+                                              for f in ("index.html", "app.js", "style.css"))).hexdigest()[:12]}
     for liga, info in config.LIGEN.items():
         spiele = [s for s in saison_spiele if s.liga == liga]
         if not spiele:
