@@ -1261,6 +1261,37 @@ async function wechsleLiga(liga) {
   liveAktualisieren();
 }
 
+/* Neue Prognosen sofort zeigen: beim Zurückkehren in die App, bei Netz und alle 5 Minuten
+   prüfen, ob es einen neueren Stand gibt. Neue Programmversion -> Seite neu laden. */
+const PRUEF_INTERVALL = 5 * 60_000;
+let pruefLaeuft = false;
+function setzeStand() {
+  $("#stand").textContent = `Stand ${datum(ZUSTAND.index.stand)} · Saison ${ZUSTAND.index.saison}/${String((ZUSTAND.index.saison + 1) % 100).padStart(2, "0")}`;
+}
+function meldung(text) {
+  const m = $("#meldung");
+  if (!m) return;
+  m.textContent = text; m.hidden = false;
+  clearTimeout(m._t); m._t = setTimeout(() => { m.hidden = true; }, 4000);
+}
+async function pruefeNeuenStand() {
+  if (document.hidden || pruefLaeuft || !ZUSTAND.index) return;
+  pruefLaeuft = true;
+  try {
+    const neu = await ladeJson("data/index.json");
+    if (neu.version && ZUSTAND.index.version && neu.version !== ZUSTAND.index.version) { location.reload(); return; }
+    if (neu.stand === ZUSTAND.index.stand) return;
+    const liga = await ladeJson(`data/${ZUSTAND.liga}.json`);
+    ZUSTAND.index = neu; ZUSTAND.daten = { [ZUSTAND.liga]: liga }; ZUSTAND.liveSim = {};
+    ladeJson("data/trefferquote.json").then((x) => { ZUSTAND.treffer = x; }).catch(() => {});
+    ladeJson("data/backtest.json").then((x) => { ZUSTAND.backtest = x; }).catch(() => {});
+    const y = scrollY;
+    setzeStand(); zeichne(); scrollTo({ top: y });
+    liveAktualisieren();
+    meldung(`Aktualisiert · Stand ${datum(neu.stand)}`);
+  } catch { /* offline: beim nächsten Mal */ } finally { pruefLaeuft = false; }
+}
+
 /* Als App auf den Startbildschirm: Android/PC mit einem Klick, iPhone mit kurzer Anleitung */
 function installKnopf() {
   const knopf = $("#installieren"), hilfe = $("#install-hilfe");
@@ -1315,7 +1346,7 @@ async function start() {
   }
   ladeJson("data/trefferquote.json").then((x) => { ZUSTAND.treffer = x; if (ZUSTAND.ansicht === "treffer") zeichne(); }).catch(() => {});
   ladeJson("data/backtest.json").then((x) => { ZUSTAND.backtest = x; if (ZUSTAND.ansicht === "treffer") zeichne(); }).catch(() => {});
-  $("#stand").textContent = `Stand ${datum(ZUSTAND.index.stand)} · Saison ${ZUSTAND.index.saison}/${String((ZUSTAND.index.saison + 1) % 100).padStart(2, "0")}`;
+  setzeStand();
   $("#ligen").innerHTML = ZUSTAND.index.ligen.map((l) => `<button data-l="${l.id}" role="tab">${esc(l.name)}</button>`).join("");
   $("#ligen").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) wechsleLiga(b.dataset.l); });
   $("#ansichten").addEventListener("click", (e) => {
@@ -1328,6 +1359,9 @@ async function start() {
   if (wahl.ansicht) ZUSTAND.ansicht = wahl.ansicht;
   const liga = ZUSTAND.index.ligen.some((l) => l.id === wahl.liga) ? wahl.liga : ZUSTAND.index.ligen[0].id;
   await wechsleLiga(liga);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) liveAktualisieren(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { liveAktualisieren(); pruefeNeuenStand(); } });
+  addEventListener("online", pruefeNeuenStand);
+  addEventListener("pageshow", (e) => { if (e.persisted) pruefeNeuenStand(); });
+  setInterval(pruefeNeuenStand, PRUEF_INTERVALL);
 }
 start();
