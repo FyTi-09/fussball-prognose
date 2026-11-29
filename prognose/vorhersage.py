@@ -46,28 +46,8 @@ def trainiere(bestand: Datenbestand, einfl: Einfluesse, stichtag: datetime,
         gewicht=zeitgewicht([s.anstoss for s in spiele], stichtag),
         x_heim=xh, x_gast=xg,
     )
-    if config.SCHUSS_ANTEIL > 0:
-        daten.ziel_h, daten.ziel_g = verdiente_tore(spiele, daten.tore_h, daten.tore_g,
-                                                    config.SCHUSS_ANTEIL)
     team_liga = np.array([letzte_liga[t] for t in team_ids])
     return anpassen(daten, team_ids, team_liga, list(einfl.aktiv), start)
-
-
-def verdiente_tore(spiele: list[Spiel], tore_h: np.ndarray, tore_g: np.ndarray,
-                   anteil: float) -> tuple[np.ndarray, np.ndarray]:
-    """Mischung aus echten Toren und Toren, die nach Schüssen aufs Tor 'verdient' waren.
-
-    Umrechnung: Tore je Schuss aufs Tor aus denselben (vergangenen) Trainingsspielen.
-    Spiele ohne Schussdaten (3. Liga) behalten ihre echten Tore."""
-    mit = np.array([s.schuesse_tor is not None for s in spiele])
-    if not mit.any():
-        return tore_h, tore_g
-    sh = np.array([s.schuesse_tor[0] if s.schuesse_tor else 0 for s in spiele], dtype=float)
-    sg = np.array([s.schuesse_tor[1] if s.schuesse_tor else 0 for s in spiele], dtype=float)
-    quote = (tore_h[mit].sum() + tore_g[mit].sum()) / max(sh[mit].sum() + sg[mit].sum(), 1.0)
-    zh = np.where(mit, (1 - anteil) * tore_h + anteil * quote * sh, tore_h)
-    zg = np.where(mit, (1 - anteil) * tore_g + anteil * quote * sg, tore_g)
-    return zh, zg
 
 
 def passe_matrix_an(m: np.ndarray, ziel: tuple[float, float, float]) -> np.ndarray:

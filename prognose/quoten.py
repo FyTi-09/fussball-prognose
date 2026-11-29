@@ -65,25 +65,12 @@ def _kandidaten(spiele: list[Spiel], liga: str, tag: datetime) -> list[Spiel]:
             and abs((s.anstoss - tag).total_seconds()) < 2 * 86400]
 
 
-def _merke_schuesse(z: dict, liga: str, tag: datetime, nach_liga, bestand: Datenbestand):
-    """Schüsse aufs Tor (HST/AST) am Spiel speichern – Grundlage der 'verdienten Tore'."""
-    try:
-        hst, ast = int(z["HST"]), int(z["AST"])
-    except (KeyError, TypeError, ValueError):
-        return
-    s = ordne_spiel_zu(z.get("HomeTeam", ""), z.get("AwayTeam", ""),
-                       _kandidaten(nach_liga, liga, tag), bestand.teams)
-    if s and s.gespielt:
-        s.schuesse_tor = (hst, ast)
-
-
 def _zeilen_zuordnen(zeilen, liga, bestand: Datenbestand, erg: dict):
     nach_liga = [s for s in bestand.spiele if s.liga == liga]
     for z in zeilen:
         tag = _datum(z.get("Date", ""))
         if not tag:
             continue
-        _merke_schuesse(z, liga, tag, nach_liga, bestand)
         p = None
         for pre in ("Avg", "B365", "BW", "PS"):
             p = _wahrscheinlichkeiten(z.get(f"{pre}H"), z.get(f"{pre}D"), z.get(f"{pre}A"))

@@ -200,8 +200,11 @@ td.heat { min-width: 44px; }
 .tooltip {
   position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
   border-radius: 8px; padding: 6px 9px; font-size: 12.5px; box-shadow: 0 4px 12px rgba(0,0,0,.12);
-  white-space: nowrap; transform: translate(-50%, -110%); display: none; z-index: 5;
+  white-space: normal; max-width: min(320px, calc(100vw - 16px)); width: max-content;
+  transform: translate(-50%, -110%); display: none; z-index: 50;
 }
+[data-tip] { cursor: help; }
+@media (hover: none) { th[data-tip], .grund span[data-tip] { text-decoration: underline dotted var(--text-3); text-underline-offset: 3px; } }
 
 /* Trefferquote */
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }

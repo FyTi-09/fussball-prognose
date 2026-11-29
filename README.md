@@ -11,13 +11,13 @@ Ein privates Prognose-Tool für die 1. Bundesliga, die 2. Bundesliga und die 3. 
 | Zusatz-Einflüsse | Ruhetage und „nichts mehr zu spielen“ – nur aktiv, wenn der Rückwärtstest eine Verbesserung zeigt |
 | Ergebnis-Tipp | wahrscheinlichster Spielstand innerhalb der wahrscheinlichsten Tendenz |
 | Begründung je Tipp | Zerlegung der Prognose in Heimvorteil, Angriff und Abwehr beider Teams, Spielplan und Quoten (faire Aufteilung, Summe = Prognose), dazu Faktencheck mit Tabelle, Form, Heim-/Auswärtsbilanz, Elo und Ruhetagen |
-| Kicktipp-Tipp | Spielstand mit den meisten erwarteten Kicktipp-Punkten (4 exakt / 3 Tordifferenz / 2 Tendenz, bei Remis keine Differenz-Punkte), wird eigens in der Trefferquote geführt |
+| Kicktipp-Tipp | Spielstand mit den meisten erwarteten Kicktipp-Punkten (4 exakt / 3 Tordifferenz / 2 Tendenz, bei Remis keine Differenz-Punkte), wird eigens im Tab Treffer geführt |
 | Pro Spiel außerdem | Über 2,5 Tore, beide treffen, zu Null, direkter Vergleich (letzte 6 Duelle inkl. Pokal) |
 | Spieltag-Highlights | Spitzenspiel, klarster Favorit, offenstes Spiel, größte Abweichung Modell gegen Buchmacher |
 | Tabellenprognose | 100.000 simulierte Restsaisons (im Browser live 10.000), Schwere des Restprogramms (Ø Elo der Gegner), Formtabelle der letzten 5 Spiele |
 | Stärkewert / Form | Elo-Rating über alle drei Ligen |
-| Tipprunde | Tippzettel des nächsten Spieltags mit Kopier-Knopf, Tipps passend zur eigenen Punkteregel (Kicktipp, 3/2/1, eigene), Buchmacherquoten voll genutzt, Bonusfragen (Meister, Zonen, Torschützenkönig) |
-| Trefferquote | eingefrorene Prognosen (vor Anpfiff gespeichert) und Rückwärtstest über drei Spielzeiten |
+| Tab Tippen | Tippzettel des nächsten Spieltags mit Kopier-Knopf, Tipps passend zur eigenen Punkteregel (Kicktipp, 3/2/1, eigene), Buchmacherquoten voll genutzt, Bonusfragen (Meister, Zonen, Torschützenkönig); fehlen noch Quoten, steht das deutlich darüber |
+| Tab Treffer | eingefrorene Prognosen (vor Anpfiff gespeichert), Rückwärtstest über drei Spielzeiten, Liste getesteter Ideen (eingebaut / verworfen), Links zum Selbst-Nachprüfen |
 | KI | Google News (RSS) → Gemini (kostenlos) oder Ollama lokal: Infos mit Quellenlink, eigener KI-Tipp, Vorschau |
 | Live | die Seite holt während der Spiele jede Minute die Stände von OpenLigaDB und rechnet Siegchancen, Tabelle und Tabellenprognose im Browser neu |
 
@@ -50,8 +50,20 @@ Weitere Aufrufe:
 Geprüft wird u. a.: Kicktipp-Punkteregel, erwartete Punkte und Tipp-Auswahl, Wahrscheinlichkeiten,
 Mischen mit Quoten, Saisonwechsel, Tabellenprognose, dass der Rückwärtstest nicht in die Zukunft
 schaut, dass eingefrorene Prognosen nach Anpfiff unverändert bleiben und dass die Webseite
-(Tab Tipprunde) exakt dieselben Tipps rechnet wie Python (braucht Node.js). Läuft auch vor jedem
+(Tab Tippen) exakt dieselben Tipps rechnet wie Python (braucht Node.js). Läuft auch vor jedem
 automatischen Lauf auf GitHub.
+
+## Getestet und verworfen
+
+Rückwärtstest 2023–2025, 1./2. Bundesliga, 1.836 Spiele, Kicktipp-Punkte pro Spiel (Stand heute 1,342):
+
+| Idee | Ergebnis |
+|---|---|
+| Über/Unter-2,5-Tore-Quoten für die Ergebniswahl | 1,331 – kein Gewinn |
+| Schüsse aufs Tor für die Teamstärke (A. Heuer, Grundlage von Kickform), Anteil 30–100 % | 1,336 bis 1,345 – im Zufallsbereich |
+| Mehr als 100.000 Simulationen der Restsaison | ändert die Prozente um weniger als 0,3 Punkte, kostet ein Vielfaches an Rechenzeit |
+
+Einzelne Spiele werden nicht simuliert, sondern exakt aus der Ergebnis-Matrix berechnet.
 
 ## Optionale Schlüssel
 

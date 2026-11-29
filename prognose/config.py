@@ -83,9 +83,6 @@ POKAL = "dfb"
 
 # --- Modell ----------------------------------------------------------------
 HALBWERTSZEIT_TAGE = 240      # nach so vielen Tagen zählt ein Spiel nur noch halb
-# Wie stark Schüsse aufs Tor statt echter Tore die Teamstärke bestimmen (0 = nur Tore).
-# Wählt der Rückwärtstest; gilt nur für 1./2. BL (nur dort gibt es Schussdaten).
-SCHUSS_ANTEIL = 0.0
 REGULARISIERUNG = 6.0         # zieht Teams mit wenig Daten Richtung Liga-Schnitt
 # Höchstes Gewicht der Buchmacherquoten beim Mischen mit dem Modell.
 # Keine Grenze (Entscheidung vom 23.11.2026: Genauigkeit geht vor). Der
