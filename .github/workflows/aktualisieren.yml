@@ -3,7 +3,7 @@ name: Prognosen aktualisieren
 
 on:
   schedule:
-    - cron: "0 * * * *"        # stündlich zur vollen Stunde (GitHub startet teils einige Minuten später)
+    - cron: "17 * * * *"       # stündlich zu Minute 17: zur vollen Stunde verschiebt oder streicht GitHub Läufe oft (Stau)
   push:                       # neue Version von Seite oder Programm sofort veröffentlichen
     branches: [main]
     paths: ["site/**", "prognose/**", "run.py", "requirements.txt", ".github/workflows/**", "data/ki/**"]  # data/ki: neue KI-Tipps vom PC sofort zeigen
