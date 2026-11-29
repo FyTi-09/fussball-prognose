@@ -14,7 +14,7 @@ Ein privates Prognose-Tool für die 1. Bundesliga, die 2. Bundesliga und die 3. 
 | Kicktipp-Tipp | Spielstand mit den meisten erwarteten Kicktipp-Punkten (4 exakt / 3 Tordifferenz / 2 Tendenz, bei Remis keine Differenz-Punkte), wird eigens in der Trefferquote geführt |
 | Pro Spiel außerdem | Über 2,5 Tore, beide treffen, zu Null, direkter Vergleich (letzte 6 Duelle inkl. Pokal) |
 | Spieltag-Highlights | Spitzenspiel, klarster Favorit, offenstes Spiel, größte Abweichung Modell gegen Buchmacher |
-| Tabellenprognose | 10.000 simulierte Restsaisons, Schwere des Restprogramms (Ø Elo der Gegner), Formtabelle der letzten 5 Spiele |
+| Tabellenprognose | 100.000 simulierte Restsaisons (im Browser live 10.000), Schwere des Restprogramms (Ø Elo der Gegner), Formtabelle der letzten 5 Spiele |
 | Stärkewert / Form | Elo-Rating über alle drei Ligen |
 | Tipprunde | Tippzettel des nächsten Spieltags mit Kopier-Knopf, Tipps passend zur eigenen Punkteregel (Kicktipp, 3/2/1, eigene), Buchmacherquoten voll genutzt, Bonusfragen (Meister, Zonen, Torschützenkönig) |
 | Trefferquote | eingefrorene Prognosen (vor Anpfiff gespeichert) und Rückwärtstest über drei Spielzeiten |

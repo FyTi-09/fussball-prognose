@@ -9,7 +9,7 @@
 
 const API = "https://api.openligadb.de";
 const LIVE_INTERVALL = 60_000;
-const LIVE_SIMULATIONEN = 4000;
+const LIVE_SIMULATIONEN = 10000;   // im Browser, jede Minute während der Spiele
 const ZUSTAND = {
   index: null, daten: {}, treffer: null, backtest: null,
   liga: null, ansicht: "spieltag", spieltag: {}, team: null,
@@ -639,7 +639,7 @@ function zeichneTabelle() {
 
   inhalt.innerHTML = `
     <div class="abschnitt"><h3>Tabellenprognose ${simLive ? '<span class="badge live">Live</span>' : ""}</h3>
-      <span class="small muted">${simLive ? `Live neu simuliert (${LIVE_SIMULATIONEN.toLocaleString("de")} Durchläufe), ${ZUSTAND.liveStand.toLocaleTimeString("de")}` : `10.000 simulierte Restsaisons, Stand ${datum(d.stand)}`}</span></div>
+      <span class="small muted">${simLive ? `Live neu simuliert (${LIVE_SIMULATIONEN.toLocaleString("de")} Durchläufe), ${ZUSTAND.liveStand.toLocaleTimeString("de")}` : `${(d.simulationen || 10000).toLocaleString("de")} simulierte Restsaisons, Stand ${datum(d.stand)}`}</span></div>
     <p class="hinweis">Wahrscheinlichkeit für jede Zone am Saisonende. Rechts die Verteilung über alle Plätze (links = Platz 1); dunkler = wahrscheinlicher.</p>
     <div class="card tabelle-wrap"><table class="t">
       <thead><tr><th>#</th><th class="l">Team</th><th>Ø Pkt.</th>${zonen.map((z) => `<th>${esc(z)}</th>`).join("")}<th title="Durchschnittliche Elo der restlichen Gegner">Restprogramm</th><th class="l">Plätze 1–${T}</th></tr></thead>
@@ -1000,7 +1000,7 @@ function zeichneTipprunde() {
       </div>
     </details>
 
-    <div class="abschnitt"><h3>Bonusfragen</h3><span class="small muted">Saisonende, aus 10.000 Simulationen</span></div>
+    <div class="abschnitt"><h3>Bonusfragen</h3><span class="small muted">Saisonende, aus ${(d.simulationen || 10000).toLocaleString("de")} Simulationen</span></div>
     ${bonusfragen(d)}`;
 
   // Bedienung

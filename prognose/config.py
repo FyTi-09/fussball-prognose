@@ -83,13 +83,16 @@ POKAL = "dfb"
 
 # --- Modell ----------------------------------------------------------------
 HALBWERTSZEIT_TAGE = 240      # nach so vielen Tagen zählt ein Spiel nur noch halb
+# Wie stark Schüsse aufs Tor statt echter Tore die Teamstärke bestimmen (0 = nur Tore).
+# Wählt der Rückwärtstest; gilt nur für 1./2. BL (nur dort gibt es Schussdaten).
+SCHUSS_ANTEIL = 0.0
 REGULARISIERUNG = 6.0         # zieht Teams mit wenig Daten Richtung Liga-Schnitt
 # Höchstes Gewicht der Buchmacherquoten beim Mischen mit dem Modell.
 # Keine Grenze (Entscheidung vom 23.11.2026: Genauigkeit geht vor). Der
 # Rückwärtstest wählt das Gewicht selbst; bisher war 100 % Quoten am genauesten.
 # Das eigene Modell bleibt für Spiele ohne Quoten (meist 3. Liga) und als Vergleich.
 MAX_QUOTEN_GEWICHT = float(os.environ.get("MAX_QUOTEN_GEWICHT", "1.0"))
-SIMULATIONEN = 10_000         # Durchläufe der Restsaison
+SIMULATIONEN = 100_000        # Durchläufe der Restsaison (±0,3 Prozentpunkte Zufallsschwankung)
 MAX_TORE = 10                 # Obergrenze der Ergebnis-Matrix
 
 # --- Optionale Schlüssel (als GitHub-Secrets oder Umgebungsvariablen) -------

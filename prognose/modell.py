@@ -40,6 +40,10 @@ class Trainingsdaten:
     gewicht: np.ndarray
     x_heim: np.ndarray     # Einfluss-Merkmale für die Heimtore (n x k)
     x_gast: np.ndarray     # Einfluss-Merkmale für die Gasttore (n x k)
+    # Ziel für die Stärke-Schätzung; None = echte Tore. Sonst Mischung aus Toren und
+    # 'verdienten Toren' aus Schüssen aufs Tor (Idee von A. Heuer: weniger Zufall).
+    ziel_h: np.ndarray | None = None
+    ziel_g: np.ndarray | None = None
 
 
 @dataclass
@@ -115,7 +119,9 @@ def anpassen(daten: Trainingsdaten, team_ids: list[int], team_liga: np.ndarray,
     n_par = o_b + K
 
     h, g, lg = daten.heim, daten.gast, daten.liga
-    xh, xg, w = daten.tore_h, daten.tore_g, daten.gewicht
+    w = daten.gewicht
+    xh = daten.tore_h if daten.ziel_h is None else daten.ziel_h
+    xg = daten.tore_g if daten.ziel_g is None else daten.ziel_g
 
     def entpacke(p):
         A = np.concatenate([[0.0], p[o_A:o_A + L - 1]])
@@ -157,10 +163,11 @@ def anpassen(daten: Trainingsdaten, team_ids: list[int], team_liga: np.ndarray,
     # rho separat schätzen (bei festen lambda/mu) – einfacher und stabil
     lam = np.exp(b + hv[lg] + a[h] - d[g] + daten.x_heim @ beta)
     mu = np.exp(b + a[g] - d[h] + daten.x_gast @ beta)
-    low = (xh <= 1) & (xg <= 1)
+    th, tg = daten.tore_h, daten.tore_g   # rho immer aus echten Ergebnissen
+    low = (th <= 1) & (tg <= 1)
 
     def neg_rho(r):
-        return -(w[low] * np.log(tau(xh[low], xg[low], lam[low], mu[low], r))).sum()
+        return -(w[low] * np.log(tau(th[low], tg[low], lam[low], mu[low], r))).sum()
 
     rho = minimize_scalar(neg_rho, bounds=(-0.2, 0.2), method="bounded").x
 

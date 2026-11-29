@@ -32,6 +32,7 @@ class Spiel:
     tore_gast: int | None
     beendet: bool
     tore: list = field(default_factory=list)   # Torschützen (für die Seite)
+    schuesse_tor: tuple[int, int] | None = None  # Schüsse aufs Tor (Heim, Gast), football-data.co.uk
 
     @property
     def gespielt(self) -> bool:
