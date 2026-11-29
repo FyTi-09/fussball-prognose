@@ -877,6 +877,144 @@ function zeichneTreffer() {
     <p class="small muted" style="margin-top:12px">Kicktipp-Punkte: 4 exakt, 3 richtige Tordifferenz (nicht bei Remis), 2 richtige Tendenz. Für alle Werte über einen Balken fahren (Handy: antippen).</p>`;
 }
 
+
+/* ---------- Statistik: Zahlen der laufenden Saison, verglichen mit den 5 Vorjahren ---------- */
+function ligaStatistik(d) {
+  const fertig = d.spiele.filter((s) => s.beendet && s.erg).sort((a, b) => a.anstoss.localeCompare(b.anstoss));
+  const n = fertig.length;
+  const st = { n, tore: 0, anteile: [0, 0, 0], ueber25: 0, beide: 0, ergebnisse: {}, minuten: [0, 0, 0, 0, 0, 0],
+    minutenSpiele: 0, schuetzen: {}, teams: {} };
+  const tm = (id) => (st.teams[id] ||= { id, heimPkt: 0, heimSp: 0, auswPkt: 0, auswSp: 0, tore: 0, gegen: 0, zuNull: 0, spaet: 0, folge: [] });
+  for (const s of fertig) {
+    const [a, b] = s.erg, h = tm(s.heim), g = tm(s.gast);
+    st.tore += a + b; st.anteile[tendenz(a, b)]++;
+    if (a + b > 2) st.ueber25++;
+    if (a && b) st.beide++;
+    const e = `${a}:${b}`; st.ergebnisse[e] = (st.ergebnisse[e] || 0) + 1;
+    h.heimSp++; g.auswSp++;
+    h.heimPkt += a > b ? 3 : a === b ? 1 : 0; g.auswPkt += b > a ? 3 : a === b ? 1 : 0;
+    h.tore += a; h.gegen += b; g.tore += b; g.gegen += a;
+    if (!b) h.zuNull++;
+    if (!a) g.zuNull++;
+    h.folge.push(tendenz(a, b) === 0 ? "S" : a === b ? "U" : "N");
+    g.folge.push(tendenz(a, b) === 2 ? "S" : a === b ? "U" : "N");
+    // Tore mit Minute: nur Spiele, deren Torliste vollständig ist
+    const tore = s.tore || [];
+    if (tore.length === a + b && tore.every((x) => x.minute != null)) {
+      st.minutenSpiele++;
+      let vh = 0, vg = 0;
+      for (const x of tore) {
+        st.minuten[Math.min(5, Math.floor((Math.max(1, x.minute) - 1) / 15))]++;
+        const fuerHeim = x.heim > vh; vh = x.heim; vg = x.gast;
+        const wer = fuerHeim ? h : g;
+        if (x.minute > 75) wer.spaet++;
+        if (x.eigentor || !x.name) continue;
+        const k = `${x.name}|${wer.id}`;
+        const z = (st.schuetzen[k] ||= { name: x.name, team: wer.id, tore: 0, elf: 0 });
+        z.tore++; if (x.elfmeter) z.elf++;
+      }
+    }
+  }
+  const serie = (f, ok) => { let k = 0; for (let i = f.length - 1; i >= 0 && ok(f[i]); i--) k++; return k; };
+  Object.values(st.teams).forEach((x) => {
+    x.ungeschlagen = serie(x.folge, (r) => r !== "N");
+    x.sieglos = serie(x.folge, (r) => r !== "S");
+  });
+  return st;
+}
+
+function zeichneStatistik() {
+  const d = daten(), st = ligaStatistik(d), v = d.statistik_vorjahre;
+  if (!st.n) { inhalt.innerHTML = '<div class="card leer">Diese Saison wurde noch kein Spiel beendet.</div>'; return; }
+  const vj = v?.n ? `${v.saisons[0]}–${String((v.saisons[v.saisons.length - 1] + 1) % 100).padStart(2, "0")}` : "";
+  const vergleich = (jetzt, vorher, fmt) => (vorher == null ? "" : `Vorjahre ${fmt(vorher)} ${jetzt > vorher + 0.005 ? "↑" : jetzt < vorher - 0.005 ? "↓" : "="}`);
+  const kpi = (label, wert, fmt, vorher, tip) => `<div class="card kpi"${tip ? ` data-tip="${esc(tip)}"` : ""}><div class="label">${label}</div><div class="wert">${fmt(wert)}</div><div class="vergleich">${vergleich(wert, vorher, fmt)}</div></div>`;
+  const anteile = st.anteile.map((x) => x / st.n);
+  const p1 = (x) => pct(x);
+
+  // Häufigste Ergebnisse
+  const top = Object.entries(st.ergebnisse).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const maxE = top[0][1] / st.n;
+  const ergebnisseHtml = top.map(([e, k]) => {
+    const anteil = k / st.n, alt = v?.ergebnisse?.[e];
+    return `<div class="erg-zeile" data-tip="${esc(`${e}: ${k} von ${st.n} Spielen (${pct(anteil, 1)})${alt != null ? ` · Vorjahre ${pct(alt, 1)}` : ""}`)}">
+      <span class="erg-name">${e}</span>
+      <span class="vb-spur"><span class="vb-wert" style="width:${(anteil / maxE * 100).toFixed(1)}%"></span></span>
+      <span class="erg-zahl">${pct(anteil)}</span><span class="erg-alt muted">${alt != null ? pct(alt) : "–"}</span></div>`;
+  }).join("");
+
+  // Tore nach Spielminute
+  const minSumme = st.minuten.reduce((a, b) => a + b, 0);
+  const maxM = Math.max(...st.minuten, 1);
+  const namen = ["1–15", "16–30", "31–45", "46–60", "61–75", "76–90"];
+  const minutenHtml = minSumme ? `<div class="saeulen" role="img" aria-label="Tore nach Spielminute">${st.minuten.map((k, i) => `
+      <div class="saeule" data-tip="${esc(`${namen[i]}. Minute${i === 2 || i === 5 ? " inkl. Nachspielzeit" : ""}: ${k} Tore (${pct(k / minSumme, 1)})`)}">
+        <span class="saeule-wert">${pct(k / minSumme)}</span>
+        <span class="saeule-spur"><span style="height:${(k / maxM * 100).toFixed(1)}%"></span></span>
+        <span class="saeule-name">${namen[i]}</span></div>`).join("")}</div>
+      <div class="small muted" style="margin-top:6px">${minSumme} Tore aus ${st.minutenSpiele} von ${st.n} Spielen mit vollständiger Torliste</div>` : '<div class="small muted">Keine Torminuten verfügbar.</div>';
+
+  // Torjäger
+  const jaeger = Object.values(st.schuetzen).sort((a, b) => b.tore - a.tore || a.elf - b.elf).slice(0, 10);
+  const jaegerHtml = jaeger.length ? `<div class="card tabelle-wrap"><table class="t"><thead><tr><th>#</th><th class="l">Spieler</th><th>Tore</th><th data-tip="davon Elfmeter">Elfm.</th></tr></thead><tbody>
+    ${jaeger.map((x, i) => `<tr><td>${i + 1}</td><td class="l teamzelle">${logo(team(x.team))}<span>${esc(x.name)}</span></td><td><b>${x.tore}</b></td><td class="muted">${x.elf || ""}</td></tr>`).join("")}</tbody></table></div>` : "";
+
+  // Heim- und Auswärtstabelle
+  const reihen = Object.values(st.teams).sort((a, b) => (b.heimPkt + b.auswPkt) - (a.heimPkt + a.auswPkt) || (b.tore - b.gegen) - (a.tore - a.gegen));
+  const sp = (x) => x.heimSp + x.auswSp;
+  const teamTab = `<div class="card tabelle-wrap"><table class="t"><thead><tr><th class="l">Team</th>
+      <th data-tip="Punkte in Heimspielen (Spiele)">Heim</th><th data-tip="Punkte in Auswärtsspielen (Spiele)">Ausw.</th>
+      <th data-tip="Tore pro Spiel">Tore</th><th data-tip="Gegentore pro Spiel">Gegent.</th><th data-tip="Spiele ohne Gegentor">Zu 0</th></tr></thead><tbody>
+    ${reihen.map((x) => `<tr><td class="l teamzelle">${logo(team(x.id))}<span>${esc(team(x.id).kurz)}</span></td>
+      <td>${x.heimPkt} <span class="muted">(${x.heimSp})</span></td><td>${x.auswPkt} <span class="muted">(${x.auswSp})</span></td>
+      <td>${zahl(x.tore / sp(x), 1)}</td><td>${zahl(x.gegen / sp(x), 1)}</td><td>${x.zuNull}</td></tr>`).join("")}</tbody></table></div>`;
+
+  // Serien und Auffälliges
+  const bester = (f, filter = () => true) => reihen.filter(filter).sort((a, b) => f(b) - f(a))[0];
+  const rek = [
+    ["Beste Offensive", bester((x) => x.tore / sp(x)), (x) => `${zahl(x.tore / sp(x), 2)} Tore pro Spiel`],
+    ["Beste Abwehr", bester((x) => -x.gegen / sp(x)), (x) => `${zahl(x.gegen / sp(x), 2)} Gegentore pro Spiel`],
+    ["Stärkstes Heimteam", bester((x) => x.heimPkt / Math.max(1, x.heimSp)), (x) => `${zahl(x.heimPkt / Math.max(1, x.heimSp), 2)} Punkte pro Heimspiel`],
+    ["Stärkstes Auswärtsteam", bester((x) => x.auswPkt / Math.max(1, x.auswSp)), (x) => `${zahl(x.auswPkt / Math.max(1, x.auswSp), 2)} Punkte pro Auswärtsspiel`],
+    ["Längste Serie ohne Niederlage", bester((x) => x.ungeschlagen), (x) => `${x.ungeschlagen} Spiele in Folge`],
+    ["Längste Serie ohne Sieg", bester((x) => x.sieglos), (x) => `${x.sieglos} Spiele in Folge`],
+    ["Meiste Tore ab der 76. Minute", bester((x) => x.spaet), (x) => `${x.spaet} Tore`],
+  ].filter(([, x]) => x).map(([titel, x, text]) => `<div class="rekord"><div class="rekord-titel">${esc(titel)}</div>
+    <div class="rekord-wert"><span class="teamzelle-klein">${logo(team(x.id))}<b>${esc(team(x.id).kurz)}</b></span><span class="muted">${esc(text(x))}</span></div></div>`).join("");
+
+  inhalt.innerHTML = `
+    <div class="abschnitt"><h3>Auf einen Blick</h3><span class="small muted">${esc(d.name)}, ${st.n} Spiele dieser Saison${vj ? ` · Vergleich: Schnitt ${vj}` : ""}</span></div>
+    <div class="kpis">
+      ${kpi("Tore pro Spiel", st.tore / st.n, (x) => zahl(x, 2), v?.tore_schnitt)}
+      ${kpi("Heimsiege", anteile[0], p1, v?.anteile?.[0])}
+      ${kpi("Unentschieden", anteile[1], p1, v?.anteile?.[1])}
+      ${kpi("Über 2,5 Tore", st.ueber25 / st.n, p1, v?.ueber25, "Spiele mit mindestens 3 Toren")}
+      ${kpi("Beide treffen", st.beide / st.n, p1, v?.beide_treffen, "Spiele, in denen beide Teams mindestens ein Tor schießen")}
+    </div>
+
+    <div class="abschnitt"><h3>Wie Spiele ausgehen</h3><span class="small muted">Heimsieg / Remis / Auswärtssieg</span></div>
+    <div class="card" style="padding:12px 14px;display:grid;gap:12px">
+      <div><div class="small" style="margin-bottom:4px"><b>Diese Saison</b></div>${balken(anteile)}</div>
+      ${v?.n ? `<div><div class="small muted" style="margin-bottom:4px">Schnitt ${vj} (${v.n} Spiele)</div>${balken(v.anteile)}</div>` : ""}
+    </div>
+
+    <div class="abschnitt"><h3>Häufigste Ergebnisse</h3><span class="small muted">diese Saison · rechts: Vorjahre</span></div>
+    <div class="card" style="padding:12px 14px">${ergebnisseHtml}
+      <div class="small muted" style="margin-top:8px">Für Kicktipp: Ein Tipp auf ein häufiges Ergebnis bringt öfter die 4 Punkte – den passenden Tipp pro Spiel rechnet der Tab Tippen aus.</div></div>
+
+    <div class="abschnitt"><h3>Wann die Tore fallen</h3><span class="small muted">Anteil der Tore nach Spielminute</span></div>
+    <div class="card" style="padding:12px 14px">${minutenHtml}</div>
+
+    <div class="abschnitt"><h3>Serien und Auffälliges</h3></div>
+    <div class="card" style="padding:12px 14px">${rek}</div>
+
+    ${jaegerHtml ? `<div class="abschnitt"><h3>Torjäger</h3><span class="small muted">ohne Eigentore</span></div>${jaegerHtml}` : ""}
+
+    <div class="abschnitt"><h3>Heim und auswärts</h3><span class="small muted">Punkte (Spiele) und Tore pro Spiel</span></div>
+    ${teamTab}
+    <p class="small muted" style="margin-top:12px">Alle Zahlen aus den Ergebnissen von OpenLigaDB. Für Details über einen Wert fahren (Handy: antippen).</p>`;
+}
+
 /* ---------- Tipprunde: Punkteregel, Tippzettel, Bonusfragen ---------- */
 const REGEL_VORLAGEN = {
   kicktipp: { name: "Kicktipp (4 / 3 / 2)", exakt: 4, diff: 3, tendenz: 2, remisDiff: false },
@@ -1076,7 +1214,7 @@ function zeichne() {
   if (!daten()) return;
   document.querySelectorAll("#ligen button").forEach((b) => b.setAttribute("aria-selected", b.dataset.l === ZUSTAND.liga));
   document.querySelectorAll("#ansichten button").forEach((b) => b.setAttribute("aria-selected", b.dataset.a === ZUSTAND.ansicht));
-  ({ spieltag: zeichneSpieltag, tabelle: zeichneTabelle, teams: zeichneTeams, treffer: zeichneTreffer, tipprunde: zeichneTipprunde })[ZUSTAND.ansicht]();
+  ({ spieltag: zeichneSpieltag, tabelle: zeichneTabelle, teams: zeichneTeams, treffer: zeichneTreffer, tipprunde: zeichneTipprunde, statistik: zeichneStatistik })[ZUSTAND.ansicht]();
 }
 
 /* Hinweise (data-tip): am PC beim Drüberfahren, am Handy beim Antippen – überall gleich.
