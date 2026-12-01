@@ -1,0 +1,342 @@
+{
+ "84895": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "verletzung",
+    "text": "Das Lazarett wächst: Neben Noß und Bulic fehlt mindestens noch ein Leistungsträger.",
+    "quellen": [
+     {
+      "titel": "MSV Duisburg: Lazarett wächst! Neben Noß und Bulic fehlt mindestens noch ein Leistungsträger - RevierSport online",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOWmVHdHJPSFlDZkdQVlV1NGNTMnMyLUF6WkdKa3pyVUdiLWxDZDFlTjF1LWdPQmVrUGVpZU9CZTlaYmF3R3RiZVV6MktobHR5a2p5Nlo0dXlJamFqeXdKR1pnMjgtbXZEeFZnUllGcXN5RW5LT2hhenBmeFAxLVM3TTc5ZWtNN1BBTmVORTgzRkktMDNsNHFCXzlmQ29aNEttWUJMd0dvcmtmdEw4U0FhM21MbXR0cllWZlNxREJ3dG9SM0lpRzdaaktpdGdBTlZPdS0zYkhCRG9pZw?oc=5",
+      "quelle": "RevierSport online"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "sonstiges",
+    "text": "Ein weiterer Leistungsträger kränkelt vor dem Spiel.",
+    "quellen": [
+     {
+      "titel": "MSV Duisburg: Leistungsträger kränkelt vor Großaspach-Spiel - NRZ",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbmgzUGZGMndYSk9BcFJEaERCVk1PQ3p2aU1xSlVHQW83MlM0cGMxMHFmT181N1cxdVlEY1lQQ0xmcHBNWVpZRXl5TWhUa19ZWDhJVWVUbzVfeUx0RjdMeXhvTWs3VDF2Qldfenc1VWJBMDcxZVhlckFUYzZjTGFiTU03V3g5WVhpdG40bVZ2em1GbVBxQ3ZJdklsbmM1bkczNno1dElXR1BUaUp1U0ZVclIzVmhDZ1EwX1RBclJR?oc=5",
+      "quelle": "NRZ"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "sperre",
+    "text": "Es gibt ein Rätsel um Boyds Phantom-Sperre.",
+    "quellen": [
+     {
+      "titel": "SV Waldhof Mannheim: Wie es zum Rätsel um Boyds Phantom-Sperre kam - Rhein-Neckar-Zeitung",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOR1E4eDJHVm4zVEZwTk9lQmN0NThScHdCcE9FU3ByM2xBXzVwTlR0aEtfYWRJcUhFTWZvbm9OTEVpUDVrZE9uMUppZXVpTF85MUIyaW0xRHJ1QTBENHg0RFNiUll6UHM4OGtLdmZfbHBycFpyMV9uRTdXdW9fRGpCQkctMm0wRFctZlBVNjMxTmNiUDJqaHZZZFFKU0w5ZDh2UGdIYldSNjBiMkdfdzN0T09FeDhNTVdMTFZEWDNDMnpmdU1GX2ltNWNJdGFQdw?oc=5",
+      "quelle": "Rhein-Neckar-Zeitung"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Die Mannschaft wurde von Würzburg für ideenloses Spiel bestraft.",
+    "quellen": [
+     {
+      "titel": "Würzburgs Kiefersauer und Bonga bestrafen ideenlose Mannheimer - SWR",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNXzFnS0lmdXc3RTFLZ052SDkyT19Pb0Q1YURsd2F0YlNCZzRRNzA1N2FwNnVtcFFqNGpWTDdOZERtSl91OVpaY1Z5czRrUnNiV0t4YURfaDQ4TDJucXQ3S1BxMUJaZmFYR0FWVUdLUWxhOXdGbDBRQnlMU1UzUURvbU4wMlNwdDgzUU5LTXZKRmlxaFMyVmpQQjFQelhjSmU5?oc=5",
+      "quelle": "SWR"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   2,
+   1
+  ],
+  "p": [
+   0.58,
+   0.22,
+   0.2
+  ],
+  "vorschau": "MSV Duisburg muss mit mehreren verletzten Leistungsträgern antreten, was die personelle Situation angespannt macht. Waldhof Mannheim reist mit angeschlagener Moral nach der Niederlage in Würzburg an. Das Modell sieht den Heimvorteil trotz der Ausfälle als entscheidend an.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-01T17:10+00:00"
+ },
+ "84897": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "SC Verl stoppt den Negativlauf mit einem Punkt in Münster, Trainer Shala dürfte im Amt bleiben.",
+    "quellen": [
+     {
+      "titel": "SC Verl stoppt Negativlauf mit Punkt in Münster – Trainer Shala dürfte im Amt bleiben - Neue Westfälische",
+      "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPZjZSd18yOEF2VzBIemVONXJIR0l4eENLWXJRbEpmeDk5Y25nSWl1cUlOREhtOFEzT3JwTkcyT0RXWUVDc0tiZW1EbDlzd0QtVU9hYW1lYVJfZGVGS1BBbG5nQmpEVC1SNERTbGRZeTBMVkt2eTB5dkxpSnBlalVjNEpNdktvZktiWEZXMHNmSWVYY0czdkZiYjZJZU1EZDdVQThJel9aVVowRnY5ci1nVEVkYnJITkJWUF9jazB0UXl4QTBUTzBGSnFiWGxyOV9KOGRiaHZBSDl4OF9CcDZQWjh1UGtSNC1PV1VwZm1lZmo2Y2tlRHZlNzhkam9XbTgwTS1sazdSTUljUHht?oc=5",
+      "quelle": "Neue Westfälische"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Ingolstadt trennte sich remis von Regensburg, nachdem Kaygin traumhaft ausglich.",
+    "quellen": [
+     {
+      "titel": "Kaygin gleicht traumhaft aus: Ingolstadt und Regensburg trennen sich remis - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNTS11amJaWlU0OWhJZm1Hd0VkazdEUDNtWFNSMlpLNzVZdFF4OXdFSFRiaERSdV96bU5ISFZLTGdTaklGRFRma29WaEQ4TEptTnlZTEtSY2RGZEx1UlBYdkk1UjNleHloSWpOREpReVNvYkp2d2FIcTlybUF2Q0JlaVJLUGJnUQ?oc=5",
+      "quelle": "Kicker"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   1
+  ],
+  "p": [
+   0.4,
+   0.3,
+   0.3
+  ],
+  "vorschau": "SC Verl hat zuletzt durch einen Punktgewinn in Münster Stabilität in die Defensive gebracht. Ingolstadt zeigte sich in Regensburg kämpferisch, konnte aber keinen Sieg einfahren. Beide Teams sind in der Tabelle unter Druck, was auf ein enges Spiel hindeutet.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-01T17:10+00:00"
+ },
+ "84899": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "VfB Stuttgart II sicherte sich einen Punkt bei Waldhof Mannheim nach einem Rückstand.",
+    "quellen": [
+     {
+      "titel": "VfB II sichert sich einen Punkt bei Waldhof Mannheim - Stuttgarter Nachrichten",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQSm8ySFY1WS12RFpKMnFFWmZrUFN6am1yaDdaOTFVOXdzWV9jUmJCaHliWjZ5RHRlallwM0Znd0l2bThvQW03OWRGVER2SDJaWW1obnRhdnA0TGdGTGtvNGFSYktkWW1FM09mVmFxRmV0djVidGhDQjUtSVJxWi1rTTN3Nldic1NyWkhnV3VrdHM2NEI5bWI2OUVVY3VyVW1WU3liRG1RQ002QVFzVjQyTzE1WUx4LVg2WnQzT0lMZTVCVlI3NThZUG0yemRwUU1wMU03UEZ3R0E?oc=5",
+      "quelle": "Stuttgarter Nachrichten"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Großaspach verlor das letzte Spiel gegen MSV Duisburg mit 1:2.",
+    "quellen": [
+     {
+      "titel": "Aufstellung SG Sonnenhof Großaspach - MSV Duisburg 1:2 | 15. Spieltag, 3. Liga 2026/2027 - sport.de",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVDhxVGRJWHVvTDFmOXc5OXhibXNaLUtfUzN6ajBZclhLTjdRNDdjci1SWVo3c0FqWlFHUkQ5SUZ2NTVKaTVESjZnX2tfdzhTMnRKcnYwTUZYWkRKaU5xdlpXcnlEYVRnbGswMklsRlhHNUNUUUtCWGRhMlM1b1Utbm9RWWdFZ3Y4RUVfZnpvemVKaUVaWFVyR25pUDFwVzlfTmQ0eVk2bi1PSUVTVVA4?oc=5",
+      "quelle": "sport.de"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   2,
+   1
+  ],
+  "p": [
+   0.65,
+   0.2,
+   0.15
+  ],
+  "vorschau": "VfB Stuttgart II ist in guter Form und konnte zuletzt einen Punkt auswärts sichern. Großaspach musste zuletzt eine Niederlage gegen Duisburg hinnehmen. Die Heimstärke der Stuttgarter U23 sollte hier den Ausschlag geben.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-01T17:10+00:00"
+ },
+ "84901": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Fortuna Köln hadert nach der Derby-Pleite mit dem Schiedsrichter und legte Einspruch gegen eine Sperre ein.",
+    "quellen": [
+     {
+      "titel": "3. Liga: Fortuna Köln hadert nach Derby-Pleite mit Schiedsrichter, Mink ist für Videobeweis - RevierSport online",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPOThPRDJhdGJqYnpuTVJObllIQUk2emFUcnJPNFhCLXFyTzBhZjhQcnRUbmZ2M0lrMV9LSXB2NUt5NEJ6QW1VX0JxY0RhdWZERkFLYV9PeDVucjM3OGR6Y3NHS1BGS3FvbG1HSUEyNXNXS1hPclQyQ1ZkTnJPZ25WWU8zRk5UUmYxVzZkWHc4SlE1bFctYXlvVDlPMnd1TUxTN0tVVVRvZnhNUEFsQVZYcWs5Y2ZvSWtxc3FBSVZ0d2lYbU9BcXRsQlFGNll5U00?oc=5",
+      "quelle": "RevierSport online"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "sonstiges",
+    "text": "Fortuna Köln verlor das letzte Derby gegen Viktoria Köln deutlich mit 1:4.",
+    "quellen": [
+     {
+      "titel": "Aufstellung Viktoria Köln - Fortuna Köln 4:1 | 15. Spieltag, 3. Liga 2026/2027 - sport.de",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQT3pHOEktSVR1RXEyQlNkYlRuRHRfLXl4X25DWlpkWE9xOEF2S3NlR0txamlWd05mQlhET0Yyb2kzZHp3bXBCQ29jTVZLSERncVA5bEZPcG02S2FrT0ROSXpLMDFGQzU4SUZRR040VkRwS0o1NTdpc3lfcF9GNm1jcHVMVG5BQ3VjdmJXNkJ6NUdrd1dGekZRREFBdlRjdEI5WGZJ?oc=5",
+      "quelle": "sport.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Hansa Rostock feierte einen 2:0-Sieg gegen Havelse und atmet erleichtert durch.",
+    "quellen": [
+     {
+      "titel": "Hansa Rostock atmet erleichtert durch - 2:0-Sieg gegen Havelse - sportschau.de",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxObjMwY082VEF2eUxIaEFoVk0wS2NzWk5UbWRKamFIcXg4N3lUckdZUGI5c0psNFVfREozT3MySlIybTl1RG82N0dlVWp3XzRHX19aeW5kY3pSYVdTWWM2V2wyV0s4VUZRRmd3bUlTdlpjSWNadTVqT2IzMDVMQTI2enktVFFKRmZaVWVnLUhRQ3BiQQ?oc=5",
+      "quelle": "sportschau.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "trainer",
+    "text": "Hansa Rostock gewann das letzte Spiel ohne Trainer, Kapitän Pfanne nahm die Mannschaft in die Pflicht.",
+    "quellen": [
+     {
+      "titel": "Hansa Rostock: Sieg ohne Trainer - Kapitän Pfanne nimmt Mannschaft in die Pflicht - RevierSport online",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOMUdaZThaUWphaE4xVnRhSnhyVU1TMkxJa0VBcnhRMUN4NjNGbXNzTlZmRzg3OGhRckFpTDlSM0M4TjRyODB0QU04SzV2OTVYdGpGakxVbTFPdUczQmNDRDg2TFBrcVVIeVFGTUVqdkUyWHIzTmlUdkFiM2JOQi1vU2d0eGY1amx3WkYyTm4tdEc3bi1lT0RBOGVyNEZqRDZXVlFTLW5ESXNsMkh3SVFGOVc5dldTdDgwSW9rY0dpM3FfY1MxZ2pCYw?oc=5",
+      "quelle": "RevierSport online"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   0,
+   2
+  ],
+  "p": [
+   0.22,
+   0.26,
+   0.52
+  ],
+  "vorschau": "Fortuna Köln steckt in einer Krise nach der deutlichen Derby-Niederlage und internen Unruhen. Hansa Rostock ist durch den Sieg gegen Havelse in Form und zeigt sich stabil. Die Gäste sollten die bessere Ausgangsposition haben.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-01T17:10+00:00"
+ },
+ "84902": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "verletzung",
+    "text": "Kasra Ghawilu erlitt eine Verletzung, die er als 'Schlag in die Fresse' bezeichnete.",
+    "quellen": [
+     {
+      "titel": "Kasra Ghawilu über die Verletzung beim SV Meppen: „Es war ein Schlag in die Fresse“ - noz.de",
+      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOYWxGejVDd1p5d0lKVzN6d3NkQWFUZktoWWs3Y2dqcWdncTZ5RnE0TE4yWnZDNjBfWVJaN1BvWFYwMm5FTGRlcmFLVkxZY2tYbmRZVkJWcE5BcVZKeEVhYXJMangyN0JjMGhRX25oOGI0MXh4NktSVU5EWU1XdVBZcnRNSDFOd19IVU15MldOeGM5M1dLNE5lN2I4d1VuRDF1SjhEaEZOLTBGUVJwcWlKRGlHZ0c3Q0Y1TjROdVM5YTNLUnJERUZuSWlWc3hyNWUxUmxpUDd4OTJ1WG1TMkctVV9mQmYzQjI1UzQtYVowM0djUUVLdDB0andCd0k4TVNuajhj?oc=5",
+      "quelle": "noz.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "sperre",
+    "text": "Janssen ist gesperrt.",
+    "quellen": [
+     {
+      "titel": "Rot-Weiss Essen: Bangen um zwei Spieler, Janssen gesperrt, Mittelfeldmann zurück - RevierSport online",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNN2U0S1ZxQUhKYXhLdDBZUFZZUFFKNEFQZVd4Q2p2eFFhVzhZMFJsc3U3U0hvZWhZb19HckxTVGVwa2M4WE84UTFCRkJ1X2ZkSk03dVZIb0hFTXFFSWViUWtveEtXSmRBY3V1TFc5aTBpcVFKX05EWE1iWEpRM2ZtRXVhbjdZd2JTeW1BUW9IbUFYRGt6NHFZdzZJNWdyQ01jbGpsNVBPS2VVWVpwMm9ZUDA4WFhST2ljS2dURjVPYlJsTkVoSFRtZEdJRENjX3hl?oc=5",
+      "quelle": "RevierSport online"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Rot-Weiss Essen führt die Tabelle an und setzt seine Siegesserie fort.",
+    "quellen": [
+     {
+      "titel": "\"Das zeichnet Spitzenteams aus\" - RWE setzt Siegesserie fort - Radio Essen",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNVlFXVGNwcjRXcnJqSUZuc3A0UnlaQVlsUjhCRnVpVkpnYllkcVctTUQxOXdGNjV3aGJxOURzWjBxYUwtZXJLYlVGeHF6YlQyMHVxWi1ib2FmQ2llTEZSU0NtLWZPQTVjVXJQOWxKSnBWVDdQbHhJOEhETEFkVk5hRjc2ODlNNWo2bU1zNnJoTXBWRUdlWVVLQUwyY3pqbzA?oc=5",
+      "quelle": "Radio Essen"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   2
+  ],
+  "p": [
+   0.3,
+   0.25,
+   0.45
+  ],
+  "vorschau": "SV Meppen hat mit der Verletzung von Ghawilu einen Rückschlag erlitten. Rot-Weiss Essen ist als Tabellenführer in Topform, muss aber auf den gesperrten Janssen verzichten. Die Gäste sind favorisiert, auch wenn die Ausfälle zu beachten sind.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-01T17:10+00:00"
+ },
+ "84903": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Trainer Michael Schiele sieht die Würzburger Kickers im Aufwind nach dem Sieg gegen Fortuna Düsseldorf.",
+    "quellen": [
+     {
+      "titel": "„Zwei Schritte nach vorn entwickelt“: Trainer Michael Schiele sieht die Würzburger Kickers im Aufwind - Main-Post",
+      "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQU0ZoUkhMTmtYMWlIbDljYnd6ZTFpdzFIMUk0djZ6aHc1djVXVGpjSnNjN01XTTBoaGVxZXl4Sl82LWFUUnNJcEc4YjRjLThyaXJmSmJma1p5ZEp0OGtWZnRkc05OaDNVd25LNmM1alhGRG1Pa3I1RVc0OS05cW1UWHpidm5RZEFldHFaaS1qS2NocnFodGVzVWpWamp0NXFtdlowTFllbS1UbUpPNTc5QndXakYxV2ZGb1puQTRjUnFsZnh4RkU3MDhPSGFwTmNvUHQ5Ums4bTVxT2l5UGFSSjYxNlVxSFB4WE5RenZpQlMwRTFkQV9jQg?oc=5",
+      "quelle": "Main-Post"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Viktoria Köln ist Spitzenreiter und gewann das Kölner Derby mit 4:1.",
+    "quellen": [
+     {
+      "titel": "4:1 gegen die Fortuna: Spitzenreiter Viktoria auch im Kölner Derby torhungrig - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWTlLVU10bUZ0LVhaTU5YVnhDMWs3VkNzVTQ4WXBBV1lzTkhoR250a253eGl3djcxTThVQmFsY3JNaGZwREtXZXp4enZtLVl3ZEdkN1AtUEw4WFhuRE81NlpYdWd6dHZCZDdHSGlUT2ZmWjBELXVkcEJYOC1aa1hoWVpR?oc=5",
+      "quelle": "Kicker"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   2
+  ],
+  "p": [
+   0.25,
+   0.22,
+   0.53
+  ],
+  "vorschau": "Würzburger Kickers sind in guter Verfassung und haben zuletzt gegen Düsseldorf gewonnen. Viktoria Köln ist jedoch als Tabellenführer mit hoher Offensivstärke der klare Favorit. Die Qualität der Gäste sollte letztlich den Ausschlag geben.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-01T17:10+00:00"
+ },
+ "84904": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Fortuna Düsseldorf verlor zuletzt in Würzburg und der Trainerwechsel wurde kritisiert.",
+    "quellen": [
+     {
+      "titel": "„Katastrophe“ – Bundesliga-Moderator übt nach Fortuna-Trainerwechsel scharfe Kritik - RP Online",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOeGZxT0J1LWNLQ0ZDcDVrT1Q0WEpxbWdWVzBPaVNRVERQMGhZQjJTX1hHbnNJVlFmMjlvTjlkRkV4enp6WW5ISjY1ZnhEczlRRk56dFJiOE5YYUZQSk93cUxWdVhZRlphMGExbmlUMzBCdTFPaGVxZHJQSmlkUWFodlcxdmVrRXJzREVaOVNRV2VpQlFiU1ZBaWtqUG1XXzlvaFFsYUgyeUhGM3l4WmNGRmhJMGdUSWM3NlR5Mmd6WmNrQnRHcWxwRw?oc=5",
+      "quelle": "RP Online"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "SV Wehen Wiesbaden will zurück in die Erfolgsspur nach dem 1:1 gegen Meppen.",
+    "quellen": [
+     {
+      "titel": "SV Wehen Wiesbaden will zurück in die Erfolgsspur - Wochenblatt Reporter",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQaVRwNXNzUU9hczdlQm9tMWRTQzdvZmdKcUZxNlUxTHlKOWxiVlJOSWZtYzBWM2lTUmxFOEtyeUpGSHdicVl5TUszVE1ZZkpIRGdkempRdFNJekpqTEpjeENTWHduMjMzODFtUVVlZzA1MlFkS2t5TEprYXFVblhWZXBTenFtZ1JiNWVmOGxxbDZLM0tSbVdlLS1Ub3d0cG8zRWFtcA?oc=5",
+      "quelle": "Wochenblatt Reporter"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   1
+  ],
+  "p": [
+   0.38,
+   0.3,
+   0.32
+  ],
+  "vorschau": "Fortuna Düsseldorf steht nach der Niederlage in Würzburg und dem Trainerwechsel unter Druck. Wehen Wiesbaden sucht die Stabilität nach dem Unentschieden in Meppen. Ein enges Spiel ist zu erwarten, in dem beide Teams punkten wollen.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-01T17:10+00:00"
+ }
+}
