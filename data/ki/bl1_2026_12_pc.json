@@ -314,5 +314,69 @@
   "vorschau": "Der 1. FC Union Berlin steht vor einem Trainerwechsel, da Mauro Lustrinelli entlassen und Jess Thorup als neuer Coach vorgestellt wurde. Der Hamburger SV kann auf das Comeback von Mario Vušković nach seiner Dopingsperre bauen. Die personelle Umstellung bei Union könnte zu Unsicherheit führen, während der HSV mit frischem Personal antreten kann.",
   "anbieter": "Ollama",
   "stand": "2026-12-01T17:04+00:00"
+ },
+ "83259": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "trainer",
+    "text": "Trainer Adi Hütter lobt Mario Götze als wertvollen Spieler.",
+    "quellen": [
+     {
+      "titel": "Eintracht-Trainer Adi Hütter schwärmt von Mario Götze: Deshalb ist der Weltmeister so wertvoll - Frankfurter Rundschau",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRHdJY2JLNEI2Y2h0SUV5bGRhRGpETmg4dGhWamx5TEpoSFo5WjJsMWRQZlNNU0xOZ0paX3AzZnExQ0JqbjZmbmp3aG5QTmpNN0pUYklIQVpqMi1qRUR1YTJ3ams5enZUUWtZODBrS3YwcmtyY2xPNkpBV1dYYzU0SkhFMWVMUlZnc3dsREtFR005dkNkcml2WHMxOU43Sm9zd0hfUVZYVjZISUVRZzNZel9R?oc=5",
+      "quelle": "Frankfurter Rundschau"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "verletzung",
+    "text": "Can Uzun ist für das Spiel fraglich.",
+    "quellen": [
+     {
+      "titel": "Can Uzun fraglich: Eintracht Frankfurt arbeitet am Weihnachts-Gefühl - hessenschau.de",
+      "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxObmhyMTQxZU1nLWFTT3c3QzlYaTBxcUZyWmpjZUtUandRR1lxTktZOFdYeFpZRzZuS0x4bW4wRTg0NEVvMHlfT0M1X2hiX1hiTVMxaURSYUlaMTJ3RHVncXU4M0xKWTY2cXBQVzdLbmR4VnNrZGU0aUQ0TTNrTFpCMGllYk9lVXExTGlWcUY4MWtYMFN5bE9XN1dBb2g0bENEZ1FtckYtWjk3dUJ2b1c3TE5uQUJlcTdfSHdzYmp1TE10alJmc21zakpPVEUxYl9vcjZQeHpKektyZi1mdXhHUS1jdjBTUXNwVmRZS1ptaWZvNnFXemE5Y0N3?oc=5",
+      "quelle": "hessenschau.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "verletzung",
+    "text": "Mitchell Weiser steht vor der Rückkehr in den Spieltagskader.",
+    "quellen": [
+     {
+      "titel": "Mitchell Weiser vor Rückkehr in den Spieltagskader - Werder Bremen",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1zLXFRVFp6UU9VaFpXQnYyX2VPazhIUXphczktdExwSld3WEZiVXRPWnJrMFlDcXBKMzMtNl9RZ2ZwZWhqelRuVWtGdWlTM2xFZk9DNTRQNnNITDVpdHM1cm55VGEyS0c1czFsdDh1aw?oc=5",
+      "quelle": "Werder Bremen"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "verletzung",
+    "text": "Justin Njinmah fällt aus.",
+    "quellen": [
+     {
+      "titel": "Startelf-Debüt für Paul Erevbenagie, Justin Njinmah fällt aus - Werder Bremen",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5tbkFNaWxUMm1DdHM2NHFNVzFRZlZBaG12Skx3bEhvYWtKd0puQl9qRjFWa2Y5SHJmcFMyWGMyamFHclNINDZIS21iU0hEQnF4TUVZQ0ppZF91aVBTOG9IYUY1VVUwWTFUX2ppSUh0YmV1ajdtbHFtdi1DUk5TSEU?oc=5",
+      "quelle": "Werder Bremen"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   2,
+   1
+  ],
+  "p": [
+   0.49,
+   0.23,
+   0.28
+  ],
+  "vorschau": "Eintracht Frankfurt empfängt Werder Bremen in einem Duell, bei dem die personelle Situation beider Teams entscheidend sein dürfte. Während bei Frankfurt Can Uzun fraglich ist, muss Werder auf Justin Njinmah verzichten, hat aber mit Mitchell Weiser eine Rückkehr im Kader in Sicht. Das statistische Modell sieht den Gastgeber leicht favorisiert.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-01T18:01+00:00"
  }
 }
