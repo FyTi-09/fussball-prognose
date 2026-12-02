@@ -3,47 +3,37 @@
   "infos": [
    {
     "team": "heim",
-    "art": "sonstiges",
-    "text": "Die Entscheidung über den Einsatz von Keeper Kersken ist gefallen; es wird diskutiert, ob seine Reflexe trotz fehlender Erinnerung ausreichen.",
+    "art": "trainer",
+    "text": "Trainer Kirch ist mit der Leistung unzufrieden und verlangt mehr als nur Lob.",
     "quellen": [
      {
-      "titel": "Arminia Bielefeld: Entscheidung über Einsatz von Keeper Kersken gefallen - Neue Westfälische",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMFRMaFNNMXNVVFZ6MmxubHg5bUdfVW9MVk1BLUI0dGEwZWF5ZlBhN0ZaWjZYbGZTQkFqR2VZRmtRUWdpTmZ4SHVBOWxoTGRkWGRzZUlPWkNtbjByVTUzWjRZWXdqUllEQkozaFB2X0pMZDZ1YTlrdC1XV1J6UmxOVjFDM1BSanhhLTh6U1hyZlFFcVhiYmlIZERWOHJEdWV5bkpDWlpUTWJjWUJmT2FNcmg5OEhpeGlzLUhmazEybHpjOGsyckhRZW41R2VxbzlOS0tJZi03S0k?oc=5",
-      "quelle": "Neue Westfälische"
-     },
-     {
-      "titel": "Arminia-Keeper Kersken: Erinnerung fehlt, Reflexe sind da - Westfalen-Blatt",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOeU9DdlZxMkdLMUhCTkVqNy1ucVlkN3pfVk15LW1MTDk0T0hzSmt1bGVianZDeHpjSlZWdEo3Y29KSHIxd2RGWjR6eWdIbFNDX3o5b1NtX2xjRTE4RG5aNFpseWdUeGZ1em1LNVRzaVdBQ01iZXl3UEVRVkJkaTJQRzVCYlp3YU5qci1BX19Hakw1Yy1BS2c2RV9ULUFGT2hrdk5pMkhWQTBoOXFOYzB5UG02dHNJcW8?oc=5",
+      "titel": "Lob allein reicht Arminia-Trainer Kirch nicht - Westfalen-Blatt",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRHBfeS1JOU8wNzhKbUxtTF9rUWFWdk5jaTgxNHdVdVpocWNKZ205azBFTWdZazZqbHNQZ3dScEhqTjF4VmpERXJTYmFCMTNXTktZTDBqTXRHVFVkVHhiVEpJQlRrdHl4LTc5bi1IVjI1RlJFX2pYMzE1dzJXNExsUEk0RDQxNG1KTnNSUmp6QkZPNnJmUTNKWV9DU1FrekVxRkZFbnBpLVJCQQ?oc=5",
       "quelle": "Westfalen-Blatt"
      }
     ]
    },
    {
     "team": "heim",
-    "art": "stimmung",
-    "text": "Trainer Kirch betont, dass Lob allein nicht reicht, und das Team sucht den richtigen Zugriff in der Defensive.",
+    "art": "sonstiges",
+    "text": "Die Entscheidung über den Einsatz von Keeper Kersken ist gefallen.",
     "quellen": [
      {
-      "titel": "Lob allein reicht Arminia-Trainer Kirch nicht - Westfalen-Blatt",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRHBfeS1JOU8wNzhKbUxtTF9rUWFWdk5jaTgxNHdVdVpocWNKZ205azBFTWdZazZqbHNQZ3dScEhqTjF4VmpERXJTYmFCMTNXTktZTDBqTXRHVFVkVHhiVEpJQlRrdHl4LTc5bi1IVjI1RlJFX2pYMzE1dzJXNExsUEk0RDQxNG1KTnNSUmp6QkZPNnJmUTNKWV9DU1FrekVxRkZFbnBpLVJCQQ?oc=5",
-      "quelle": "Westfalen-Blatt"
-     },
-     {
-      "titel": "Arminias Suche nach dem richtigen Zugriff - Westfalen-Blatt",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQVd2WFJWclVhUEt0V2xBNWJDTWo1b1B6LWdEelZTaWpNdEpkbVBGUDRGeVBQT1pvTmx5Uy1vQlZ2RHBkVG54X0Y5WEY0Q1Y2R2ZVRURRT3VlX2Yyakc0VG9vWGtMVmhQc1JDS0lGZ1J3NmdwLXZJelhOdkgyTFNGckc1VEctYkJPUFBRRktqYTJYNEIwSmlqd09VWHByVnNwSkZWNg?oc=5",
-      "quelle": "Westfalen-Blatt"
+      "titel": "Arminia Bielefeld: Entscheidung über Einsatz von Keeper Kersken gefallen - Neue Westfälische",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMFRMaFNNMXNVVFZ6MmxubHg5bUdfVW9MVk1BLUI0dGEwZWF5ZlBhN0ZaWjZYbGZTQkFqR2VZRmtRUWdpTmZ4SHVBOWxoTGRkWGRzZUlPWkNtbjByVTUzWjRZWXdqUllEQkozaFB2X0pMZDZ1YTlrdC1XV1J6UmxOVjFDM1BSanhhLTh6U1hyZlFFcVhiYmlIZERWOHJEdWV5bkpDWlpUTWJjWUJmT2FNcmg5OEhpeGlzLUhmazEybHpjOGsyckhRZW41R2VxbzlOS0tJZi03S0k?oc=5",
+      "quelle": "Neue Westfälische"
      }
     ]
    },
    {
     "team": "gast",
     "art": "stimmung",
-    "text": "Dynamo Dresden zeigt sich selbstbewusst und widerlegt kritische Urteile über das Team, was auf eine positive Stimmung hindeutet.",
+    "text": "Kult-Trainer Geyer spricht über den 'Dynamo-Wahnsinn' und die Stimmung im Verein.",
     "quellen": [
      {
-      "titel": "Dresden widerlegt Rapp-Urteil: \"Der gegnerische Trainer kann sagen, was er will\" - Kicker",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWnJjZjNRSkJIUE01enlwNjM1d1JXaThWU1BXYnlUdEd0M0M5UFZrN2lWWFp0VVNaaGxDeDBzanNvWDZaNVFDRnVfT2xac1JtXzZubEZzMzJsbFMzbmZIbXpMUFk2dFZjWjJLNkZrYm5zcFd1c1RITmJXajFiQm5xNEpkdEwwbFpENDdXOXRWQ3doS1g5Ym5mVEFsWXFRNWVOX1dhaEdQVEI2OVFwaC1ERnJvSXg?oc=5",
-      "quelle": "Kicker"
+      "titel": "Geyer in Dresden: Kult-Trainer sieht Dynamo-Wahnsinn - BILD",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOanQ1Y3FaUE1Yel9RdGVDcDlXWXF2RjAxMS1vNTl5aDhxck5FOGlVVXhSWHNlQ2hXVnFORjZlWVo3WXhVZHZSa3JnT2JZMzV4dEpEYXdCRG9vY0hnZGRUWk1mTHV5clpWcHlRVFhVRHN6M1ZMd1hyTmZFWmVlV2tPSGFzOGZKZGpJTWlPNWF0ZllwejJiTVE2R2pZUjg2aERKM0JkRk5ZZlk4Q2tOZzRrUA?oc=5",
+      "quelle": "BILD"
      }
     ]
    }
@@ -57,22 +47,17 @@
    0.25,
    0.27
   ],
-  "vorschau": "Arminia Bielefeld muss die Defensive stabilisieren, während Dynamo Dresden mit Selbstbewusstsein anreist. Die Situation im Tor bei Bielefeld bleibt ein Unsicherheitsfaktor, doch der Heimvorteil sollte ausreichen, um die Partie zu gewinnen.",
+  "vorschau": "Arminia Bielefeld will die Heimstärke nutzen, um gegen Dynamo Dresden zu punkten. Bei den Gästen sorgt Trainer Geyer für eine besondere Atmosphäre, während Bielefeld defensiv stabiler auftreten muss.",
   "anbieter": "Ollama",
-  "stand": "2026-12-01T17:07+00:00"
+  "stand": "2026-12-02T14:40+00:00"
  },
  "83742": {
   "infos": [
    {
     "team": "heim",
     "art": "stimmung",
-    "text": "Energie Cottbus befindet sich in einer schwierigen Phase, da zuletzt gegen Magdeburg verloren wurde und die Stimmung im Team nicht mehr stimmt.",
+    "text": "Energie Cottbus befindet sich in einer schwierigen Phase, es wird diskutiert, was nicht mehr stimmt.",
     "quellen": [
-     {
-      "titel": "Zukowski erlöst sich nach Chancenflut: Magdeburg schlägt Cottbus im Ostduell - Kicker",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNXzZic0IxVnQzOFNyOU44QXhkSXh6NW1CMzNwb0xGVk83WFh6R0pnMzJQSjk5RndhWmxMUGY1YlBSSUV0VjBnTWpHdENEczNkakhqQjdqZ3IyazN5a2tnZEZxclNOWkcxemI0cnJhUzJMRy1IVVk2TlJOcjE5cVlZeVpPU0RMNGRl?oc=5",
-      "quelle": "Kicker"
-     },
      {
       "titel": "Aus der Wohlfühloase auf Platz 17: Was bei Energie Cottbus nicht mehr stimmt - Berliner Zeitung",
       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVHJqUDJITWlkTE0ya0EyVkNjMDdpaFp5MExqc0NPOVNuWGdKbzgzYU1YdDNudzcyM1g5bkhaREM1OEEwVUp4U2dlUHQ1bDg2aGJVbnk1QTB4cFJ4cFVHQkpTVFpuaXZYenpuSDlJb2Y0Y3FXRUkzNEdiem4yT2JtQkpuQ0tCUVpXaGJqSFVPMk81NEoxVGpXYndKVlhINXV5ZkVpV3ZXbkJfY3RmeG9ia1dn?oc=5",
@@ -83,24 +68,24 @@
    {
     "team": "gast",
     "art": "trainer",
-    "text": "Trainer Timo Schultz hat seinen Vertrag beim VfL Osnabrück verlängert, was für Stabilität sorgt.",
+    "text": "Trainer Timo Schultz erhält Rückendeckung und verlängert seinen Vertrag.",
     "quellen": [
      {
-      "titel": "Trainer Timo Schultz verlängert beim VfL Osnabrück - Sky.de",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOOU5LdXNDR1BEeDRpN1E0VkZqSnFNZWM5YUZwNkFQXzJZY3hmUGltaGVLU3RHRTJvOXZrSDlyX2lGUFJPMnB1TUNyNWMyVTMxV3lERlg5b241WEJpMDJCLTNaYmlMR3B1c1p4WEM1X0hYVVVHQ2VkV1c1NmMxN1pBcDlhc3ZoRFppR0JYQ1A5QWxzd3JqWDJQS2VrbWUtcXc2WjZIMVJNUGw?oc=5",
-      "quelle": "Sky.de"
+      "titel": "„Haben noch viel vor“: 96-Gegner VfL Osnabrück verlängert mit Trainer Timo Schultz - Neue Presse",
+      "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNYVFhWTdVTzRWbTN6NXdMTWJzN05WSk13N290SmN1RnhDR1ZCS3l2MHRhaUZ3cHh6eW9nT0RsLXYzdVBmcGI0X0VYb0pBcG54cEJLYW5iWW1PZEdBRkwxUFVLVUV2Wmh0OEJQV2IwVTFqd3gwRnJlOXcyV1dWOW43TGhtdU5CeERXXzc5a01oNXVkTlVjNnlubVQzbnQ2cmZJaDZINDI5MW54dEVJTzVoOF9oWTd4aXUyM2FzMko4TE9vbW15aGxKNGt6UjNEVnlDVFloOVRsYmJqbS1fUi1tNzBLWENuMnJMRXQ2ZUhPMDJKaHlwd040Sw?oc=5",
+      "quelle": "Neue Presse"
      },
      {
-      "titel": "2. Fußball-Bundesliga: Trainer Schultz verlängert beim VfL Osnabrück - STERN.de",
-      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOZjJ3aUgwTFJVSFFXbjdJN25SWEd6azlUa2ZsRGlPSUJCNHRVbHhkU0Y3TExVRkx4QTRHRVNzbU1ON2d2VEVhY1I0eUJPRHU2cG5mQlgxTmdaNnA4WnZOUktuRkc2UGMwcGJzTG5zaFhpbE1PMGhFRWNRMC1aUV9LekNnWGU4bFZ2X2FGWHpCOUhJSU9ab1VMVldYeFd3WGVzMWo3cUM1X3Rlc1hEU2NoUlNCOEltZ3JNcU1oRjZsaEE3MWRqU3F2UndxNEppLUpHcnFKYW5CUHg1U19WOHhjTFpuYw?oc=5",
-      "quelle": "STERN.de"
+      "titel": "Energie Cottbus Gegnercheck: VfL Osnabrück in der Krise – doch Trainer Schultz erhält Rückendeckung - Lausitzer Rundschau",
+      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQLUkwUDc1M1Y1bHBJNDNzUXpLYnJ1NHo3NDNTQzRWbGRFeDhfclR5ZUxmV2xDcXBtcTR1RWZDRGtYeENUUURsWU9PNlBubHpPOFlnbXhUbndITFVnbHVreUswQUdjcjhQa0RtNnlaNG9saGFEd01fTzZGcFRYSmpJdzhmT1FvWUdycWY0WWFmY1QyM2J3N25hMWp1QWVOTVR5cVF2YzBCRk11QmN3UVFvWWJNMWJWMjhzZ1EyNzRtTDNOQUpIOS1kYzBSRnYwczNicEJUY244M3hHMk5mQjU3dXVLMjNJRmFsSVE?oc=5",
+      "quelle": "Lausitzer Rundschau"
      }
     ]
    },
    {
     "team": "gast",
     "art": "sonstiges",
-    "text": "Spieler Leon Opitz kritisiert den fehlenden Abschlusswillen und die Überzeugung im letzten Drittel.",
+    "text": "Spieler Opitz bemängelt die fehlende Überzeugung im Abschluss.",
     "quellen": [
      {
       "titel": "Leon Opitz vom VfL Osnabrück: Uns fehlt die Überzeugung im Abschluss - noz.de",
@@ -119,34 +104,17 @@
    0.27,
    0.3
   ],
-  "vorschau": "Cottbus kämpft gegen den Abstieg und muss vor heimischem Publikum punkten, während Osnabrück unter Trainer Schultz Stabilität gefunden hat. Die Partie dürfte eng und taktisch geprägt sein, wobei der Heimvorteil für Cottbus entscheidend sein könnte.",
+  "vorschau": "Energie Cottbus steht unter Druck, während VfL Osnabrück trotz Krise durch die Vertragsverlängerung an Stabilität gewinnt. Ein enges Spiel ist zu erwarten, in dem die Defensive entscheidend sein dürfte.",
   "anbieter": "Ollama",
-  "stand": "2026-12-01T17:07+00:00"
+  "stand": "2026-12-02T14:40+00:00"
  },
  "83733": {
   "infos": [
    {
     "team": "heim",
-    "art": "verletzung",
-    "text": "Profi Naatan Skyttä spricht über seine Verletzung, was auf einen möglichen Ausfall hindeutet.",
+    "art": "sonstiges",
+    "text": "Coach Lieberknecht setzt auf neue Offensiv-Power.",
     "quellen": [
-     {
-      "titel": "FCK-Profi Naatan Skyttä spricht über seine Verletzung - SWR",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTGxCTFpfaDhueGFBdXZZckc2OGRDWXpTTTVqZFlFSjNvV3RBUjdhcHlRMkFWYXc2T29kRHpWWUs1TVpyQ3hwakNMTnJ1TU5IWWNZaDM4M1pzUHZDNXhyVHgwVEZoZVNMLTEySGR4cW9mMFBQRVhoQXBTWUdHSDV1Y0tFa3FJbkZBS2NleQ?oc=5",
-      "quelle": "SWR"
-     }
-    ]
-   },
-   {
-    "team": "heim",
-    "art": "stimmung",
-    "text": "Nach der 0:3-Niederlage gegen Kiel steht der FCK unter Druck, und Coach Lieberknecht sucht neue Offensiv-Power.",
-    "quellen": [
-     {
-      "titel": "Traumhaftes Heimdebüt für Kniat - Holstein Kiel fertigt FCK ab - NDR.de",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZ1F3R0ZERENqM3V4X0dJZ1BQVnV0SzljRlVZUXl6Ri10X0VQZ25DbEJHeWs3WjRjNzlrOWJya3l0RHpkUXk5Unp6UWpHRzRJamlENzlYZk5UUUpfLUNPdE1lQXNwaWltRW1nZ3VaRnhjRnpXWHlCN0thdVF4NldDTmNvMnpDNGdzU200V21MbEFsZl9VT0F6YW10QWM1eDB4WUR1RnBzcTA?oc=5",
-      "quelle": "NDR.de"
-     },
      {
       "titel": "Dreimal \"neue\" Offensiv-Power für FCK-Coach Lieberknecht - SWR",
       "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA3TlRRTUFGLXNKVU9tR0l5cnpGYklub1FBdFpCb1FrSnNwdzNUc3BGZzI1eWN6NHhPakNJblIybnFSUkdZZWJDMlNXOWtWY2lzR0RsYkdKdXlCYmxHTmJUUE9HM0pwcjZHbkxYcTlhNW5ZN0dIQmVR?oc=5",
@@ -156,12 +124,12 @@
    },
    {
     "team": "gast",
-    "art": "sonstiges",
-    "text": "Greuther Fürth wird als offensiv harmlos beschrieben und sucht noch seine Philosophie, was auf taktische Unsicherheiten hindeutet.",
+    "art": "stimmung",
+    "text": "Greuther Fürth sucht noch nach der richtigen Philosophie und hat im Herbst mehr ausgerechnet.",
     "quellen": [
      {
-      "titel": "Kaum Tore: Liegt’s wirklich nur am Gegner, dass das Kleeblatt offensiv so harmlos ist? - NN.de",
-      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOaWFveTBaX0lPa21NTlpxS2k5ektqdjNjYVNkUVhrZ0t0a0RHeDZaTFNJb0h5WHZFM0UyQ0xvSU9iZGpQelpPQjVPU1FmZXlpeW5MREVmM0M5dzFZUVZncjBmTTl2eG45cXpRak00b0p0WnZYbHVSbmtqVEtKWk5aNjVxeVROYlZpOE9VdURFM3I3bWk4aVJLa2JLRmwyS25rSFZvdGhIZnljNk5TRzRMLWFOYnNuaWJUVXdxMjgtdG5GZDVJVFFjQzMxWFpmTUR0R0pnWUNaRQ?oc=5",
+      "titel": "Vogels Kalkulation geht nicht auf: Im Herbst hatte sich das Kleeblatt mehr ausgerechnet - NN.de",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPX3lkam03dVZfVlV4MG4zV1pjaVk2N0VXQmtfdE9DLWVBVzFqTHZVb0ZvYWNWYjZFOUthbUlRdmdrUmtzd3B5ZWdfajNmdHpnZUhUOUhFcElrazhmRmN4WHVFUU1MaG90MVBoeFdlb3l4X2xKUHV2YThNb1FIelJGQzJQREhUa2xpOVFuQzJ0RENhZ2dYOTBnVHdWcmgxaWE3Q1BydEtSemZqQUVidEZlelBCV0Q1SndINjh3U1RSM1VMU1dvMERZWmR5bF9JRzlMWmdtbE9wYWV1ZzQ?oc=5",
       "quelle": "NN.de"
      },
      {
@@ -181,50 +149,33 @@
    0.2475,
    0.2079
   ],
-  "vorschau": "Kaiserslautern will nach der deutlichen Niederlage gegen Kiel wieder in die Spur finden und setzt auf neue Offensivkräfte. Fürth ist offensiv noch nicht auf der Höhe und könnte Schwierigkeiten haben, das kompakte Spiel der Lauterer zu knacken.",
+  "vorschau": "Kaiserslautern profitiert von der neuen Offensivstruktur, während Greuther Fürth noch in der Findungsphase steckt. Der FCK hat Heimvorteil und klare Ansagen.",
   "anbieter": "Ollama",
-  "stand": "2026-12-01T17:07+00:00"
+  "stand": "2026-12-02T14:40+00:00"
  },
  "83735": {
   "infos": [
    {
-    "team": "heim",
-    "art": "verletzung",
-    "text": "Jungstar Fernández fehlt im Aufbau aufgrund einer Sprunggelenk-Kapselverletzung, was die Offensive schwächen könnte.",
-    "quellen": [
-     {
-      "titel": "Sprunggelenk-Kapsel trifft Jungstar: Fernández fehlt im Aufbau, Heimspiel rückt näher - t-online – Nürnberg",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcmgzR1NIclRnRW9IQUs4b0ZTMEZKWUZUMmRYY3BqNGU4LXY3cENweVRRX0hVRTM4dDZXcTB4ZXQ2SUIxcVFjVXVKUDVhV2dUdHlta0dKY3pKeGpMVUZUSU1yQlR1VG0yblNrSlBZRDJxQzVqM0w0emtzb2FqZHYyR2NBemR3U1MzaGlaU29DcURmTjlubDY1SExudktyTzIxT2Mtd0E5MGVHZkQ5NF85OHczc25UWWF5cW9XM1FDUTFFelM2?oc=5",
-      "quelle": "t-online – Nürnberg"
-     }
-    ]
-   },
-   {
-    "team": "heim",
-    "art": "stimmung",
-    "text": "Dem Club fehlt es aktuell an der nötigen Substanz, um eine echte Spitzenmannschaft zu sein, was die Erwartungen dämpft.",
-    "quellen": [
-     {
-      "titel": "„Nicht nur Pech“: Was dem Club aktuell fehlt, um noch eine echte Spitzenmannschaft zu sein - NN.de",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNaVZOSUl0cGF3NUhoMENfck50c241Q1MyZVVQZFJqc2FiNnhtc2NEMXdWTXJvWl9xQ2lTa2RweXFxdTh5UlBpTWstU1J5Y2FWV1JUZFlrWkZWRk9fMHpIRUJnSXlCazBsN0xKMEhvM1ZkSkdhVGEtMy05bVFObWpEZ2FkVndWdVh2cG5FUjFPU3pmWXYtLXdBNm0zSkFIZUxCOGV4Ni0xb1ZMNTdmbjNWQW52UjA2UzFONXBOTnhMN3ptNm4zRFFwd1NNUUw5RW5vcWc?oc=5",
-      "quelle": "NN.de"
-     }
-    ]
-   },
-   {
     "team": "gast",
     "art": "verletzung",
-    "text": "Mets fällt mit einer Gesichtsfraktur aus, was den Kader von VfL Bochum dezimiert.",
+    "text": "Mets fehlt dem VfL Bochum im Pokal-Hit, die Hintergründe werden erläutert.",
     "quellen": [
      {
       "titel": "Bittere Nachricht für den VfL Bochum: Mets fehlt im Pokal-Hit – die Hintergründe - WAZ | Westdeutsche Allgemeine Zeitung",
       "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPTU9ucmozdmx1NGZCSWRMNExBRzN5NWkzaGNvOHBVand6bTVERjFCRXB2eV9yNzFFNGFOY0ktT2dseVZubmNwem1VdmdCVVA0d05HUU5PTmRFS1FDMmNfZDZxVWpRRkpuRTVWc2J2dHNleTVQcXMxc2NPWmZkRkhKYk5hQVozdkxBSkRMNFZkR3R1YmpYS3lDMTFjcExvRjU3bWx6VU1kcERMUmJxYlo1WFhuRmlPNGloWHE5YTNEUS1NTjFsRGVDY0gyWTU2N2lE?oc=5",
       "quelle": "WAZ | Westdeutsche Allgemeine Zeitung"
-     },
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Bochum feierte zuletzt einen Heimsieg gegen Darmstadt mit Energieleistung.",
+    "quellen": [
      {
-      "titel": "VfL bestätigt Ausfall: Mets erleidet Gesichtsfraktur - Kicker",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPZ0hfTWFpX3p2Vlo1eUI5NnhmclR1dDY2bzF0M0huWnBmeDZ1M2pSTEZBd0l4X25wdU9SNzNid2pwZkJwdGQxdWtGY3o2bVV1ZTNKb0NrdldHVWZDZDdWa3RmaDdzOEl1SVg3X0p1NmVPclBsNlNRNTN2aDU3OXdpQnJNQkhOMTR5ai1vaWR4eFY5c2l3?oc=5",
-      "quelle": "Kicker"
+      "titel": "Bochum feiert mit Energieleistung Heimsieg gegen Darmstadt - sportschau.de",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPdFFkcmZlZkk2aXo1QUVEMk5hbGY1OVFoa20xX1JMZ0hVbkhCNXRPNTZzcFdYVEpaNFRudkZGU3MtSzg0Q29iNDluQ0hlS1dfVlppSkdOTmFQd1ZfaW1SVVR1OEQxQ1lPV1p6a0NoLTBpOG9TMkhfSHVnUEdpTzRDdVE1c0gzVnpZOWFXb0xiWG1ONjNILU11QUxhbVVwd19lWUhxQy1BaWRsWWEwRXVCTzdHX0lXd01xb3ktdzJXdGhlVThwaDAzWnY2SQ?oc=5",
+      "quelle": "sportschau.de"
      }
     ]
    }
@@ -238,33 +189,40 @@
    0.25,
    0.23
   ],
-  "vorschau": "Nürnberg hat mit der Verletzung von Fernández eine Schwächung in der Offensive hinnehmen müssen, während Bochum auf Mets verzichten muss. Beide Teams sind in der Lage, Tore zu erzielen, doch der Heimvorteil und die Dringlichkeit des Clubs sprechen für einen knappen Sieg.",
+  "vorschau": "Der 1. FC Nürnberg hat den Heimvorteil, während Bochum trotz der Ausfälle von Mets auf die gute Form aus dem letzten Spiel setzt. Ein offenes Spiel mit Chancen auf beiden Seiten ist wahrscheinlich.",
   "anbieter": "Ollama",
-  "stand": "2026-12-01T17:07+00:00"
+  "stand": "2026-12-02T14:40+00:00"
  },
  "83738": {
   "infos": [
    {
     "team": "heim",
     "art": "stimmung",
-    "text": "Der KSC hat mit der 0:4-Niederlage gegen Hertha BSC ein schweres Spiel hinter sich, und der Sportdirektor vermisst aktuell Entwicklung im Team.",
+    "text": "Der KSC-Sportdirektor vermisst die Entwicklung und fordert Antworten.",
     "quellen": [
      {
-      "titel": "KSC-Sportdirektor Pauls möchte Antworten und vermisst aktuell „Entwicklung“ bei wiederkehrenden Themen - Badische Neueste Nachrichten",
+      "titel": "KSC-Sportdirektor Pauls möchte Antworten und vermisst „die Entwicklung“ - Badische Neueste Nachrichten",
       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUkItbnZpeDJrN05kNjZfWEdjMndjc1hvZVpGX1B5NTlHVkVDczJ5RF9VaE9aQVBIVF9BNFhYTUNvWEt5MXJqcGdfVHpKcGJfTlllR19ZRTl6ekI3WDBNQkYyaUY2SHE3Y3ZGYmVTb2N1ZlBPWFZMZUd0VjRoUkYtZkJRU01DYzZIVWMtbWZySm1sM2dMU1Vfa2Nsdw?oc=5",
       "quelle": "Badische Neueste Nachrichten"
-     },
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "sonstiges",
+    "text": "Es gibt Unsicherheit über die Zukunft von Louey Ben Farhat in der Offensive.",
+    "quellen": [
      {
-      "titel": "Aufstellung Hertha BSC - Karlsruher SC 4:0 | 13. Spieltag, 2. Bundesliga 2026/2027 - sport.de",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQekd2WldCV0FKQklvb2F6d0dXeVgzODBGUEg0SU5tRmh6TDZwcG1OakNmZ3VjemliWHl1ejUtYVl3cl9rNzNQMS1YV0k0emRTMXdGU2I2RVVpMjR1aWxOMzRoTDhBSy0tQ3poWkNGQi1iNVItaDVQREQ0ekVDWmpWR3VSaHhDT1otRy1nN0VQUWRzVGc0MHNmcE9pY2F2NUNkSHh5dFBR?oc=5",
-      "quelle": "sport.de"
+      "titel": "Unklare Zukunft in der Offensive - Muss der KSC Louey Ben Farhat abgeben? - SWR",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRzhQSUoycW45TEVEOVpKSnhmR2dFYWhEVVlOekxVamkxNGJxQjQ5c3daQkdpRU9wYXZkT2VWRlJHR0puZzZ5SG1QUXlqYTdNVWVWWHdSbTZtZEVjeEhyZkkwMzlnOGVVWFljajRzSzRHcHhxM1g2S0dwVlZHRGUzX2NUNUZsdHdQeDUzSlRZcUhIekU?oc=5",
+      "quelle": "SWR"
      }
     ]
    },
    {
     "team": "gast",
     "art": "verletzung",
-    "text": "Holstein Kiel muss auf die Stammspieler Skrzybski und Nekic verzichten, deren Hinrunde beendet ist.",
+    "text": "Skrzybski und Nekic müssen die Hinrunde beenden, Kiel muss auf Stammspieler verzichten.",
     "quellen": [
      {
       "titel": "Hinrunde für Skrzybski und Nekic beendet: Holstein Kiel muss auf Stammspieler verzichten - Kieler Nachrichten",
@@ -276,7 +234,7 @@
    {
     "team": "gast",
     "art": "stimmung",
-    "text": "Kiel hat zuletzt gegen Kaiserslautern stark gespielt und feiert eine gelungene Heimpremiere unter Trainer Kniat, was für gute Laune sorgt.",
+    "text": "Kiel feierte zuletzt einen erfolgreichen Start unter Trainer Kniat.",
     "quellen": [
      {
       "titel": "Kiel dreht nach der Pause auf: Kniat feiert gelungene Heimpremiere gegen Kaiserslautern - Kicker",
@@ -287,16 +245,242 @@
    }
   ],
   "tipp": [
-   1,
+   2,
    1
   ],
   "p": [
-   0.35,
-   0.3,
-   0.35
+   0.41,
+   0.25,
+   0.34
   ],
-  "vorschau": "Der KSC steht nach der hohen Niederlage gegen Hertha unter Druck und muss sich stabilisieren. Kiel reist mit gutem Selbstvertrauen an, muss aber auf wichtige Stammspieler verzichten. Eine enge Partie mit Chancen auf beiden Seiten ist wahrscheinlich.",
+  "vorschau": "Karlsruhe kämpft mit internen Unruhen und personellen Fragen, während Holstein Kiel trotz Ausfällen von Stammspielern durch den Trainerwechsel an Selbstvertrauen gewonnen hat. Kiel ist die gefährlichere Mannschaft.",
   "anbieter": "Ollama",
-  "stand": "2026-12-01T17:07+00:00"
+  "stand": "2026-12-02T14:40+00:00"
+ },
+ "83731": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Hannover 96 setzt seinen Aufwärtstrend fort und ist 'latent unzufrieden' mit dem Status quo.",
+    "quellen": [
+     {
+      "titel": "\"Latent unzufrieden\" - Setzt 96 seinen Aufwärtstrend in Osnabrück fort? - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQaVgyMHBESXZua2E5LXJrMkVZVGl3cnhNY0tyTEU2TTd6N0xPbWdzWlJ1TkU3NTl0RkdlNTJ0Yzhub3V6bVFjUGpXcmh5ejkzUm1UdEJ5V1U4dHBQVjY2N0lhREwwV1FrVnlLMXFGLWJRcTZPTXRYaGZoNXlEcnc3VXE0UjJsZlBUTkc1UGRrZjM4Q1JzRkE?oc=5",
+      "quelle": "NDR.de"
+     },
+     {
+      "titel": "Joker Bundu sticht sofort: Hannover siegt auch in Osnabrück - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPY2drTVI2c0FSUlVKTmRWNXpveGhRaVo5cXRUWVFPZ0pIVHo1SkxEODQ4dGZuZmlhb3lTakNISzRBcnN5dU1OamhEY1ZRblR5ZnlULWZ5bXBRb3oxZzVkVU53MktkOTh5UzMwd25aSFVzZ1RwVWo0WWNkMktuUjlTMHRyOUZvSFZKZ29V?oc=5",
+      "quelle": "Kicker"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "trainer",
+    "text": "Trainer Sandro Wagner sorgt für Aufsehen, es gibt Kritik an seinen Aussagen.",
+    "quellen": [
+     {
+      "titel": "Trainer Sandro Wagner organisiert Pizza-Party bei Hannover 96 - Neue Presse",
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOTEhWSVdPRUd1MTF3SUVXUWFLcXV0X0RoUFFGRWdiSXc0Vk1sXzdISDFITlBlcmp1SVR4SndmcF8wMjBld3hHam01dEViRmpYZk5NTEdPWWRmVFpjOFNTLVprSTRVOU00U0kzaU50bmU2VWlRUkFrYktDSmZtSVJnbVNyUVJUeVFIY2hQdUFsZld6bWltYm50RkthamVOeE9PVEF3QlFPV2FUcERYNEttYi0wbkxNY21xZm5TaG9OZXhVNG9nZE85T0RtSk5FdjBmanEzQlZSSDROeHpkYmgyWE1KVks?oc=5",
+      "quelle": "Neue Presse"
+     },
+     {
+      "titel": "Helmes kritisiert Wagner-Aussagen nach Abpfiff - n-tv.de",
+      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxORU5veHMxOHg4NFlaUHBTZ1lOWXhxYUFkb3JZT2lUX0FPN2ZrOWlyOVByY2dsVVZDTjR6T21od21KZ2JWMXNvZFRMUmRZTHRweDNZRGdmQ256R1RNQXo5RTNhdENVOVBGazdTYmplMTJWZXhKVkVSSnQ3QjhxU0tINENEajBGaFRBeE5lTllIczdkNUxVU3lQNGtiVnlQR3cxclBWTi1xRXlDRTlFSnJaMEZDb3NQNEgtNDdJZFlVNkhCd3g2Z3FpWjRzTm12ZTY3cEFtWUFncl80dVBMRWEwdDJZbFBHOFVjTHdlNzNVOTRRUHhmb2FJNDIyamc2ZGZMX2c?oc=5",
+      "quelle": "n-tv.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Hertha BSC feierte zuletzt einen Sieg gegen den KSC und ist in guter Form.",
+    "quellen": [
+     {
+      "titel": "Sieg gegen den KSC: Rauschhafte Hertha macht das Dutzend voll - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPV205ZXdMZGhoQmZXZXJsUzBBNXBBMG5wX2lzWXdILTJweVhJRlp5WUNYSHA2TVBMSVljbUlVRU9UUTdibnVzWDBRejd3STFSMTBXZ1o2Nk1JMS1RaERqRE40UDNxWnprQlVqaktRVER4bmxKYzRuOUs1Z3JCNkd4b1poX1NQMG8?oc=5",
+      "quelle": "Kicker"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   2
+  ],
+  "p": [
+   0.36,
+   0.27,
+   0.37
+  ],
+  "vorschau": "Hannover 96 ist im Aufwind, aber Hertha BSC kommt mit einem Sieg im Gepäck und ist taktisch stabil. Die Formkurve der Gäste spricht leicht für einen Auswärtssieg.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-02T14:40+00:00"
+ },
+ "83726": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "trainer",
+    "text": "Der neue Co-Trainer von Wolfsburg war zuletzt erstmals im Einsatz.",
+    "quellen": [
+     {
+      "titel": "VfL Wolfsburg: Warum der neue Co-Trainer erst in Braunschweig erstmals dabei ist - WAZ-ONLINE.de",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOSTMwWlpOQlBsQmhvSWVyR0xWWVdxVHF3MGZQT1RNVlZHZFE0eTViVUU5OHppLTNWTnFnXzM1c09tdndzLWlya3JRWm9qMXliUVRvNGxWdEV4aTdaRHhCemUxM2FHVXVMNTdnLTIxWXFrM3JNYWNadXQ1TzhsTU53ZFg2ZDVNbHdQR1lQUGpvaE5XYjQ3R19PSUJCcVJINDJoRTcwV09yVTBwNmdXMWlsWDJzaGVGTG5sM1N6aklGbXhyNUJfWUlmM3NiUjBENnRJeUMxSGtZVm1ZY3RnMTJRWEFBM1pqUGPSAYMCQVVfeXFMT05Fam9BVzc2ZE1LbFRpejNvWlRDUG5oQzMxTHB4c2xlMmMxWmVxY3Z5c2loTmc3VFk1aWdOLS0tSkJmY3dPcmVFT01RcVFFSUlRcV9jdmo1MjFqZ2kwdEpBMFFxdEcxaDVQMHByLWo3Q0tsVEpDR1g3STJVd2NjcGdIZ05VazRqSm5FUnlzTUItMXlGcnAyVUN2bnJ4X1V2dl84dFZLWWFEWjE0cDhRZnpQWjFpNVFXdmwxaldWYkEwa1NMOVZLaWpzajN6WDY4SXFSSVc5aFg4T2RlNnFRVW5zanc0ZUtad1JoVEprLWtRZVFrVW0wXzBrWC1meUdxbm9vUQ?oc=5",
+      "quelle": "WAZ-ONLINE.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Magdeburg ist heiß auf das Topspiel in Wolfsburg und spricht von einer angenehmen Aufgabe.",
+    "quellen": [
+     {
+      "titel": "\"Das wird eine angenehme Aufgabe\": FCM ist jetzt heiß auf Topspiel in Wolfsburg - Magdeburg Blau-Weiß",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOendsTjJHanNFcVk4TXIzaF9yNUtCWENicnJLRThBb2lKRko1MjREdWFQbG5rRVRLMC1PWjVuZDBFblYwUzVQWVd2eXMxektlRHY4MVVzN0h6dFF5dUFwaFNRR3lXNHlsTzJ0M0hBU2tWM2RYdmpwcG5JMU8wYzBMM1U0dlRkMUdrMnpMZV93NA?oc=5",
+      "quelle": "Magdeburg Blau-Weiß"
+     },
+     {
+      "titel": "\"Das wird eine angenehme Aufgabe\": FCM ist jetzt heiß auf Topspiel in Wolfsburg - Magdeburg Blau-Weiß",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOendsTjJHanNFcVk4TXIzaF9yNUtCWENicnJLRThBb2lKRko1MjREdWFQbG5rRVRLMC1PWjVuZDBFblYwUzVQWVd2eXMxektlRHY4MVVzN0h6dFF5dUFwaFNRR3lXNHlsTzJ0M0hBU2tWM2RYdmpwcG5JMU8wYzBMM1U0dlRkMUdrMnpMZV93NA?oc=5",
+      "quelle": "Magdeburg Blau-Weiß"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "trainer",
+    "text": "Trainer Petrik Sander spricht über den Aufstiegstraum und seine Zukunft.",
+    "quellen": [
+     {
+      "titel": "1. FC Magdeburg: Trainer Petrik Sander spricht über Aufstiegstraum und seine Zukunft - BILD",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQUW1zLTdsZ1U0U3VKcFRBNTE3eUZEU19UeXlNSDhDajhYOHh4cFlqcjM3M180cnpiTzBoQlVKWXZway1PNEtyN2ZwOU01OExNdXBrX0lfcnIxSHJ5VXdYUDF1MDk0MlQtdjN4WGJ6NnAwS1VzSmgweDI0Zlo1LWpDcWZoaUZhN3laSkM4enlFVVRoZFo4Rm1wd09Ka3BRM3dtSTdCYlFDZnNmSmVEY1ZYWk8xcl81Sm9JdnhPR01pNmV1clZ0MFh2bFFkR0NlMTFjZ04tXzl3OHdsWDg?oc=5",
+      "quelle": "BILD"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   2,
+   1
+  ],
+  "p": [
+   0.57,
+   0.21,
+   0.22
+  ],
+  "vorschau": "Wolfsburg hat den Heimvorteil und will nach dem Remis in Braunschweig wieder punkten. Magdeburg ist motiviert, aber Wolfsburg ist der klare Favorit.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-02T14:40+00:00"
+ },
+ "83729": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Bei St. Pauli wird es emotional, es gab Wirbel um Trainer Rapp und eine Last-Minute-Niederlage in Dresden.",
+    "quellen": [
+     {
+      "titel": "Eric Smith brüllt Trainer Marcel Rapp an – bei St. Pauli wird es emotional - Hamburger Abendblatt",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNWmZZZzE5Nm1qcHM1Mm9mbU84SXhCdHJ2VG5Eam01a2pGcTBzZ19mMmFmVWEzRlpoTW5tNWxvZ0RfWjFzZWN4dFZyQ2o2UHBtdnJmYXVQZGcwekhfRFJiNUowSzctUTU5UmRqem9hTUhqbVlfNmZfYXV2LTNndUJEY2dCanRPOGN2OW1BNnNlM0k2aDJPeWdYbVQxOUZ1SmpVdXk4Szh5cHNLTDBoRE5wcVpNellyM2xqaVFNald5VDhHR3dxQk5TaVFFOWU3dUIxdzJNU2ZqYlU?oc=5",
+      "quelle": "Hamburger Abendblatt"
+     },
+     {
+      "titel": "Wirbel um Rapp-Worte: Hat St. Paulis Trainer Dynamo angestachelt? Vorwurf und Fakten - MOPO",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQkNTaHVqVFVNbVBQTW51b1dBMDFRLUNsQnV6WUk1aEVreldxTVp6elhYQ2hRUVp4NENOLTJLb21aRGZYcW5nTGJTY3hnMmt3OVN2LTNKLVl4UURCUTdDQWw4bUtUOUl4YVR2RHV4OVp3dUpCYmluSEhMTWVpcVF6aC02bXE2WGpGNzIyc2djLUpMZFk4VGU2MHQzVkIyZi1LdnM3emRsY1g4MXlmVjZadGItNlVkd0VWYTY4ZnZQME54eDZiWWc?oc=5",
+      "quelle": "MOPO"
+     },
+     {
+      "titel": "Nach Last-Minute-Niederlage: St. Paulis Trainer Rapp - \"Fußball ist manchmal grausam\" - sportschau.de",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQR0RoZkVLVng2c0V6dXJLWHhjaWxqV1UwTG5rbks1TmloQUNBXzQxeDlPMVctZXYyVE50Mk5YWWdfR0Zrc0tjYlhoSl96NnVQRDFWeW1OalpJM21GU0RGaEYzUGpubXRTaENUX1lZdnMtX09aV21DYU53Qld4VWNWM3BRZVV5YTVZRDM2Wl9EMThNcE5nWmxRQTVEUFViT19uYVkwLXM0bTkzX2lNQmVmM25XOXZTZTd1cWpLUC14R1ptcmpkMzNuQlQzVVluWmQ0cnNrcA?oc=5",
+      "quelle": "sportschau.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Heidenheim besiegt Nürnberg 3:1 und zeigt sich in guter Form.",
+    "quellen": [
+     {
+      "titel": "1. FC Heidenheim besiegt 1. FC Nürnberg in der Voith-Arena mit 3:1 - Heidenheimer Zeitung",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPS2JZSE1qeTJNVEpEblRxejJfbGpxbXI3ZUctVm9EeDkwbVlSSzJHd0REMmoyTzdDckYtNGtSU2pVTGNKRG80ZEZKd05uOXF4SkN1X2RiTjR3MlNYQzlId1BteEllVjB6bTdCVGlxXzV4amh2cGFOMmpEVWJkZWF0Ykx3ZDZXYTZqMm80VS1yajFMWUNodW1KTEI0aWhvYkh2?oc=5",
+      "quelle": "Heidenheimer Zeitung"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   0
+  ],
+  "p": [
+   0.43,
+   0.27,
+   0.3
+  ],
+  "vorschau": "St. Pauli will nach der bitteren Niederlage in Dresden Wiedergutmachung betreiben. Heidenheim ist jedoch in guter Verfassung und hat zuletzt deutlich gewonnen.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-02T14:40+00:00"
+ },
+ "83732": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "verletzung",
+    "text": "Wunschspieler Duijvestijn fehlt Darmstadt bis Saisonende wegen einer Knie-OP.",
+    "quellen": [
+     {
+      "titel": "„Wunschspieler“ Duijvestijn fehlt Darmstadt bis Saisonende – Knie-OP erforderlich - Transfermarkt",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTjZvOG5zNFkxMkl3RUVnV0dJVlNwSVVTdGRWSnVta1Qzd1UwOGRjMEd1TW9OWlE5TmVVaU5vS2M2OGZlSjdNX2xROFNKek5JYUxDUV81R09QOHFGSWVFRHNYMGNDblYwallUazV2VndjUXhEMjM0X3EtSjlYNjBhY3JSS3FtQ3F3c0MyWkdHZDhoVGZacU5vcVVrOXZxajlFdTFqM3RITUVBdmxiUnNmdi1HRDE1UXVoNnNiOURhaVJOWnlWTk02Vg?oc=5",
+      "quelle": "Transfermarkt"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Darmstadt beschwört die Pokal-Auswärts-Mentalität nach dem Sieg in Gladbach.",
+    "quellen": [
+     {
+      "titel": "Achtelfinale in Gladbach: Darmstadt 98 beschwört Pokal-Auswärts-Mentalität - hessenschau.de",
+      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPY0gzSEhjVG9CN1oyYUowNXI2SUdnUTNCVWFiX01SckpBOGdvNlFYNGFJSDg3cWYwWm8zNmxUdmhlX2RNUEh0UzJjbS1VdTdWZ2ViX2dLRHlDU0loV0ZVeUE3WEpqUUR4cnNkLTh0c2pnQWdnMGNrLUk4WnVMakRfOUMzRTRqc0l6cjNGV1RmNTJ5cUFINjhPUWEzaHhpYjIxbjU0cnJfZEFXMlhUc3o1eEJDek1wTXZWVzlVN05IY3dxWWd3Z2lYZXB0SFZVY2ZFVTBHOHRGMUtYVlRPcVU4V0t5WW5WLUdtdDlTYlczYk9Sdw?oc=5",
+      "quelle": "hessenschau.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Braunschweig erzwang zuletzt ein Remis gegen Wolfsburg und punktet im Niedersachsen-Duell.",
+    "quellen": [
+     {
+      "titel": "2. Bundesliga: Braunschweig erzwingt Remis gegen Wolfsburg - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNX1BOVEM5YV9VdW1vT1NxQWM1QWNFX1NPN2E4b2doM0Z2QmxzLWcwbG9nT2RuekRWd1czeV9LOHZkOU1JczlZdHRrZWFzQTdkb1EyeTlzSV9UZ3BUc3FQRTNfNmZaUmRyMHhZbzI5ZmpHZm1oeGh5MGRzV2tRc2hmekhDU3h3X1VuLXFQbk9nNA?oc=5",
+      "quelle": "Kicker"
+     },
+     {
+      "titel": "Kein Sieger im Niedersachsen-Duell: Braunschweig punktet gegen Wolfsburg - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOR3BzbmN3Nm4tbjY3eHZfT3NHakZ4eS1tYWdQQWJaZjRCRkV2Ung4dzFMMkNIVWZBY09kWDFrSmRmaE40UHZfNlVTb2lCOFI0TUhLcmJ4SnZQR0hHUThpUmQ3blp0Zi03RkhTdE5hSUpxbTZHVFZvZzNCWTFCS3RBY3FTOHhUdGdOLW5jODhoSXF1c0NQN2szQ1hUUkpTSDdUWXNjcVYyN3hXQk5EMUl1U1h2My10MU12LUhGV2thNlR2Z0VUb3FuM3JlbHJueDE0b2FLZjM5OEtIS0QzM1NwbGI5bE5wUQ?oc=5",
+      "quelle": "NDR.de"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   0
+  ],
+  "p": [
+   0.49,
+   0.26,
+   0.25
+  ],
+  "vorschau": "Darmstadt muss auf Duijvestijn verzichten, hat aber durch den Pokalerfolg Selbstvertrauen. Braunschweig ist defensiv stabil, aber Darmstadt hat den Heimvorteil.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-02T14:40+00:00"
  }
 }
