@@ -467,5 +467,77 @@
   "vorschau": "Schalke steckt in einer Krise nach dem 1:8-Debakel, die Stimmung im Lager ist angespannt. Borussia Dortmund ist trotz der Verletzung von Karetsas der klarere Favorit und will den Sieg einfahren. Die Formkurve und die Qualität sprechen deutlich für Dortmund.",
   "anbieter": "Ollama",
   "stand": "2026-12-02T14:37+00:00"
+ },
+ "83263": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Das Team erlitt zuletzt eine 0:5-Niederlage gegen 1. FC Köln, was als Debakel bezeichnet wurde.",
+    "quellen": [
+     {
+      "titel": "Aufstellung 1. FC Köln - SV 07 Elversberg 5:0 | 11. Spieltag, Bundesliga 2026/2027 - sport.de",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQanlEU2JOeDBDaGIzTTVRNmZIV1hSUXpuTG1sRFoyRndFcmhUUkhHT0RhcTczYnVyZUZpemRuakE5Tklmd0xpZlV4NFVVd25vUXB4YjI1SVBqOGhhRHprNkZUWEJQTEUzRGRPa2hYYUZnMGlPS3BsMGtRTDhvVGpxbFJQenZ4VlpBcnEzVjRIVUhZdExfM3Y5bkpXY3JPVHk3aEhIMy1HVQ?oc=5",
+      "quelle": "sport.de"
+     },
+     {
+      "titel": "1. FC Köln vs. SV 07 Elversberg: Daheim zu stark! Köln trifft Elversberg fünf Mal ins Herz - AOL.com",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFAwdUtLcnQ2eUh1RmRZNm90RmpFaWowY19aWllPNU9ZaWg1UWVEbDhCcmJJVXozRmY0LXdkbFlrelVZa0cxRFptTERvbDJGVXd0N3Ric01iT3Joc2dvWHVMUi1LWU1xemtScDFlaHhWX0NsUQ?oc=5",
+      "quelle": "AOL.com"
+     },
+     {
+      "titel": "SV Elversberg: Trainer Wagner warnte – dann kam das 0:5-Debakel - BILD",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOemFyejBJbTRKWXE4Q05ZalE0TU5Da2VTYjVpZkJ1ZUgxTmNJbTdSWC00QVNyZlA5VHVIeGRGcW9TMXpnOHd1dkFRVzZmOUEzb1NpQXNLQkZ3VnZOOHZPYTJqT1dFVG43b21hRGE2d2drSWh4RFoyQmkwanY0ZHVtU3BtWWNndm9xRUcwdlZPM2FMaEh2VzdqVEpqdWozNGFnMG11V3J1THJxWXhtWUNDWlNyaUJZVUppUmVXTw?oc=5",
+      "quelle": "BILD"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "verletzung",
+    "text": "Ein VfB-Star fiel beim Aufwärmen verletzt aus und wird bis Jahresende fehlen.",
+    "quellen": [
+     {
+      "titel": "VfB-Schock: Stuttgart-Star beim Aufwärmen verletzt - 90min.de",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBNX0RBWGIwbXBzSHRfMGh3bFhONkhGemRXMjhwa3JjVU5vOUhRSDBMSTk4azRhVjR2aGFCT0xZQnlyeUt0OUhXQk8yMW9RTDVyX1RKcWs0dEZaQXZsUlhmZDVUU3hRdTFyNkgzakx6V2U?oc=5",
+      "quelle": "90min.de"
+     },
+     {
+      "titel": "VfB Stuttgart: Offizielle Mitteilung! VfB-Star fällt bis Jahresende aus - BILD",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQRXhhYVpuNlpjWWJqTlRPSEI1NldKZ2otb25sUTJxdGwwNGlnTTVIMnFpb1ZULTloMWY5bFVjWkV6QndsYURlbEh3ZHFqSDVHLUo1Tm9uVVFqLVVNbEdrTUQ4d3BKNE8zUVhSTFBBSFZFZDhTdUthT2RfbHFudnN6dnhqd2ZleUZFc1Q4d19BQXp2REhkd3JKQVBGeUlGZ3gyVllQOUk5Y3p6ZDZmQ3dIUWdNMVRtQXhKU3h1SUtuZVlTTGFwWnVJTkpB?oc=5",
+      "quelle": "BILD"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "sonstiges",
+    "text": "Es gab fünf Änderungen in der Aufstellung, darunter Fabian Bredlow im Tor.",
+    "quellen": [
+     {
+      "titel": "Aufstellung: Fabian Bredlow beginnt im Tor - VfB Stuttgart",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNc2Z6ajJBb196QUZHTFZhVTg2bERxQmV5UE9ncE5UU1AtalU1SU9aQnZnQnBUVGlNMjR1YjI2MVlPdkt5SjRrc1hFTXB1Z2d1NnNCcU85LXBOYmlaMEcxN0h3V3ZEZTdidWlUNlpaMTdKMVZsRzNrNE1mNXJ3WnZfRkZwTTVIdzRFczdMZFVsWFpPcEZFZGpSai1DMS0zcF9hZ3ZEUg?oc=5",
+      "quelle": "VfB Stuttgart"
+     },
+     {
+      "titel": "Aufstellung: Fünf Änderungen beim VfB - VfB Stuttgart",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQd1Iyd3hPbEotRkdFSU82dDdqb2N1MnYwalQ0SGtua1JmREt6NXNzVFhYZDdUVU04WkdWRmpBLUVZbVVvVVlYMmFqa1ZUbjVKOEhKdnluYVkzYlE2LU5WRE11UnhUUzNiQkJsbjh0Q2xNUzlnN3VZaVkyYTZZeF9odFZqS0tBZ0hTTkFLeGRtX1FBOHlwTDVGVDQ3SDdGOGpXUzYxdm5CTQ?oc=5",
+      "quelle": "VfB Stuttgart"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   0,
+   2
+  ],
+  "p": [
+   0.25,
+   0.25,
+   0.5
+  ],
+  "vorschau": "SV 07 Elversberg reist nach einer deutlichen 0:5-Niederlage in Köln mit angeschlagenem Selbstvertrauen in die Partie. VfB Stuttgart muss auf einen verletzten Stammspieler verzichten, der bis Jahresende ausfällt, und hat die Startelf zudem auf fünf Positionen verändert. Trotz der personellen Engpässe bleibt Stuttgart aufgrund der aktuellen Formkurve der Favorit.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-02T17:01+00:00"
  }
 }
