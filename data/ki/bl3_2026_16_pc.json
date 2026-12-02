@@ -409,5 +409,69 @@
   "vorschau": "Jahn Regensburg ist stabil und konnte zuletzt einen Punkt in Ingolstadt holen. Preußen Münster ist in der Krise und hat gerade den Trainer gewechselt. Die Heimstärke und die Stabilität sprechen für einen Heimsieg von Regensburg.",
   "anbieter": "Ollama",
   "stand": "2026-12-02T14:43+00:00"
+ },
+ "84900": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "verletzung",
+    "text": "Die ältesten und jüngsten Torschützen der Saison fehlen im Kader.",
+    "quellen": [
+     {
+      "titel": "TSG Hoffenheim II: TSG stellt ältesten und jüngsten Torschützen der Saison - beide fehlen in Essen - RevierSport online",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQcXB3Y0Q2QUpjQnR1UXZvSndENXNsQlRKb3RGN1dPejQ5R182TTlQTU9IVzJSbDVvNURuMkw4bFFPZDJwbDJ4SUlaZkhmTkw4TGFWZnVLMWJiYTRtSkVVeFZfdl83N2ZodzdacEdhVFBmOTVwazNtcU1uRjFRc2hGaWE4V0JmTDgydy1GbGVIMUJ2clZ3dGZLVGhFRnNPbFk2ZXctV29qSDV3Z3ExWnZBU3R3ZGVVN1ZUaEpPNUxHNXZTeDhlWlZGMWx1MnQyOW1GLW1BLS1ndDJ6TWpm?oc=5",
+      "quelle": "RevierSport online"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "verletzung",
+    "text": "Gjasula fehlt im Kader.",
+    "quellen": [
+     {
+      "titel": "Rot-Weiss Essen: Er fehlt in Essen - so wichtig ist Gjasula für die Hoffenheimer U23 - RevierSport online",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSkZfcGNULVVGdC1mLU9wbm1tZ053T3dMM25PQnpqTWFuNndiWktTNThualp1ODVfcGt0ZW5WUXBNbHE1bDRlSEtBV20tdWowNE4zQmVKTmNuZDZVWVJYR0ZERncyZFdzZGtsUXJKMWhkT1RrM1o2LWRMY1psQ09NUUgwZDJ0Z3JBUjNfNEljNFV0UWFTdG5jdUZRcURmRjY0MW1MdE9ud05ZZUJvM3Z3NVd1Qk5OM2M4MjVLWV93VQ?oc=5",
+      "quelle": "RevierSport online"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "sonstiges",
+    "text": "Der Verein hat neue Vertragsverlängerungen für Spieler bekanntgegeben.",
+    "quellen": [
+     {
+      "titel": "„Da dürfen die beiden nicht fehlen“ – FCS gibt nächste Vertragsverlängerungen bekannt - Saarbrücker Zeitung",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNQ0FlRkFzS29EQl96d09jZVIycW1HUUZHcDNNR2pENC1pVVNfd3VHaUstRXd0aWstSWdjRXl5dU5GbEFVd05IWHNYNzBwb0o1ekY4ZGRtMEV3U200Q2YxMTI0bWxHNGVNUWdhZGxudzVfanVyeEJNb1RJSVJLS010MThDNHJ6S21CdnlYdEtxM1YtNUZfdHBwZUQzTklOZ1dxSUJyVDJjSHAyeFNicXM2Z1V6TWwzNlFPY3h5dFlYbDZfbHNIVFNlZ010SW5tcDQ?oc=5",
+      "quelle": "Saarbrücker Zeitung"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Es wird diskutiert, ob der Verein trotz offensiver Wucht und defensiver Lücken ein Aufstiegskandidat ist.",
+    "quellen": [
+     {
+      "titel": "Offensive Wucht, defensive Lücken: Ist Saarbrücken wirklich Aufstiegskandidat? - Aachener Zeitung",
+      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPTTV4akRqaXVFYmE1R21rOU55Q1pmSnJqVnMyeURBVG0wTmd5NGE5bjdfQzFQZVVfemYwRzg4Z19laVRCQXVTSjBGN2Z4bjJzNkNnMGZkU1FBZE83QUY5ZXppSzlCYXkzWUhaS0ZDUnFXTkdWTGhYNFU3M0QzNy1yVGV1VEhpSWlsQ3hhZnYydGtIelNweElkb1RMVGxrLUhFNXYyRFdwSTFYcy1wVmowOE04Q2JROUdMRUhoQnZYcGxZRmpEb3k1ZjJqWnA2Z1hld3h4bjVQcEotRFc4aFVRMHNad2Z2S2p2?oc=5",
+      "quelle": "Aachener Zeitung"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   1
+  ],
+  "p": [
+   0.35,
+   0.35,
+   0.3
+  ],
+  "vorschau": "Hoffenheim II muss auf mehrere wichtige Offensivkräfte verzichten, was die Angriffskraft einschränken dürfte. Saarbrücken zeigt sich trotz defensiver Schwächen offensiv stark und hat durch Vertragsverlängerungen Stabilität signalisiert. Das Modell sieht einen knappen Heimsieg, doch die personellen Ausfälle bei den Hausherren machen ein Unentschieden wahrscheinlicher.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-02T16:01+00:00"
  }
 }
