@@ -473,5 +473,82 @@
   "vorschau": "Hoffenheim II muss auf mehrere wichtige Offensivkräfte verzichten, was die Angriffskraft einschränken dürfte. Saarbrücken zeigt sich trotz defensiver Schwächen offensiv stark und hat durch Vertragsverlängerungen Stabilität signalisiert. Das Modell sieht einen knappen Heimsieg, doch die personellen Ausfälle bei den Hausherren machen ein Unentschieden wahrscheinlicher.",
   "anbieter": "Ollama",
   "stand": "2026-12-02T16:01+00:00"
+ },
+ "84896": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "verletzung",
+    "text": "Mehdi Loune ist wieder auf den Beinen und somit voraussichtlich einsatzbereit.",
+    "quellen": [
+     {
+      "titel": "Mehdi Loune ist wieder auf den Beinen - Aachener Zeitung",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQX1FuR2dUbXpEZkU0dWJ6X25wVVVsbjB3MnpHbmFhbHBOa3dWc2Y1WXNUenlOMzFFaUpaU1FIR21QaDVLQ3lHMzBJS2sycS1mb2FEOV9RSGNGcVFxQ3lONGUyTGRRNjlSY0FvQ2hNS3JCR2xFZWZQNXZqWThSaF84LXo1RU5JRjUwT2w1NzA4Y2p6OWdHWk9NaFRlZ2pSc1Q4d0hfRzg3QXZYR25TS0FVSjNXSHdWYjA?oc=5",
+      "quelle": "Aachener Zeitung"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Die Mannschaft gewann das letzte Auswärtsspiel beim 1. FC Saarbrücken mit 1:0, was für positive Stimmung sorgt.",
+    "quellen": [
+     {
+      "titel": "Aufstellung 1. FC Saarbrücken - Alemannia Aachen 0:1 | 15. Spieltag, 3. Liga 2026/2027 - sport.de",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPVW9IV3BiSWd6MWFlMW1lZG9IWWZxaHdVejlDMXI2ZEI0OW9UZmx3cTQ0bU1uZU9jTTJ4cXVQcXpKZlNhUHB0VVp6UDJhbHBJZ25SY1RxTS1kcEZNQjBEdmV4dzN6UEQ4emdKcGpUV0U1clFUaXdjSDN4TVRuZjVFRktnS0dRSWFzYURJeVpDakUzeVdodXltZmdwOUZjekRPZElJcU94a0dVTXM?oc=5",
+      "quelle": "sport.de"
+     },
+     {
+      "titel": "Schroers zur Stelle: Effektive Alemannia zieht Verfolgerduell in Saarbrücken - kicker.ch",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOWVdhbkFGSG9HWmdIa0Jnc1VfWnlHY09Wbm9ub1dsMnprcDhyeHZOeFZTYUIydnpPMjJvY0dfY2lycWJPYU1VVF9SQW5LeTc4UXVuRGUtMlhhT2E2SHhobnVyQnJGY2QyRnNhTVJIdUtyM1ZKUjEzbEpZMmFodnE3RG9LYw?oc=5",
+      "quelle": "kicker.ch"
+     },
+     {
+      "titel": "Nächster Rückschlag für Saarbrücken: Alemannia Aachen schlägt den FCS in der 3. Liga – Tor durch Mika Schroers - Saarbrücker Zeitung",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWXdvUHlzcnJwZERHRWljRDdQV29aN0JDOGRESnBvSUZmclpVcEJ2LWowZmRTSndRc1VoLXRGWEJpR0FLSV9udGVsZFJwbTRDMV9TaEJ1VTEtUHJJSnIxOFVPSjdYZUROT3dMeng1UWJVTjNveEEwTDNFUVIzSnh4WEZsRHBLaUtET3htV2dLR2NTR3Z1Nmx3YkhEamlYNmlMQmxOdHVIckx3cXZ3NlE?oc=5",
+      "quelle": "Saarbrücker Zeitung"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Der TSV Havelse verlor das letzte Spiel gegen Hansa Rostock mit 0:2, was auf eine schwächere Form hindeutet.",
+    "quellen": [
+     {
+      "titel": "Hansa Rostock atmet erleichtert durch - 2:0-Sieg gegen Havelse - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPTk9iejBDMHNGRmZZQjZVa1VPZEMyLXdkMUVFM2VKcFV5TGpuU1N1akx0Qm9PY0Q3V1dkNVRVMWNxQnc2NjhtTlRMNmNrNEQ4anIwNllsQl9rN0xKeVZkbVZGdkQ3Q2ZKV0N4M0NJckNZQm84cGpYMlBONkl0RjlpWVZPTk5iN2hJdDk4?oc=5",
+      "quelle": "NDR.de"
+     },
+     {
+      "titel": "3. Fußball-Liga: Hansa Rostock lässt dem TSV Havelse keine Chance - DIE ZEIT",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQYUdWaTAxTHh5SnRWVm1FSDgzSlBkazJ2dHU0MzJlT085ZGVwd1Q3OVJYVk9iM0pHU3YzbGNjTkZHNG5pamlYeWplV2pfOTlvcGFJYzRjVUlickxaVzBsb29yTW4xN2JMX3EzOE15ZUNWU29GWjJ0SUFlNXRaUFFRWTkwenJDd0RKcFY1czBn?oc=5",
+      "quelle": "DIE ZEIT"
+     },
+     {
+      "titel": "Hansa Rostock lässt dem TSV Havelse keine Chance - GN-Online",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOMzlSVzh6NW9EdW05cW1wSXZwa3lsZ0dOQlkzbkVTODRUazJrNk0wNEI0OHpaR2FEQzZPRGNJaHM3cFVwNWhqZlhoZmlvQmZvS2xYVmtBRWpIMUI3bUhqZF9HeGc0WFBkVlpuNmdvMElMYlRWR3U1bndPTWs4cER3QlYwcFAtbUctOVRwV21lSEJVMURoVVFaUlpteks3WThLb0dCbg?oc=5",
+      "quelle": "GN-Online"
+     },
+     {
+      "titel": "Kopacz' Premierentreffer und Voglsammer: Hansa schlägt Havelse verdient - kicker.ch",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1LT09jOVE3YWtlRHFZcXM4VnFfSjJsZEh6bWdlWUZYNEN6YnQ0bjhhc3BDQTdfdXBXN005M3RBYTNnYWlWcG92N3RYSFJXY3JsV2FEd2pZT3htcmswT0hTM2tpTFdybHJsWnB4VVVrS01MN1pjdjJQQlkyWVN2QQ?oc=5",
+      "quelle": "kicker.ch"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   2,
+   1
+  ],
+  "p": [
+   0.7426,
+   0.1485,
+   0.1089
+  ],
+  "vorschau": "Alemannia Aachen reist mit einem Selbstvertrauensschub aus dem Sieg in Saarbrücken an und kann auf den zurückgekehrten Mehdi Loune bauen. Der TSV Havelse musste zuletzt eine deutliche Niederlage in Rostock hinnehmen und steht unter Druck. Das Modell sieht den Heimvorteil und die bessere aktuelle Form der Aachener als entscheidend an.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-02T19:06+00:00"
  }
 }
