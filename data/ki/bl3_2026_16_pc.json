@@ -3,18 +3,6 @@
   "infos": [
    {
     "team": "heim",
-    "art": "verletzung",
-    "text": "Topstürmer Lobinger fällt aus, Trainer Hirsch bleibt jedoch ruhig.",
-    "quellen": [
-     {
-      "titel": "„Wir bringen einfach den nächsten Topstürmer“ – MSV-Trainer Hirsch bleibt trotz Lobinger-Ausfall ruhig - RP Online",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSkJrR3Iwb2hyVEx5UXB2VFJLSkh0bXVYSXlkbXJ1aDlUN0dUcDZudWpndnpWUEpzMnlVLVl2Q0N3cHFCaThuMUZmbjNmRGZBNS1MZUp3WUVrSERyQXpPTFk0UDgzZGFqWFFkZG5wTTZSalF5enNsWEFPakIyZXM1V0Y0YUlLRlRYTlhvUmdDWkNBM3lkSTNZSTVUSGZVa2N5clNDVVNUNnJ0dFNUdEtvVGFXMnljZzFBSmN1d04zWWw4Y3M?oc=5",
-      "quelle": "RP Online"
-     }
-    ]
-   },
-   {
-    "team": "heim",
     "art": "sonstiges",
     "text": "Zwei Rückkehrer stehen für die Startelf zur Verfügung.",
     "quellen": [
@@ -26,14 +14,38 @@
     ]
    },
    {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Der MSV will seiner Auswärtsschwäche trotzen und spricht von Qualität.",
+    "quellen": [
+     {
+      "titel": "„Das hat was mit Qualität zu tun“ – MSV will der Auswärtsschwäche trotzen - RP Online",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOVjFFckt6ZUV1bnA2Tkk5aVUtdUZWUkRoR2NXb3hGWk53a3JxQnQ0R0swM1lsSGJpOEhENlNkUG9RMWVzN0lXd2xKVmJrMkRCS2J4RzZ0LXpSblNhVzdLM1NVNjh5eTlpVjNXaGswMFkyWUxCdHVpWmt3Y2h6X2dHZXQyTzdwdWg1d2tOcWE2Y0dHRXFWbFRWZ092aWVkUDlJZTBpamNQWmxqOWp4aEtncXVoZWxXSXk5aF82b0NGTGpCZw?oc=5",
+      "quelle": "RP Online"
+     }
+    ]
+   },
+   {
     "team": "gast",
-    "art": "sperre",
-    "text": "Es gibt ein Rätsel um die Sperre des Spielers Boyd.",
+    "art": "sonstiges",
+    "text": "Es gibt ein Rätsel um die Sperre von Boyd, dessen Einsatz unklar ist.",
     "quellen": [
      {
       "titel": "SV Waldhof Mannheim: Wie es zum Rätsel um Boyds Phantom-Sperre kam - Rhein-Neckar-Zeitung",
       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOR1E4eDJHVm4zVEZwTk9lQmN0NThScHdCcE9FU3ByM2xBXzVwTlR0aEtfYWRJcUhFTWZvbm9OTEVpUDVrZE9uMUppZXVpTF85MUIyaW0xRHJ1QTBENHg0RFNiUll6UHM4OGtLdmZfbHBycFpyMV9uRTdXdW9fRGpCQkctMm0wRFctZlBVNjMxTmNiUDJqaHZZZFFKU0w5ZDh2UGdIYldSNjBiMkdfdzN0T09FeDhNTVdMTFZEWDNDMnpmdU1GX2ltNWNJdGFQdw?oc=5",
       "quelle": "Rhein-Neckar-Zeitung"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Waldhof Mannheim verfolgt bescheidene Ziele für die Saison.",
+    "quellen": [
+     {
+      "titel": "Vor dem Auftakt gegen Düsseldorf: Waldhof Mannheim mit bescheidenen Zielen - SWR",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQd3pTaGlIeVBMZ2p5dFVocnBYZmJ4WHp3OV9IVV9yUjc1Slp2cmVQUXduX3Q4TERtd2RkblVaRFAwZFRhLWQyRG9tc01Lb2JRTk1Pc29vd0c5MlRxSkpkbk5POENyb1NYSGhVRFdXakctV2w1c09pc29qMkIxdVNaTXBWS2VqR0tBbjltMXlTbzJVTjZE?oc=5",
+      "quelle": "SWR"
      }
     ]
    }
@@ -43,20 +55,20 @@
    1
   ],
   "p": [
-   0.61,
-   0.21,
-   0.18
+   0.6162,
+   0.202,
+   0.1818
   ],
-  "vorschau": "Der MSV Duisburg muss ohne seinen Topstürmer Lobinger auskommen, sieht sich aber durch zwei Rückkehrer personell gestärkt. Waldhof Mannheim reist mit der unklaren Situation um die Sperre von Boyd an. Das Modell sieht den Traditionsklub aus Duisburg als klaren Favoriten im Flutlicht-Hit.",
+  "vorschau": "MSV Duisburg tritt mit zwei Rückkehrern an und peilt den Tabellenführerplatz an. Der Gast aus Mannheim hat mit der unklaren Sperre von Boyd zu kämpfen und verfolgt eher bescheidene Ziele. Das Modell favorisiert klar den Heimvorteil der Zebras.",
   "anbieter": "Ollama",
-  "stand": "2026-12-03T17:58+00:00"
+  "stand": "2026-12-04T13:18+00:00"
  },
  "84897": {
   "infos": [
    {
     "team": "heim",
     "art": "stimmung",
-    "text": "SC Verl stoppte den Negativlauf mit einem Punkt in Münster, Trainer Shala dürfte im Amt bleiben.",
+    "text": "SC Verl hat einen Negativlauf mit einem Punkt in Münster gestoppt, Trainer Shala bleibt im Amt.",
     "quellen": [
      {
       "titel": "SC Verl stoppt Negativlauf mit Punkt in Münster – Trainer Shala dürfte im Amt bleiben - Neue Westfälische",
@@ -68,7 +80,7 @@
    {
     "team": "gast",
     "art": "sonstiges",
-    "text": "FC Ingolstadt holte im letzten Spiel einen Punkt gegen Jahn Regensburg.",
+    "text": "FC Ingolstadt holte zuletzt ein 1:1 gegen Jahn Regensburg.",
     "quellen": [
      {
       "titel": "Aufstellung FC Ingolstadt 04 - Jahn Regensburg 1:1 | 15. Spieltag, 3. Liga 2026/2027 - sport.de",
@@ -87,28 +99,28 @@
    0.24,
    0.29
   ],
-  "vorschau": "SC Verl hat durch den Punktgewinn in Münster den Negativlauf gestoppt und die Trainerposition gesichert. FC Ingolstadt kommt aus einem Remis gegen Regensburg. Das Modell favorisiert den Heimsieg, wobei die Wahrscheinlichkeiten eng beieinander liegen.",
+  "vorschau": "SC Verl hat durch das Remis in Münster den Negativlauf unterbrochen und Trainer Shala ist weiter im Amt. FC Ingolstadt kommt mit einem Remis gegen Regensburg angereist. Das Modell sieht Verl leicht im Vorteil, bleibt aber knapp.",
   "anbieter": "Ollama",
-  "stand": "2026-12-03T17:58+00:00"
+  "stand": "2026-12-04T13:18+00:00"
  },
  "84899": {
   "infos": [
    {
     "team": "heim",
     "art": "sonstiges",
-    "text": "Millionenzugang Sauer lief für die U21 auf.",
+    "text": "VfB Stuttgart II hatte zuletzt ein Remis gegen Waldhof Mannheim.",
     "quellen": [
      {
-      "titel": "Millionenzugang in der 3. Liga: Warum Sauer für Stuttgarts U21 auflief - Liga 3 News",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOLTlBRXZUdlhOZk11NTU1TnQzd1g0ZElmbUFXV0ZjTVU2ZXR6WDEyS0pUd3Y3UXpHRDFaOUREMWpqZFNfRlhRVkVKb3JXYTNVSnhDNEJPc0NIOVJmc3p6TXRGa3dhamZ6UnhMU25YclV6VXZhZGhjRHhtcG95UVhYQzN0VjBpbzB20gGOAUFVX3lxTFBfR18zMVJ2OVNJVk4wV29CX3RjN3ViT0puQUY4UXowVVBMa1RLd1Z0NzJ0R2xva2tNdGVHU3h0UWVjUVUxYjdKaWxqR2RjZEZ0VnhMRmlpRTI5OTBSdThTTjZlU3piWlNGZjNyc3hHbXhxWVNOTUh5QTl4YnhpMHlya2FqZzVRSGpvTUY1ZkE?oc=5",
-      "quelle": "Liga 3 News"
+      "titel": "Mit Video: Van der Leij kontert Boyd: Mannheim und Stuttgart teilen sich die Punkte - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5mWnlmOGROMktmVV9Sd1hoYm1DMXNUODRtaFhQOFJnejgzaWVoTXcyWFBLYzNhcTRlenozWkdpSEg2My1YRGV6VkNLRXZjMUozSEZNbmNZd25uUFBHU3Q4UlFELWtfTUd4N00ydTlWTm1nWnVxQVBfZA?oc=5",
+      "quelle": "Kicker"
      }
     ]
    },
    {
     "team": "gast",
     "art": "stimmung",
-    "text": "Großaspach sucht den ersten Auswärtssieg in der Saison.",
+    "text": "SG Sonnenhof Großaspach sucht ihren ersten Auswärtssieg in der Saison.",
     "quellen": [
      {
       "titel": "Auswärtsspiel zu Hause: Siegt Großaspach erstmals in der Fremde? - https://www.kicker.ch/",
@@ -127,9 +139,9 @@
    0.18,
    0.14
   ],
-  "vorschau": "VfB Stuttgart II profitiert von Verstärkungen wie dem Millionenzugang Sauer und ist laut Modell klarer Favorit. SG Sonnenhof Großaspach hat bisher noch keinen Auswärtssieg eingefahren und steht unter Druck. Die Statistik spricht deutlich für die Hausherren.",
+  "vorschau": "VfB Stuttgart II ist zu Hause die klarere Mannschaft und hat zuletzt solide Ergebnisse erzielt. Großaspach kämpft weiter um den ersten Auswärtssieg und steht unter Druck. Die Statistik spricht deutlich für die Stuttgarter Reserve.",
   "anbieter": "Ollama",
-  "stand": "2026-12-03T17:58+00:00"
+  "stand": "2026-12-04T13:18+00:00"
  },
  "84901": {
   "infos": [
@@ -138,11 +150,6 @@
     "art": "sperre",
     "text": "Tom Geerkens fehlt Fortuna Köln wegen einer Sperre, der Einspruch wurde abgelehnt.",
     "quellen": [
-     {
-      "titel": "3. Liga: Kurios! Schiri gibt Fehler zu – und trotzdem bleibt Fortuna-Köln-Spieler gesperrt! - RevierSport online",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQdDVqTWFVOW9qaE4xcFl6Wnd3UnRPeFo3aHdjQjBrdjd2THYtQVg2YWlsMHplSDdWUDQ1VUNvUFRjb2JBQXliRkpKdm1NRi1KM2hHenhMY2dZNGp3Mkwtc3V0OXdPRzlyRExGdWZsNGp2OXdRbmFPWlJINHhjQXY3WWNfRjBWZUxQWmFZVE5UMHZWVmhTTkRBVDlNSVRsRDliMDJ3MHNaeEVPdXczdGVsWjljdXVWbHJHSEtDak1PVFVjZFZlaEZUTk56a3VLNXlMcXc?oc=5",
-      "quelle": "RevierSport online"
-     },
      {
       "titel": "Einspruch abgelehnt: Geerkens fehlt Fortuna Köln gegen Rostock - Kicker",
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNbjh5UmJ1M1E3VjB6Y192dTMyTGlOMmQ2a1I5SFFXaURZcUw2WUlEVFVIUi05Wld1c0ZQbVI2UGJaNEJVUWFIY20zbHl1MnVUa0Q5X3QzZFFwX1MtUGV1M0Fkb2IwdUJYa1BVaUxBcDhEQnN2Nzc4Ry1FV3FGM3o2Uncwd0VTNGJPWHpuSkFaU1VFNHg5OXhXQzh5dnhwaWhNTnc?oc=5",
@@ -153,7 +160,7 @@
    {
     "team": "gast",
     "art": "stimmung",
-    "text": "Hansa Rostock gewann zuletzt 2:0 gegen Havelse und atmet erleichtert auf.",
+    "text": "Hansa Rostock gewann zuletzt 2:0 gegen Havelse und atmet auf.",
     "quellen": [
      {
       "titel": "Hansa Rostock atmet erleichtert durch - 2:0-Sieg gegen Havelse - NDR.de",
@@ -164,8 +171,8 @@
    },
    {
     "team": "gast",
-    "art": "verletzung",
-    "text": "Trainer Breitenreiter war zuletzt krank, sein Einsatz war offen, aber das Team gewann.",
+    "art": "sonstiges",
+    "text": "Trainer André Breitenreiter war zuletzt krank, sein Einsatz war offen.",
     "quellen": [
      {
       "titel": "Hansa Rostock: Breitenreiter erkrankt – Einsatz gegen Havelse am Freitag offen - Ostsee Zeitung",
@@ -184,28 +191,28 @@
    0.28,
    0.46
   ],
-  "vorschau": "Fortuna Köln muss ohne den gesperrten Tom Geerkens auskommen, was den Kader schwächt. Hansa Rostock kommt mit Selbstvertrauen aus dem 2:0-Sieg gegen Havelse. Das Modell sieht die Gäste aus Rostock als Favoriten in diesem Duell.",
+  "vorschau": "Fortuna Köln muss ohne den gesperrten Geerkens auskommen und steckt in einer schwierigen Phase. Hansa Rostock kommt mit einem Selbstbewusstsein aus dem 2:0-Sieg gegen Havelse. Das Modell sieht den Gast leicht favorisiert.",
   "anbieter": "Ollama",
-  "stand": "2026-12-03T17:58+00:00"
+  "stand": "2026-12-04T13:18+00:00"
  },
  "84902": {
   "infos": [
    {
-    "team": "gast",
-    "art": "verletzung",
-    "text": "Aiman Dardari fällt für das Jahr aus, auch ein Nachwuchstalent ist verletzt.",
+    "team": "heim",
+    "art": "stimmung",
+    "text": "SV Meppen holte zuletzt einen Punkt bei Wehen Wiesbaden und zeigt sich stabil.",
     "quellen": [
      {
-      "titel": "RWE: Jahres-Aus für Aiman Dardari – auch Nachwuchstalent verletzt - WAZ",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOakF3Z2cxTFYtUHBwYm91WWFTdTZFVnB6V3VQZ0ViQXp0MHBFa0dsenI1NEhGakVCSTBzRS1ONmVFWGRjMEJpZUhRTTlSUE1oQV9TUU9ncUlGZElzTTlTblllYmVWLTJTNVJENFhRcnA3ZzY3a2t2c1gyZkRDbUtMWUlBTHl3ZXI5SXhUeFVYVzN6cnhsd1dMZmg3YkZRb09kVHJpSlVsaFBUb1VFSDMyamN5NnFkYkdIUWdoZVpwbmtXSXNQ?oc=5",
-      "quelle": "WAZ"
+      "titel": "SV Meppen: Trainer Beniermann über das 1:1 beim SV Wehen Wiesbaden und den Wert des Auswärtspunktes - noz.de",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQUW9zd0p6T3lkQ3pRR0FoSE1WR1AxM2hTYk9ycVYycjRXUC1DNUVqQWlvaVB2dlF6X2R5QjRsUVVXazNjbzNPdmxOczlvU1FfcFBUSDd0YzJLTU95aGlzWUZxNlhhZ05wTjY3NG1PbWIybkFjQUlFLTZTaF9NRXJCNmo1cTZBV19SWTZ0UllISnFDN1ItZlNMZzlQUzBLSnVXZWEzWGRaVFQtdkZ3OWRfSGR6WXNPeG56anpRbjJ4aFlwTC1aSDdWdGZJMm5yNDhPMzladV9mM0J0XzZJUUdNcEZsMWx4VGxLdEdIWDlGaTdqcGFybEFr?oc=5",
+      "quelle": "noz.de"
      }
     ]
    },
    {
     "team": "gast",
     "art": "verletzung",
-    "text": "Menzel kehrt nach Syndesmosebandriss zurück.",
+    "text": "Menzel ist nach einem Syndesmosebandriss zurück im Kader von Rot-Weiss Essen.",
     "quellen": [
      {
       "titel": "Rot-Weiss Essen: Cuber Potocnik Startelfkandidat, Menzel zurück nach Syndesmosebandriss - RevierSport online",
@@ -216,12 +223,12 @@
    },
    {
     "team": "gast",
-    "art": "sonstiges",
-    "text": "Sorgen um die Fitness von Aiman Dardari und eine Entscheidung bei Max Geschwill.",
+    "art": "stimmung",
+    "text": "Rot-Weiss Essen hat eine imposante Siegesserie und ist schwer zu knacken.",
     "quellen": [
      {
-      "titel": "RWE: Sorgen um Aiman Dardari, bei Max Geschwill gibt es eine Entscheidung - WAZ | Westdeutsche Allgemeine Zeitung",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQWlkweWgwcnRJUS1waUdMMVRNeDliQmNwSTZ4UEZHWXpRM3ZyYjR6OTg2dGhXd0cya3pSWVpwOXNCdVpmRjI2LWlUTnh0RVhtWUZDLU9fcVd3TlRuUi1teElsR0hma2xYWE8tVVg5eldkSW1vSkotYnlET0JfcnB5YlRONzlzazJHbVF5U1F5NUczNFA0clBRSkVCVWl0RHRvZ2w1dUFhMHFhQjYxQ0ZHZmc1N0F6RzdJMDRnVDZRVjZVLUxBWF9ZLWtzelBSeGs?oc=5",
+      "titel": "RWE: Die imposante Siegesserie verändert auch die Transferpläne im Winter - WAZ | Westdeutsche Allgemeine Zeitung",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQYXY2NVJuODZSbkE0UEEzMkhoMWExamp5cFFYQzZFQl9BSmdTNV9BSXY4NVByd0lfZVZmVlRzWnFJazhKNTc4QlAzOXVZNnNwMnl3RVo0NDhLak1TY1UwWVI4QTJTeDd4NHdCZElrWENpSHhMYlQ0M0JZNkFsRFd6VTFNNFFUY0x4ZUpiUUlZT2ZhWFVWNXFrTjQ3b3ktUm9rWVA4bXNsYlhVeVF5Y2xtUFNnRUxlZ0xWWml1WjRHQko5b28zV0lldkg4cVNsUGhmMmhV?oc=5",
       "quelle": "WAZ | Westdeutsche Allgemeine Zeitung"
      }
     ]
@@ -236,43 +243,33 @@
    0.27,
    0.4
   ],
-  "vorschau": "Rot-Weiss Essen hat personelle Sorgen, da Aiman Dardari für das Jahr ausfällt, während Menzel zurückkehrt. SV Meppen holte zuletzt einen Punkt in Wiesbaden. Das Modell favorisiert den Gast aus Essen trotz der Verletzungssorgen.",
+  "vorschau": "Rot-Weiss Essen kommt mit einer starken Siegesserie und der Rückkehr von Menzel nach Verletzung. SV Meppen ist zwar stabil, aber gegen die Form der Essener chancenlos. Das Modell favorisiert den Gast.",
   "anbieter": "Ollama",
-  "stand": "2026-12-03T17:58+00:00"
+  "stand": "2026-12-04T13:18+00:00"
  },
  "84903": {
   "infos": [
    {
     "team": "heim",
     "art": "stimmung",
-    "text": "Trainer Schiele sieht die Kickers im Aufwind nach dem Sieg gegen Fortuna Düsseldorf.",
+    "text": "Trainer Michael Schiele sieht die Würzburger Kickers im Aufwind und spricht von Entwicklung.",
     "quellen": [
      {
       "titel": "„Zwei Schritte nach vorn entwickelt“: Trainer Michael Schiele sieht die Würzburger Kickers im Aufwind - Main-Post",
       "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQU0ZoUkhMTmtYMWlIbDljYnd6ZTFpdzFIMUk0djZ6aHc1djVXVGpjSnNjN01XTTBoaGVxZXl4Sl82LWFUUnNJcEc4YjRjLThyaXJmSmJma1p5ZEp0OGtWZnRkc05OaDNVd25LNmM1alhGRG1Pa3I1RVc0OS05cW1UWHpidm5RZEFldHFaaS1qS2NocnFodGVzVWpWamp0NXFtdlowTFllbS1UbUpPNTc5QndXakYxV2ZGb1puQTRjUnFsZnh4RkU3MDhPSGFwTmNvUHQ5Ums4bTVxT2l5UGFSSjYxNlVxSFB4WE5RenZpQlMwRTFkQV9jQg?oc=5",
       "quelle": "Main-Post"
-     },
-     {
-      "titel": "\"Wir müssen das Spiel vorher für uns entscheiden\": Würzburgs Trainer Schiele trotz Sieg gegen Fortuna selbstkritisch - WEB.DE",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPNDVpSU1lZENLNGxiSndMeTMtY1lVYVZsZlluem53bkJEejVTdDRDSmFtX0tqSUxHV2N5ZWI4d0VfejFFSk1CYmF2YnZGRG41dzl3amsySWVNYjlUMEw1QnBHeGJqV19ONlJYSXNZazNXRHhTQkVNMWxBc1JOdkhqRnB0STJESUVLM19JU2RGZ1ZnSHFJbVdPTHREanZMTUxadGZxVFFMazE1U2ZXb21uZVhmNS0zTTBmaGYwWG9WMWFndw?oc=5",
-      "quelle": "WEB.DE"
      }
     ]
    },
    {
     "team": "gast",
-    "art": "sonstiges",
-    "text": "Viktoria Köln ist als 'Erfolgstrainer' Wilhelm im Visier von Bundesligisten.",
+    "art": "stimmung",
+    "text": "Viktoria Köln überrascht mit starken Leistungen und verblüfft die Fußball-Deutschland.",
     "quellen": [
      {
-      "titel": "3. Liga: Viktoria Kölns Erfolgstrainer Marian Wilhelm spricht vorm Derby gegen Fortuna Köln - BILD",
-      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQQXVIa3N4ZFg5OGpRMkNpcUFxa1BpdTNkSWJHaUJVUjFqRjhpZHpWWUwwOU96MmZFVHlGOGdRWmFXLUpzSVhSSnh1UjJMTF9Ma3VIRXVGekZqVEoyQ3Vvdkxxcm83LVF0V08yd2RKLWpCbTFwVDE1NWExcWowdTlxSVpwLThwYWgzLWJpaU9Yak0tS3FSODk2R3FtSDJPY3dadjRjVFVPMndRWmFrdG1jMGppLVRqbjl0bVpHUVZDS1h3UUxhc3NRNk5Ic05ZcW1ZajYxd1dlQ3Bya3kxbk9kcnlFN0FTdw?oc=5",
-      "quelle": "BILD"
-     },
-     {
-      "titel": "Spitzenreiter! Bundesligisten haben diesen Trainer im Visier - fussballdaten.de",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNbmxsQWZsNTQ5T1ZfU2hZTEYtclhtbTdZTzdNQmtzUWZHaGZHWXM4MGhwcENsSWNaMFpGaFN5R011VERtc0pKOHV6a2gya3dSVjhQZDlqeHFEQnZJV1NrZGpPX21falBCUk52dGFIM1AxUERNdHFKdk1UUHBGcVlmYkVzcG9HbUtQNzlxdnFpOHZ0MDN0ekE?oc=5",
-      "quelle": "fussballdaten.de"
+      "titel": "Dieses Team verblüfft Fußball-Deutschland - SPORT1",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdjJlWkVoRVRkWlVTV1ptT1N0Ym1GSzlmM1pBbTVHUlNpUTZTdHlGQ190N181X1dOZGhFY0JFQXdydVlmYjNJQU4wd05LTmhkZVdjU3pvcnVRQkthN2lTekdxQU8tVzB3dUxFcUhMNEc3YzF0ZXc5Nk13TTVXd0dPYmFXV3hEYVFaZ0s5NVZGY1pvV2s?oc=5",
+      "quelle": "SPORT1"
      }
     ]
    }
@@ -286,16 +283,28 @@
    0.22,
    0.53
   ],
-  "vorschau": "Würzburger Kickers sind nach dem Sieg gegen Fortuna Düsseldorf im Aufwind, bleiben aber laut Trainer selbstkritisch. Viktoria Köln wird durch den Erfolgstrainer Wilhelm als Spitzenreiter gehandelt. Das Modell sieht die Gäste aus Köln als klare Favoriten.",
+  "vorschau": "Würzburger Kickers sind im Aufwind, aber Viktoria Köln zeigt derzeit eine beeindruckende Form. Das Modell sieht den Gast trotz Heimvorteil der Kickers klar favorisiert.",
   "anbieter": "Ollama",
-  "stand": "2026-12-03T17:58+00:00"
+  "stand": "2026-12-04T13:18+00:00"
  },
  "84904": {
   "infos": [
    {
     "team": "heim",
+    "art": "verletzung",
+    "text": "Ein Fortuna-Routinier ist nach einer Schrecksekunde verletzt, MRT-Diagnose ist bitter.",
+    "quellen": [
+     {
+      "titel": "Schrecksekunde mit Folgen: Fortuna-Routinier schon wieder verletzt – bittere Diagnose nach MRT-Untersuchung - RP Online",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTVp5M2VOSmRYUEQ5VlJwZXN4NkNhTEZzOW9PUm1ydU1mcUVCdm56VnFOQUZJNkFXR2dtNmsyX3dubTk1OWE0R3NtRm5uTkpTRVRFdnByeGY2cWM5RUtlMGlkY1NPLXN3aG9NNmV3NF84MWZtdEJ3TXhIN1IyallnZEo4RWhySlVQdEpMSWFMMnhrMWs2QWtaMUotcHpPSzB6YlY2Ulp2MV9GNnFZVTlZbEdtQ1VCRzZaNEdxblVaM0xQVmc?oc=5",
+      "quelle": "RP Online"
+     }
+    ]
+   },
+   {
+    "team": "heim",
     "art": "stimmung",
-    "text": "Fans sind sauer nach der 2:3-Niederlage gegen Würzburg, Kritik an 'Möchtegern-Stars'.",
+    "text": "Fortuna Düsseldorf hatte zuletzt einen peinlichen Auftritt in Würzburg und die Fans sind sauer.",
     "quellen": [
      {
       "titel": "Fortuna Düsseldorf – Fans sauer nach 2:3 gegen Würzburg: „Zu viele Möchtegern-Stars“ - NRZ",
@@ -307,17 +316,12 @@
    {
     "team": "gast",
     "art": "stimmung",
-    "text": "SV Wehen Wiesbaden verliert seinen Flow, Trainer Seitz kritisiert die Leistung nach der Pause.",
+    "text": "SV Wehen Wiesbaden verliert seinen Flow und kritisiert die Leistung nach der Pause.",
     "quellen": [
      {
       "titel": "Der SV Wehen Wiesbaden verliert seinen Flow - hessenschau.de",
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNaDRwUzlFZ3lfb3dSdmFUQV9MZ2twaFpWdElNeVl2NWVucnlCaXhUaUtBYzF4dnpVaHlDblhnSE41WXBYamkxRDJEWXA4RC1xZDllNTQyZlVjUnlMdEhnbC0zSkFWTXhJaFpwcUkzdUdLQ1NZLUswRlNfZEVfcUl5VjR6NUVuUXpTUWhFYkUwZW15b1FSZTFPREZLV3FzWkVtb1dCVDl5bHNKVVgwaDMzVDhpcEFlT0UyeHJkeEJzTnBHb3ZkeU5IV0xn?oc=5",
       "quelle": "hessenschau.de"
-     },
-     {
-      "titel": "SV Wehen Wiesbaden: Seitz kritisiert Leistung nach der Pause - Wochenblatt Reporter",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZ2gxVWJfbUd0YjI3RWNnTFE3bzlSck9MbEM3RVp4V0pqTEJiLWtoeEw3QVpGMzFTX291V09YbWFBcEozWGNsR3U0ejNrNG4zbER3TlpsZUJvRzRUNkZycTRIaTRFbFRoRjJVUkl2SGtvdWhrVUVkendaQ0NCd0p3U3gza3hNWGlQd2lVN3FWOXM2ajdZVFlyd3JVc1drOHQwU3ZyVFhIUWpIdy03Q3Z1OA?oc=5",
-      "quelle": "Wochenblatt Reporter"
      }
     ]
    }
@@ -331,48 +335,33 @@
    0.27,
    0.31
   ],
-  "vorschau": "Fortuna Düsseldorf steht unter Druck nach der Niederlage in Würzburg und der Kritik der Fans. Wehen Wiesbaden hat Probleme mit dem Flow und kritisierten zweiten Halbzeiten. Das Modell sieht einen knappen Heimsieg für Düsseldorf.",
+  "vorschau": "Fortuna Düsseldorf kämpft mit Verletzungen und schlechter Stimmung nach der Pleite in Würzburg. Wehen Wiesbaden verliert ebenfalls an Schwung. Das Modell sieht einen knappen Heimsieg für Düsseldorf.",
   "anbieter": "Ollama",
-  "stand": "2026-12-03T17:58+00:00"
+  "stand": "2026-12-04T13:18+00:00"
  },
  "84898": {
   "infos": [
    {
     "team": "heim",
     "art": "stimmung",
-    "text": "Jahn Regensburg ist zufrieden mit dem Remis in Ingolstadt, verpasste aber den Sieg.",
+    "text": "SSV Jahn Regensburg ist mit dem Remis in Ingolstadt zufrieden und sieht es als gewonnener Punkt.",
     "quellen": [
      {
       "titel": "„Gewonnener Punkt“: SSV Jahn zufrieden mit Remis in Ingolstadt - Idowa.de",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObWtac001N29yTGRKRVBfaVIyR2NkdUxTSktPMVBiYU8zOHFhMXlZSWlCdmU0MTlyOHJnZkdUZzBfYW9zUjYyNkJ5eHpGRUFzSDl1VE11cGU3ckg4dzZXRUZBNE5JeHVWaEk5b000MWtmVGpzeWJObkxOZTJLc1BnMUp1R1BVQkQxT0FPdjRtVW5URUhVcDh6Tm1reWR1dE56MU1oOXBkRkNidTh4VWdValRGdw?oc=5",
       "quelle": "Idowa.de"
-     },
-     {
-      "titel": "SSV Jahn Regensburg verpasst Auswärtssieg in Ingolstadt - Regensburger Nachrichten",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOT3R1NHBLVGt2WFExNmFObEhTNGI3bmcxS3NQS0N6Q1NHZmNTR1VfU2tsc0pub1diMk9RdjdELW9vVHlvaUZFaTBzbW85d3drWVdPcFRhTHIxNVpkRkwyRlNZZGp6b2hCdURsVGk5RTlwT1lvbzNzZVNaeXljc3F1NUVmdTdVWnFkRXY4VFNWUXhDdWNKVzR4OTlEOFpldktRbHQ3ZzJDZjhNRHNscFdHeWdGNGhMN0hxRGJKTEppVQ?oc=5",
-      "quelle": "Regensburger Nachrichten"
      }
     ]
    },
    {
     "team": "gast",
     "art": "trainer",
-    "text": "Preußen Münster entließ Trainer Wörle nach nur vier Siegen in 15 Spielen, neuer Cheftrainer wurde vorgestellt.",
+    "text": "Preußen Münster hat Trainer Wörle entlassen und Schulze-Marmeling zum neuen Cheftrainer ernannt.",
     "quellen": [
-     {
-      "titel": "Preußen Münster: Hammer an der Hammer Straße! Das ist der neue Cheftrainer - RevierSport online",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYnNsMGRNVjgwNmx3Ym1KZHM0S3dsdV9rS2V3bXhOWFlnSmNCeTFHMFNIT0FRWGtsSGtPQUxZYkd3SGgzYlRXV0ZKNHZvUzNHV0tZbTVWVGs4TXF4QVlKWVhndWRFWVpWUlZUa0hRSEI0Tk9DOTRLcFJFSXlMa1NWQkRLeTEzeUpSNlJWdmhOR1hwclJ3OXdIeTBHVXc3NHd3c0JkNm05VjZQRWxOQmdmWVFpYw?oc=5",
-      "quelle": "RevierSport online"
-     },
      {
       "titel": "Nordrhein-Westfalen: Nur vier Siege in 15 Spielen: Preußen Münster entlässt Trainer Wörle - tagesschau.de",
       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQZTlCd1ZCR24xQ0FlMjhvY2M1eW1pOERkY0hRX2wyZUNMTHYtTjg1RVNPLWpYSnRnZkJiYjloTG1TSW93enhsaGtfTHZTU05aQUhJc0NXVUQ1RlZuem5USnltLVlWdUJOMlZQVjdQaWR5VG92OFJIWGtacXNXcklTNnJySnQzV2FRRS1CX2ItMEQxQTExc2JyeFl2X0pJMC1NNnRwN0wxemJwOER4MDRHaFlRdTd3anJUX0Y2VG9wQTQ0MHN4cVRpRjRvbEZkcU5TTmNqajM2SWY4WjVLNUE?oc=5",
       "quelle": "tagesschau.de"
-     },
-     {
-      "titel": "\"Entwicklung alarmierend\": Drittligist Münster stellt Trainer Wörle frei - Kicker",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUVdCeXZ6ckg3RVgwXy1SZ1pLRzU3cFBURnVYN0JCWm9HVWo0cG8wQUUwSVBGWmFHb3dfaUxUZm1QN2ViamlZNF9Qam9BOHk4Q0ZpaU00OHk2NVA0Y2xaQ3lBMHppanBsUGl5LS02R0tlSnFweC1KYUszcnRjajJiRjBHQ1ZGWTYxcnN1czdBOENxWVNPSEpZb3M4WjVEYmVzcTUwZlBFMEFoVTVneUE?oc=5",
-      "quelle": "Kicker"
      }
     ]
    }
@@ -386,38 +375,33 @@
    0.26,
    0.28
   ],
-  "vorschau": "Jahn Regensburg kommt aus einem Remis in Ingolstadt und ist zufrieden. Preußen Münster steckt in einer Krise und hat Trainer Wörle entlassen, ein neuer Cheftrainer wurde vorgestellt. Das Modell sieht den Heimsieg für Regensburg als wahrscheinlichsten Ausgang.",
+  "vorschau": "Jahn Regensburg ist stabil und zufrieden mit den letzten Ergebnissen. Preußen Münster steht vor dem Umbruch mit neuem Trainer nach der Entlassung von Wörle. Das Modell sieht Regensburg leicht im Vorteil.",
   "anbieter": "Ollama",
-  "stand": "2026-12-03T17:58+00:00"
+  "stand": "2026-12-04T13:18+00:00"
  },
  "84900": {
   "infos": [
    {
-    "team": "gast",
-    "art": "sonstiges",
-    "text": "1. FC Saarbrücken verlängerte Verträge und holte einen 1,97-Meter-Mann.",
+    "team": "heim",
+    "art": "stimmung",
+    "text": "TSG Hoffenheim II hat eine starke Serie mit fünf Zu-Null-Siegen in Folge.",
     "quellen": [
      {
-      "titel": "3. Liga: Zuletzt bei England-Klub unter Vertrag - 1. FC Saarbrücken holt 1,97-Meter-Mann - RevierSport online",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOLVlXUHJCWEpIMnI5OVJKNnMwbTRYOWJKMV9pb0JLRkR2LWVLVFd5UFZ2aTdzQ3BySk5zSkpTYjNTTUZHTmRIVEx2eDQ5MW1Od1VRcDRvTlB5elVudERjZTJpbDBKakt1TEZleUdOVXdXVFVia256dUZlb09wSGh5bTQ4UHdDRUFVTXQteTNIUlBTUU41Z2JJZXVZRTNvQ0FOUHRFVDlGb2F4TUJtd2VNQXpNdEZ4WHA5QWVLd2NHdk9Lc0JaRVRYSFpCMkNCcDhhLWU4ZjJzVXc?oc=5",
+      "titel": "3. Liga: RWE nicht zu knacken! Fünfter Zu-Null-Sieg in Serie – Golz mit Wahnsinnsserie - RevierSport online",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMDZDZ0RCbGtlbXBuTFNPTms3Z0JiQTBWd0lDY1d1ekQ5dE5MY1Zfc3d2TmRjVG81Y2JKS2dYMDFnUTBpNU9rVEtnWWViQmJxa09hSmJoX3gzVnFEZ0cyZGQ5YzROM3UwOFBRaEZ6a0t4MWlCa1FGb0FsSWVYM3VEVXotU0pmaEt0dFFveDlKaTF0UTFLTzFROFd1Mlg2VFM5aERzU3ZWc01nTlBzOFlJNFBLcUpDOThaanNpOQ?oc=5",
       "quelle": "RevierSport online"
-     },
-     {
-      "titel": "„Da dürfen die beiden nicht fehlen“ – FCS gibt nächste Vertragsverlängerungen bekannt - Saarbrücker Zeitung",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNQ0FlRkFzS29EQl96d09jZVIycW1HUUZHcDNNR2pENC1pVVNfd3VHaUstRXd0aWstSWdjRXl5dU5GbEFVd05IWHNYNzBwb0o1ekY4ZGRtMEV3U200Q2YxMTI0bWxHNGVNUWdhZGxudzVfanVyeEJNb1RJSVJLS010MThDNHJ6S21CdnlYdEtxM1YtNUZfdHBwZUQzTklOZ1dxSUJyVDJjSHAyeFNicXM2Z1V6TWwzNlFPY3h5dFlYbDZfbHNIVFNlZ010SW5tcDQ?oc=5",
-      "quelle": "Saarbrücker Zeitung"
      }
     ]
    },
    {
     "team": "gast",
-    "art": "stimmung",
-    "text": "Saarbrücken wird als Aufstiegskandidat diskutiert, hat aber defensive Lücken.",
+    "art": "sonstiges",
+    "text": "1. FC Saarbrücken hat kürzlich einen 1,97-Meter-Mann verpflichtet.",
     "quellen": [
      {
-      "titel": "Offensive Wucht, defensive Lücken: Ist Saarbrücken wirklich Aufstiegskandidat? - Aachener Zeitung",
-      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPTTV4akRqaXVFYmE1R21rOU55Q1pmSnJqVnMyeURBVG0wTmd5NGE5bjdfQzFQZVVfemYwRzg4Z19laVRCQXVTSjBGN2Z4bjJzNkNnMGZkU1FBZE83QUY5ZXppSzlCYXkzWUhaS0ZDUnFXTkdWTGhYNFU3M0QzNy1yVGV1VEhpSWlsQ3hhZnYydGtIelNweElkb1RMVGxrLUhFNXYyRFdwSTFYcy1wVmowOE04Q2JROUdMRUhoQnZYcGxZRmpEb3k1ZjJqWnA2Z1hld3h4bjVQcEotRFc4aFVRMHNad2Z2S2p2?oc=5",
-      "quelle": "Aachener Zeitung"
+      "titel": "3. Liga: Zuletzt bei England-Klub unter Vertrag - 1. FC Saarbrücken holt 1,97-Meter-Mann - RevierSport online",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOLVlXUHJCWEpIMnI5OVJKNnMwbTRYOWJKMV9pb0JLRkR2LWVLVFd5UFZ2aTdzQ3BySk5zSkpTYjNTTUZHTmRIVEx2eDQ5MW1Od1VRcDRvTlB5elVudERjZTJpbDBKakt1TEZleUdOVXdXVFVia256dUZlb09wSGh5bTQ4UHdDRUFVTXQteTNIUlBTUU41Z2JJZXVZRTNvQ0FOUHRFVDlGb2F4TUJtd2VNQXpNdEZ4WHA5QWVLd2NHdk9Lc0JaRVRYSFpCMkNCcDhhLWU4ZjJzVXc?oc=5",
+      "quelle": "RevierSport online"
      }
     ]
    }
@@ -431,16 +415,16 @@
    0.23,
    0.34
   ],
-  "vorschau": "TSG Hoffenheim II empfängt den 1. FC Saarbrücken, der als Aufstiegskandidat gehandelt wird, aber defensive Schwächen hat. Saarbrücken hat kürzlich Verträge verlängert und neue Spieler geholt. Das Modell sieht einen knappen Heimsieg für die Hoffenheimer Reserve.",
+  "vorschau": "TSG Hoffenheim II ist in starker Form mit einer langen Siegesserie. 1. FC Saarbrücken hat kürzlich Verstärkung geholt, aber die Form der Hoffenheimer ist beeindruckend. Das Modell sieht einen knappen Heimsieg.",
   "anbieter": "Ollama",
-  "stand": "2026-12-03T17:58+00:00"
+  "stand": "2026-12-04T13:18+00:00"
  },
  "84896": {
   "infos": [
    {
     "team": "heim",
     "art": "verletzung",
-    "text": "Mehdi Loune ist wieder auf den Beinen und einsatzbereit.",
+    "text": "Mehdi Loune ist wieder auf den Beinen und für Alemannia Aachen einsatzbereit.",
     "quellen": [
      {
       "titel": "Mehdi Loune ist wieder auf den Beinen - Aachener Zeitung",
@@ -452,17 +436,12 @@
    {
     "team": "gast",
     "art": "stimmung",
-    "text": "TSV Havelse verlor zuletzt 0:2 gegen Hansa Rostock.",
+    "text": "TSV Havelse ist angeschlagenes Schlusslicht und hat Probleme, woran es hapert.",
     "quellen": [
      {
-      "titel": "Hansa Rostock atmet erleichtert durch - 2:0-Sieg gegen Havelse - NDR.de",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPTk9iejBDMHNGRmZZQjZVa1VPZEMyLXdkMUVFM2VKcFV5TGpuU1N1akx0Qm9PY0Q3V1dkNVRVMWNxQnc2NjhtTlRMNmNrNEQ4anIwNllsQl9rN0xKeVZkbVZGdkQ3Q2ZKV0N4M0NJckNZQm84cGpYMlBONkl0RjlpWVZPTk5iN2hJdDk4?oc=5",
-      "quelle": "NDR.de"
-     },
-     {
-      "titel": "3. Fußball-Liga: Hansa Rostock lässt dem TSV Havelse keine Chance - DIE ZEIT",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQYUdWaTAxTHh5SnRWVm1FSDgzSlBkazJ2dHU0MzJlT085ZGVwd1Q3OVJYVk9iM0pHU3YzbGNjTkZHNG5pamlYeWplV2pfOTlvcGFJYzRjVUlickxaVzBsb29yTW4xN2JMX3EzOE15ZUNWU29GWjJ0SUFlNXRaUFFRWTkwenJDd0RKcFY1czBn?oc=5",
-      "quelle": "DIE ZEIT"
+      "titel": "Angeschlagenes Schlusslicht am Tivoli: Woran es bei Havelse hapert - Aachener Zeitung",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNRUNXZXhvMjZuczJMQ05PMjZUWGw3S3BSWmIzcUljQzA3Zjk4TndmektJaG5CQW9HeDZBZTUwZ2VSQXU0QS1pN3BHY1NsTUVTUmcxTDBfaGlfTmQtMmN3emxyYmF3dlAzZEpiQkRfeEd4c1N2NkxCQ2k3bGg3cFh0YlJTc2dyRzY3REJnNTdYWlU0Znduc243QkJuVEIyNXhiQ0ZQZjVNdUFtUmFsNzJBN3FlQTgyWnlCNFJaTzJZYkw2UkhuVDdld3l4cldQeEs5YVpBSGVnWEw?oc=5",
+      "quelle": "Aachener Zeitung"
      }
     ]
    }
@@ -476,8 +455,8 @@
    0.1485,
    0.1089
   ],
-  "vorschau": "Alemannia Aachen kann auf den zurückgekehrten Mehdi Loune bauen und ist klarer Favorit. TSV Havelse kam zuletzt nicht über eine Niederlage gegen Rostock hinaus. Das Modell sieht einen deutlichen Heimsieg für Aachen.",
+  "vorschau": "Alemannia Aachen ist mit der Rückkehr von Loune gut aufgestellt und hat zuletzt gegen Saarbrücken gewonnen. TSV Havelse ist Schlusslicht und kämpft mit vielen Problemen. Das Modell sieht einen klaren Heimsieg für Aachen.",
   "anbieter": "Ollama",
-  "stand": "2026-12-03T17:58+00:00"
+  "stand": "2026-12-04T13:18+00:00"
  }
 }
