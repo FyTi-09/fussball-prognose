@@ -95,21 +95,48 @@
   "infos": [
    {
     "team": "heim",
-    "art": "verletzung",
-    "text": "FCK-Profi Naatan Skyttä spricht über seine Verletzung.",
+    "art": "stimmung",
+    "text": "Der FCK verlor zuletzt im DFB-Pokal gegen Freiburg und holte in Kiel einen Heimsieg, was auf eine gemischte Form hindeutet.",
     "quellen": [
      {
-      "titel": "FCK-Profi Naatan Skyttä spricht über seine Verletzung - SWR",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTGxCTFpfaDhueGFBdXZZckc2OGRDWXpTTTVqZFlFSjNvV3RBUjdhcHlRMkFWYXc2T29kRHpWWUs1TVpyQ3hwakNMTnJ1TU5IWWNZaDM4M1pzUHZDNXhyVHgwVEZoZVNMLTEySGR4cW9mMFBQRVhoQXBTWUdHSDV1Y0tFa3FJbkZBS2NleQ?oc=5",
-      "quelle": "SWR"
+      "titel": "Nach Kanatés Ausgleich: Joker Matanovic köpft Freiburg ins Viertelfinale - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOeXp2Q291dC0ta3NFNE4yZGhBMGhZLTNSNEhldjl2cEh2eVUtQ0M0UUJMakcyN1JvMWNDLVNwZ1ctZXkxTkxhUGVTR0o2enBBcGNiQ2JnYkViNmdaT2FqekxjNW9jdU9pbW9KZ1BoOW12TlN2RGp5MW1fbFVISE9yZ3hkNl9wdWs?oc=5",
+      "quelle": "Kicker"
+     },
+     {
+      "titel": "Traumhaftes Heimdebüt für Kniat - Holstein Kiel fertigt FCK ab - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZ1F3R0ZERENqM3V4X0dJZ1BQVnV0SzljRlVZUXl6Ri10X0VQZ25DbEJHeWs3WjRjNzlrOWJya3l0RHpkUXk5Unp6UWpHRzRJamlENzlYZk5UUUpfLUNPdE1lQXNwaWltRW1nZ3VaRnhjRnpXWHlCN0thdVF4NldDTmNvMnpDNGdzU200V21MbEFsZl9VT0F6YW10QWM1eDB4WUR1RnBzcTA?oc=5",
+      "quelle": "NDR.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "trainer",
+    "text": "Fürths Trainer Heiko Vogel feiert sein Amtsjubiläum und erwartet einen 'Kraftakt' in Kaiserslautern.",
+    "quellen": [
+     {
+      "titel": "„Sehr, sehr anspruchsvolles Jahr“: So blickt Fürths Trainer Heiko Vogel auf sein Jubiläum - NN.de",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNU3lNdlpWTWdfSWhYeHN6NjR4c0o2WkY1U19QU3IxZWxCX1hjS0Q2dzY0aDdiVzhfZUlTblhVbFZTYTYxM1NjXzFvejNIdXdoOWZXckNEUTZWdEM0YU9MNlJqemlhR2RaSW1Wb29qaGMzQnFYV1I2dDFKUXQ3VHJaV0NkX1F2bkhGa0xGX1Q2OFk3X0dURDNsRmVOdW5aYk9aMmlDLTJsX3ZHX2NuSGtvVk82UWJrQnhyRFFBOERrblAwTGN3S2Z5S2dvY3VONThTOHJvT1lVUElUZw?oc=5",
+      "quelle": "NN.de"
+     },
+     {
+      "titel": "Vor Kaiserslautern-Spiel: Vogel glaubt an nächsten Kraftakt - MarktSpiegel",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdGo1SWdpOFNweG5QQVo0MFlIdXlnT19HVFlzTDA0bWVMUGtNVWVjUEZwUU1teVp5UHlGMGdaT09idnpYMmFkbF9KLUtleHBjNVJOWXprem40ZFFFTi1FRlZkVkFPOS1Rc3dCbkNLWmJKdVIzSDd6dlQ1ek9uSTgza1pPSnlhcXRBdUxqM2NTRDZCcXU3d3VYSnhtTUd1MHM?oc=5",
+      "quelle": "MarktSpiegel"
      }
     ]
    },
    {
     "team": "gast",
     "art": "stimmung",
-    "text": "Trainer Vogel feiert sein Amtsjubiläum und hofft auf ein Ende der Auswärtsmisere.",
+    "text": "Fürth hat zuletzt eine Auswärtsmisere, die das Team belastet, und spielt gegen Bielefeld unentschieden.",
     "quellen": [
+     {
+      "titel": "Greuther Fürth und Arminia Bielefeld neutralisieren sich - sportschau.de",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOQTVCSlItdUs1cnBVbVFkYnhhS0dTXzVyRlZJNWFtNVFCSEs3LXJ5UFhqLWh1bk5uRldTQW9remlhbnRyMUNKNkFqWHhlOTBDeXBpamVKRVVabU9vMTlOLUp0cVFnQlRiRmlmMzM1OWFVdlFaWTBIX0V2VXJCQjVzRzB4WlQtcG5fSWc3UFVNOVZiR3RYRWQ1WEg1cjdzVzhDVThMLTBPQnpZeF96dm16bG5ObXNxZWJhbmdCS3VXem5kRjhieEJaVEd1bXJFcklaUHpnWkUtQmt5V2c?oc=5",
+      "quelle": "sportschau.de"
+     },
      {
       "titel": "Vogels Amtsjubiläum: Ende der Auswärtsmisere als Geschenk? - www.radioeins.com",
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMEZESlZ3NTBuLU1XUVZKTzVEbEY4WkFEekxlYV9mVUZZOGdBOHZ0VzRsQ0t4ZUdLSzIxTXllMkhSMF9kVW1WOFh3LUp2LUxYN1RIemJxR1dxSC1JUnRDQWRSdXR1OGlCYVdxYlhPSzVaWnEtdndpQjJiVE11S0JxLTR4bXJOSUI2em15SWFyaWZ6NVVua0xSc3lhSS1xdw?oc=5",
@@ -123,20 +150,20 @@
    0
   ],
   "p": [
-   0.54,
+   0.5,
    0.25,
-   0.21
+   0.25
   ],
-  "vorschau": "Kaiserslautern hat mit der Verletzung von Skyttä einen Ausfall, muss aber als Heimteam favorisiert werden. Fürth hofft auf ein positives Signal zum Amtsjubiläum des Trainers. Das Modell geht von einem knappen Sieg der Pfälzer aus.",
+  "vorschau": "Kaiserslautern profitiert von der Heimstärke, während Fürth mit einer anhaltenden Auswärtskrise kämpft. Das Jubiläum von Trainer Vogel dürfte die Motivation der Gäste erhöhen, doch die Formkurve spricht für den FCK.",
   "anbieter": "Ollama",
-  "stand": "2026-12-04T13:14+00:00"
+  "stand": "2026-12-05T10:56+00:00"
  },
  "83735": {
   "infos": [
    {
     "team": "heim",
     "art": "verletzung",
-    "text": "Jungstar Fernández fehlt aufgrund einer Sprunggelenk-Kapselverletzung im Aufbau.",
+    "text": "Der Jungstar Fernández fehlt aufgrund einer Kapselverletzung im Sprunggelenk.",
     "quellen": [
      {
       "titel": "Sprunggelenk-Kapsel trifft Jungstar: Fernández fehlt im Aufbau, Heimspiel rückt näher - t-online – Nürnberg",
@@ -146,9 +173,26 @@
     ]
    },
    {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Der Club steht unter Zugzwang, da man sich nicht als echte Spitzenmannschaft etablieren konnte und zuletzt gegen Bayreuth verlor.",
+    "quellen": [
+     {
+      "titel": "„Nicht nur Pech“: Was dem Club aktuell fehlt, um noch eine echte Spitzenmannschaft zu sein - NN.de",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNaVZOSUl0cGF3NUhoMENfck50c241Q1MyZVVQZFJqc2FiNnhtc2NEMXdWTXJvWl9xQ2lTa2RweXFxdTh5UlBpTWstU1J5Y2FWV1JUZFlrWkZWRk9fMHpIRUJnSXlCazBsN0xKMEhvM1ZkSkdhVGEtMy05bVFObWpEZ2FkVndWdVh2cG5FUjFPU3pmWXYtLXdBNm0zSkFIZUxCOGV4Ni0xb1ZMNTdmbjNWQW52UjA2UzFONXBOTnhMN3ptNm4zRFFwd1NNUUw5RW5vcWc?oc=5",
+      "quelle": "NN.de"
+     },
+     {
+      "titel": "SpVgg Bayreuth: Sensations-Erfolg gegen 1. FC Nürnberg - tvo.de",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOenl0X2hnRno4LURoN1dScldOUGhlMmJIaEg5b2pVbHVHaTk0b2pFZS1FZWtUZEYxT2t4SWEtTGRqdGxmQkJXYWh5M2U3VmtuSGFwci1fZ1BHTWtfdGNjdEZXT3RUd1NWMGhSSlY0X2lyZW5RZk9yVU00d2xxb21qZDhkOWZuWms?oc=5",
+      "quelle": "tvo.de"
+     }
+    ]
+   },
+   {
     "team": "gast",
     "art": "verletzung",
-    "text": "Mets fehlt im Pokal-Hit, die Hintergründe werden diskutiert.",
+    "text": "Mets fehlt dem VfL Bochum, was als bittere Nachricht für das Team gilt.",
     "quellen": [
      {
       "titel": "Bittere Nachricht für den VfL Bochum: Mets fehlt im Pokal-Hit – die Hintergründe - WAZ | Westdeutsche Allgemeine Zeitung",
@@ -156,54 +200,21 @@
       "quelle": "WAZ | Westdeutsche Allgemeine Zeitung"
      }
     ]
-   }
-  ],
-  "tipp": [
-   2,
-   1
-  ],
-  "p": [
-   0.52,
-   0.25,
-   0.23
-  ],
-  "vorschau": "Nürnberg muss auf den verletzten Fernández verzichten, was die Offensive beeinträchtigen könnte. Bochum hat ebenfalls mit dem Ausfall von Mets zu kämpfen. Das Modell sieht Nürnberg als leichten Favoriten für einen Heimsieg.",
-  "anbieter": "Ollama",
-  "stand": "2026-12-04T13:14+00:00"
- },
- "83738": {
-  "infos": [
-   {
-    "team": "heim",
-    "art": "stimmung",
-    "text": "Der KSC hat 'Horror-Zahlen' und der Sportdirektor vermisst die Entwicklung.",
-    "quellen": [
-     {
-      "titel": "\"Reguläres Tor\" aberkannt, nächste Pleite und Horror-Zahlen für den Karlsruher SC - SWR",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE16NUxSNHlNd01GWTlNSWlpYjVOY3NnaWpKeWppZ2F1SllFaVZiQ2VrdUJ3bHVaOHlBWWZ5ZGNHbVJuZTRrSXFSVUd4bG5XbEp6b0s0eTgwbUcyMUgweC1RclJUVUJmU3FNMHltaDVlN1pJWkd5?oc=5",
-      "quelle": "SWR"
-     },
-     {
-      "titel": "KSC-Sportdirektor Pauls möchte Antworten und vermisst „die Entwicklung“ - Badische Neueste Nachrichten",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUkItbnZpeDJrN05kNjZfWEdjMndjc1hvZVpGX1B5NTlHVkVDczJ5RF9VaE9aQVBIVF9BNFhYTUNvWEt5MXJqcGdfVHpKcGJfTlllR19ZRTl6ekI3WDBNQkYyaUY2SHE3Y3ZGYmVTb2N1ZlBPWFZMZUd0VjRoUkYtZkJRU01DYzZIVWMtbWZySm1sM2dMU1Vfa2Nsdw?oc=5",
-      "quelle": "Badische Neueste Nachrichten"
-     }
-    ]
    },
    {
     "team": "gast",
     "art": "stimmung",
-    "text": "Holstein Kiel hat im Pokal gegen Köln gewonnen und ist im Viertelfinale, was für gute Stimmung sorgt.",
+    "text": "Bochum ist nach dem Pokal-Aus gegen Augsburg frustriert und kritisiert die Schiedsrichterleistung, feierte aber zuvor einen Heimsieg gegen Darmstadt.",
     "quellen": [
      {
-      "titel": "DFB-Pokal: Holstein Kiel zerlegt desolaten 1. FC Köln - sportschau.de",
-      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOMnpNMTNyS1pDSkgyVXNnZlJpSEdGSXg4bVJvanVaNldNdVRsTV9MNWN3VHlURDFKajQtWXVrMnJIUWFJWmJNY041R0RsR0NIUy1ZTWFzWmYzbFJac2Fkd2VScG1WTm1MZnRRT3hQcVBBUmhQQWJXdWpsakotdU03NVlUZU94RW1iNHh2M0ZNbVhWdGsyS0pTLXRVR0NQeERibTY2ZUtGOWZkSFRaMnhmNVhTeTJ2bFlQYzZXOXN5bWFHMVZVRlVNYVM0eWttTHUzWnJMakhkNDhGQQ?oc=5",
-      "quelle": "sportschau.de"
+      "titel": "Nach Pokal-Aus: Bochum kritisiert Schiri-Leistung gegen Augsburg - WDR",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMHRCNndLRHQ0YllrdjlEbms0NktVUVNkb0JlMHBDaENWaDRXM3U5dDdpNnJrM2lUdG1LU3RNQUNIVnIwSklVWFlmOEJCQkhPcHNLMU13UmphZGhqeldsRnRwdXN5QUxOS19iV2dyN3p2ZlBIeGVpY0JfdUt1N2xxRU96N3lMM1lyOTZHVEJkdjJ2UQ?oc=5",
+      "quelle": "WDR"
      },
      {
-      "titel": "Dreierpack von de Regt: Holstein Kiel zieht ins Pokal-Viertelfinale ein - NDR.de",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNWDAzVWhoTVlzV2pEZGRtUXdzYV9sQ2hQTDM4YW9RRThGSG1kcGl5LXpFX0p2Wjc3QTVLM1JnbENhTkVKT1lrTkl1cmlSMlJhLWs1UzEyZnpxaWtjeW1YS3RvVHl0ODAtVjRmaDVZelV0aXZQd1oxOVl2R0tpRWlNSWc3UGlVOVZ0ZVJ5dWZIN0l5QWRuTEN2bEEzQVZKYVRDSXVYTVVjMUR5UTlxd25VWEdJZWJrUDRoaW1JeDl3c2J4OHlzblJITWJMdjNPSHFhTkE?oc=5",
-      "quelle": "NDR.de"
+      "titel": "Bochum feiert mit Energieleistung Heimsieg gegen Darmstadt - sportschau.de",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPdFFkcmZlZkk2aXo1QUVEMk5hbGY1OVFoa20xX1JMZ0hVbkhCNXRPNTZzcFdYVEpaNFRudkZGU3MtSzg0Q29iNDluQ0hlS1dfVlppSkdOTmFQd1ZfaW1SVVR1OEQxQ1lPV1p6a0NoLTBpOG9TMkhfSHVnUEdpTzRDdVE1c0gzVnpZOWFXb0xiWG1ONjNILU11QUxhbVVwd19lWUhxQy1BaWRsWWEwRXVCTzdHX0lXd01xb3ktdzJXdGhlVThwaDAzWnY2SQ?oc=5",
+      "quelle": "sportschau.de"
      }
     ]
    }
@@ -213,37 +224,69 @@
    1
   ],
   "p": [
-   0.35,
+   0.4,
    0.3,
-   0.35
+   0.3
   ],
-  "vorschau": "Der KSC steckt in einer Krise mit schlechten Zahlen und fehlender Entwicklung. Holstein Kiel kommt mit Selbstvertrauen aus dem Pokalerfolg gegen Köln. Das Modell sieht eine enge Partie, in der beide Teams punkten könnten, daher weiche ich vom Modell-Tipp 2:1 ab und tippe auf ein Remis.",
+  "vorschau": "Nürnberg muss ohne seinen Jungstar Fernández auskommen und steht unter Druck, die Formkurve zu verbessern. Bochum ist nach dem Pokal-Aus motiviert, die Negativserie zu stoppen, und könnte durch die Abwesenheit von Mets geschwächt sein.",
   "anbieter": "Ollama",
-  "stand": "2026-12-04T13:14+00:00"
+  "stand": "2026-12-05T10:56+00:00"
  },
- "83731": {
+ "83738": {
   "infos": [
    {
     "team": "heim",
     "art": "stimmung",
-    "text": "Hannover 96 ist 'latent unzufrieden', setzt aber einen Aufwärtstrend fort.",
+    "text": "Der KSC befindet sich in einer Krise, der Sportdirektor vermisst die Entwicklung und die Verantwortlichen stehen unter Zugzwang.",
     "quellen": [
      {
-      "titel": "\"Latent unzufrieden\" - Setzt 96 seinen Aufwärtstrend in Osnabrück fort? - NDR.de",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQaVgyMHBESXZua2E5LXJrMkVZVGl3cnhNY0tyTEU2TTd6N0xPbWdzWlJ1TkU3NTl0RkdlNTJ0Yzhub3V6bVFjUGpXcmh5ejkzUm1UdEJ5V1U4dHBQVjY2N0lhREwwV1FrVnlLMXFGLWJRcTZPTXRYaGZoNXlEcnc3VXE0UjJsZlBUTkc1UGRrZjM4Q1JzRkE?oc=5",
-      "quelle": "NDR.de"
+      "titel": "KSC-Sportdirektor Pauls möchte Antworten und vermisst „die Entwicklung“ - Badische Neueste Nachrichten",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUkItbnZpeDJrN05kNjZfWEdjMndjc1hvZVpGX1B5NTlHVkVDczJ5RF9VaE9aQVBIVF9BNFhYTUNvWEt5MXJqcGdfVHpKcGJfTlllR19ZRTl6ekI3WDBNQkYyaUY2SHE3Y3ZGYmVTb2N1ZlBPWFZMZUd0VjRoUkYtZkJRU01DYzZIVWMtbWZySm1sM2dMU1Vfa2Nsdw?oc=5",
+      "quelle": "Badische Neueste Nachrichten"
+     },
+     {
+      "titel": "\"Wir stehen alle in der Verantwortung\" - Der Karlsruher SC unter Zugzwang vor dem Kellerduell - SWR",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPTXdKeUlYclVRZE9RdW1BejBvUS0xTVJ6Z3RpZFJmMzBOUnF2aHB3V3NvcE5kRmZtMXV4QmtjaTlqVHFhMm1tQTJzZG81dFVMWlpLekt1bWl2dlRKSnF0cW5VNXlPMmd5RlBOTEdROUYzT3l5UzUxTUVERXBSWHl1a21DM0FfTzk2UnQ2UEVlWlFyNVZkaWlkeUxnbm9NZw?oc=5",
+      "quelle": "SWR"
+     },
+     {
+      "titel": "(k+) Beim KSC qualmt's unterm Dach: Wer trägt die Verantwortung für die Krise? - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPcWJSUGRBOEZXaFNQWHdlbWZzamU4bmsxSTBOWkNURk1fdFZ4cmFPZHJ2eWtwOWd6bTBVbGE0UGtwdFR0XzRjRGN1TEVUemtYVllCT1N6Y3JqOHJmZDQtYWN5cEQ1SFlfWTNuaUhTN3dEUW1RaFRGVU56Q3RtOEdkVEtfRE9CQlZLOFhTSG9QdFpINUJnTnFSNnFZMkh2clp5S1ZZSTEwMVFaUExIS0Jj?oc=5",
+      "quelle": "Kicker"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "trainer",
+    "text": "Trainer Senft zeigt Verständnis für Kritik an der Zusammenarbeit mit dem Sportdirektor, was auf interne Spannungen hindeutet.",
+    "quellen": [
+     {
+      "titel": "KSC-Trainer Senft zeigt Verständnis für Wanitzek-Kritik: „Die Zusammenarbeit ist was für mich zählt“ - ka-news",
+      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNWjNNVVZ0aTJCUkU4aEVwN2tiMzB2TDB1LV9vWlZtcWNtRk5Uc1FnT2VRUDIwdFFZTzlfMDFxZklocXFHMXBaM0VXVWNTYndSb0tOYXFmTDFIVmx3bmNPeG1PYkJnWmlOb29lSHluWWJKRkR1UUVOWldtcWxaRnVEbFZGeExkbXZMOG5WWnVkM1cyR3V3aThLdGYxWE1ZcXYyVGZULURLbTdfZi1YbnZoa1Npem9pVVFlM1FkNGc5eEZaaFA2RmpSOURvcjBVbjRXZERpSVdvdw?oc=5",
+      "quelle": "ka-news"
      }
     ]
    },
    {
     "team": "gast",
-    "art": "sonstiges",
-    "text": "Hertha BSC ist der Zweitliga-Spitzenreiter.",
+    "art": "stimmung",
+    "text": "Holstein Kiel ist im DFB-Pokal erfolgreich und hat eine starke Abwehr, was dem Team Selbstvertrauen gibt.",
     "quellen": [
      {
-      "titel": "Hannover 96 will Zweitliga-Spitzenreiter Hertha BSC ins Stolpern bringen - NDR.de",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPcldrVzREWHRsZXF2WVBkekdMSXgxSzZjZkdNUE9BWko1LTBuNmNVd01NOExBZ2lCVXEwbmlfd2UzdUxZMTRsWHVGaUZtaEQtR09PZHZ0bWZRSUlwN3RlbGpFZW9jZTUxTi1PV1M2eTV6MmxqTVQ5WXo2SGRaMlZBVjFBdDdqUE1mcGdJQ0tfaTVJaHVSMm1udVdFR09SLTloOXJYV0JMRHViWjVveGxVaWN1OVZTZ25kRmc?oc=5",
+      "titel": "Achtelfinale: Auf Pokalspezialist Kniat ruhen Kiels Hoffnungen gegen Köln - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZmtaX3A1ejRQZGZ5bG1fS1JFSGhvc0x1T3JRVVhTNmNWR3hhYVJTdFRQdXBJdkxZZjFqbGtCc3pQYm9xenE2WU9MbVdnQzJRNEZhMGNGZGFVUnNIc3JKWkxHWTZ5R19yanNsWmxFTTVTQVZRRVBzM0p5S01kS2tDSzdsQmNtWW9KVUt1ak9ybXlfS1JoQ0t2SGc1TXNyVGw0Wm1rZVB3?oc=5",
       "quelle": "NDR.de"
+     },
+     {
+      "titel": "Holstein Kiel beim KSC: KSV-Trainer Mitch Kniat lobt seine Abwehr - Kieler Nachrichten",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOSnpySUdSZUVjVGtwbFIyR084aFkxNXZReXI3c2ZDbnJkNmtKaXF1Z2J2V19pU25oNFY0TzBKQ3V3U1VEUllwOTlnX0RTZHpqVl9zYnVsMzNnNGd3RFZwUTBabmZPUy1VM1YzaGNEbjNNcWdyTjZscm1GSUxPVy1kMUV0Q0V4eUpKV0luTjI3ejM2cldjVXlsTGxJYTFvN3RrTWFwNkE0QlFfQXBOZzRNX2pISExrRFJqc3BGU3d2d29XNFh6V1dSZXhlNkJObnY1c3fSAe4BQVVfeXFMTVEzaHg2ZDNMZUppTjM2MVpkLURvekV4a2NWRGVfOW40dlpVR0RFY0cxcHI1d0hmQ2lWSkZnU1p2VGk1M0ZwalduWW05aUoxNk9neUNzbzZUQzM3RkVhaU4tS1VHbU4wSG82N3hJQXhFWEZGNXcwOUVLVE1ydGU4dENncDhXekl5ei1yQTl1UUc4TThydGhVMWNObGpYTmRpVHl1NUJtY3VxYUNZbzg5RDduVjhQZlpzTjlydl9VeWVxVWJUY2toakNsd0k1SXc5LU11S3lyaEM3MDdzOGl0NGJVT2d5NzFEVUZuTmQ1UQ?oc=5",
+      "quelle": "Kieler Nachrichten"
+     },
+     {
+      "titel": "DFB-Pokal: Holstein Kiel zerlegt desolaten 1. FC Köln - sportschau.de",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOMnpNMTNyS1pDSkgyVXNnZlJpSEdGSXg4bVJvanVaNldNdVRsTV9MNWN3VHlURDFKajQtWXVrMnJIUWFJWmJNY041R0RsR0NIUy1ZTWFzWmYzbFJac2Fkd2VScG1WTm1MZnRRT3hQcVBBUmhQQWJXdWpsakotdU03NVlUZU94RW1iNHh2M0ZNbVhWdGsyS0pTLXRVR0NQeERibTY2ZUtGOWZkSFRaMnhmNVhTeTJ2bFlQYzZXOXN5bWFHMVZVRlVNYVM0eWttTHUzWnJMakhkNDhGQQ?oc=5",
+      "quelle": "sportschau.de"
      }
     ]
    }
@@ -253,32 +296,136 @@
    2
   ],
   "p": [
-   0.36,
-   0.27,
-   0.37
+   0.35,
+   0.25,
+   0.4
   ],
-  "vorschau": "Hannover 96 kämpft mit Unzufriedenheit, hat aber einen Aufwärtstrend. Hertha BSC ist als Tabellenführer der Favorit. Das Modell sieht einen knappen Auswärtssieg für Hertha.",
+  "vorschau": "Der KSC kämpft mit internen Spannungen und einer sportlichen Krise, während Kiel durch den Pokalerfolg und eine stabile Abwehr Selbstvertrauen tankt. Die Gäste scheinen die stabilere Mannschaft zu sein.",
   "anbieter": "Ollama",
-  "stand": "2026-12-04T13:14+00:00"
+  "stand": "2026-12-05T10:56+00:00"
+ },
+ "83731": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Hannover 96 will den Tabellenführer Hertha BSC ins Stolpern bringen und hat starke Fans, die im Aufstiegskampf ein Pfund sind.",
+    "quellen": [
+     {
+      "titel": "Hannover 96 will Zweitliga-Spitzenreiter Hertha BSC ins Stolpern bringen - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPcldrVzREWHRsZXF2WVBkekdMSXgxSzZjZkdNUE9BWko1LTBuNmNVd01NOExBZ2lCVXEwbmlfd2UzdUxZMTRsWHVGaUZtaEQtR09PZHZ0bWZRSUlwN3RlbGpFZW9jZTUxTi1PV1M2eTV6MmxqTVQ5WXo2SGRaMlZBVjFBdDdqUE1mcGdJQ0tfaTVJaHVSMm1udVdFR09SLTloOXJYV0JMRHViWjVveGxVaWN1OVZTZ25kRmc?oc=5",
+      "quelle": "NDR.de"
+     },
+     {
+      "titel": "2. Liga: Hannover 96 obenauf - Fans als Pfund im Aufstiegskampf - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPajd6VGVSWG9JWmNoQ3pRdm9kdVIwaUIxMVM5MUV3a3JPa2hqYzdCamtoa1dCUFQ5T0pOcG5sdnVpMEszRElWOTNyWTBfSDhoSlJDbG1vbGRoYUZFY1Q2T1IzbnpNTF9QOUE5VGJDWDB3UU1CMGdGeWp6RzFlekNsY056bHhMNGRkb3BDdEYxMzI0ZzhiRHZkUTFIUkZjd3EtZHUxVDBRWXpPR2Jfc1RZ?oc=5",
+      "quelle": "NDR.de"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "trainer",
+    "text": "Trainer Sandro Wagner gab eine Ansage an Hertha, nachdem es zuvor zu einer Kontroverse mit Osnabrück gekommen war.",
+    "quellen": [
+     {
+      "titel": "Friede zwischen 96 und Osnabrück nach Helmes-Attacke gegen Hannover-Trainer Wagner - Neue Presse",
+      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQLWFpZVVBUHZDR19Fa21kUzB6dG8weGhKaFY5dHgzcGJYdmRkTlZNTVdheWRtSk52aFd6OXhwYjZ1SGlzNjFnaWFsMy1sOXppYTBfRGJtZHJJR3RndEZrZ0hPbVpGSzAyLXJuR3diUEl2dXEzaGZVRWpoVGYxQnJhMC1OYXFzb2VQZ2cwMDM2anJpbzZFekRkY0hiRDU3UVJVYk01UDBoZ3c2SmhHZWhyTVNmYXhDalNiZWdDT2dwOVhnaEhoX3EwUFFQX0RONVJWR2s4QWdBSmdGSnY1Rkl6VkJoT3JHeksxdzJJVw?oc=5",
+      "quelle": "Neue Presse"
+     },
+     {
+      "titel": "Hannover 96: Ansage von 96-Trainer Sandro Wagner an Hertha BSC - BILD",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdG9rcndKV3NDUFpiRWstU2FmQWVlclhlWnRaWTZQR2xnelgxVkdqWkVoMWlxSHBaWW8yeFRlczBZZDYwQ0RLZ3B3U0drMmZkX3Y4em5GZnBWMGhaZ202bVBsU3ppWjR1bVRvYVU3LWpJR195RDVYNFV2V3FLbjJ2WjVVZ2lXSWxvMVdocENXcHhtQ1dWMVdMN1R2d3VkRXZWU0p2dzc2MFNVWmsySjd0TnFoV1JFWU9hNHJ5a2ln?oc=5",
+      "quelle": "BILD"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "sonstiges",
+    "text": "Hertha BSC ist Tabellenführer und spielt im DFB-Pokal gegen FC Bayern, was auf eine hohe Belastung hindeutet.",
+    "quellen": [
+     {
+      "titel": "Aufstellung: FC Bayern vs. Hertha BSC - DFB-Pokal 26/27 - FC Bayern",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPYmg4NlpVSTF4VnVLZndjNG51UzFOXzVMN1U3TFBWNlhIOGlKMEdZLV9JdkNPUkFzVEVsc2tkZnBoUjlBc3lqRktieHlLREd6Vktra19lWUpXRW0wNkhWQk1yWWt2MWFoT0pRdkVpdk0xNjdCOUJkTmxoVkF1U3U2RHZBU0lPUG96STNIbzZaQWtoc1ZROTQ2NjZGTXgzRExIdlB1NkVlTXlSV00wNmdv?oc=5",
+      "quelle": "FC Bayern"
+     },
+     {
+      "titel": "DFB-Pokal: Aufstellung da! So spielt FC Bayern gegen Hertha BSC - BILD",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQSDU5MTJ5ZExmOVFGT2FHVEFpMWhSRUhVLS1XcmpHbVZUY1ZSNThwN1YzMDFLZG5CTDNYb3dkTW9VVi1qMG4yVzgtV3hJSFBIUTEzWmhjU0JZTVUzYlNUdENJZldoczhDZ19LOW1GQkdaV0x1UXRaUEVlS1lObm90ZkZFRnhza2ZWcXNFbzZ5TzlwZUJtYXc1azdjTGdYTGZaQlBQYXZsa3JkOWxya1BaV3R4cTF0UGx5LXJEa3V1UlRBZC01dWhfREx6aw?oc=5",
+      "quelle": "BILD"
+     },
+     {
+      "titel": "Fußball DFB-Pokal: FC Bayern gegen Hertha BSC - Aufstellung - Achtelfinale - 2026/2027 - sportschau.de",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPNTFvaTdqQnctbV9FTDZabWQtSDdkZGNheTkyTVVVWENua2psbEF2ZGlMWWtTZzVlSENSNXhGMEt3Q3R1QmRPMS1hU25OTVp5c0l3RUduYVFKcnNGWkhkQXM1OHFoMnZoWFEzcHItczdEN1FLMkFubjQyU3lHcE1iMXA5VnBmSEZLVERIRmdRSmNXc3AwMHNOcWJVUGEzUTlQRUdGVlp6RDViWktBTnk1a3VLb3R2RGdUemNjcHJpVlpVSGRFQTR4ZVdGLXZwcDdpbHc?oc=5",
+      "quelle": "sportschau.de"
+     },
+     {
+      "titel": "FC Bayern München Aufstellung heute: Startelf im DFB-Pokal gegen Hertha BSC - swp.de",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSHBYR0RWdHFLeHV5dlBRSk1lSXp3SjR5ZnMyQTlFQjZ3U0Nta1JPQk5JQzNJSE93b2k2eHhKZ0NXbmxrVWdkXzdjQ0hMa1BTUFRYeUpnZVhZVE5xZHgzYkNJYnZkTkRVUDRfdjBSc19jdHR0R0dnREs0U0VLb3BGbjY4bWNnVEJkd1hscFNxbTJ0M3Y1M01qQjBsWmZWNl9SV3ZZemdVS1doQUVvWDUyczhGNjM3ZkVmR013MmF6NFpfZw?oc=5",
+      "quelle": "swp.de"
+     },
+     {
+      "titel": "Hannover 96 will Zweitliga-Spitzenreiter Hertha BSC ins Stolpern bringen - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPcldrVzREWHRsZXF2WVBkekdMSXgxSzZjZkdNUE9BWko1LTBuNmNVd01NOExBZ2lCVXEwbmlfd2UzdUxZMTRsWHVGaUZtaEQtR09PZHZ0bWZRSUlwN3RlbGpFZW9jZTUxTi1PV1M2eTV6MmxqTVQ5WXo2SGRaMlZBVjFBdDdqUE1mcGdJQ0tfaTVJaHVSMm1udVdFR09SLTloOXJYV0JMRHViWjVveGxVaWN1OVZTZ25kRmc?oc=5",
+      "quelle": "NDR.de"
+     },
+     {
+      "titel": "Bayern-Aufstellung im Pokal gegen Hertha: Kompany mit Überraschung - T-Online",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPMlBYQUp3bGZNOXRKdWlOZkVmTEJlQXNkMHpqYm9pMXNKQWhobFRhc0ZCeloyY3hoRHBVZHBialozVWcyNWNFRGFjMjlXQjVIQXppb2tadDdNU1dTWmI3VWFOWm81MDJWRXhrQ1VkSGJoVHdtX2gyZkVDNElOUEhyNXgycm1GOW1VX2Z2cnNOeFFCZlA1S0FiR3VUaE9vb2s1NHR5YU1SLWhoUzZDbzBlNUxXTG84eEFVXzAtbkxhaHdqVHJsal9LbXZCQW1nMUR1U0E?oc=5",
+      "quelle": "T-Online"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   2
+  ],
+  "p": [
+   0.3,
+   0.25,
+   0.45
+  ],
+  "vorschau": "Hannover 96 setzt auf den Heimvorteil und die Unterstützung der Fans, um den Tabellenführer zu ärgern. Hertha BSC ist jedoch die stärkere Mannschaft und dürfte trotz der Pokalbelastung die Oberhand behalten.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-05T10:56+00:00"
  },
  "83726": {
   "infos": [
    {
     "team": "heim",
-    "art": "sonstiges",
-    "text": "Ein Ausfall trifft den VfL Wolfsburg hart.",
+    "art": "verletzung",
+    "text": "Torjäger Robert Glatzel fehlt dem VfL Wolfsburg, was ein harter Ausfall ist.",
     "quellen": [
      {
-      "titel": "Vorteil FCM? Dieser Ausfall trifft den VfL Wolfsburg hart - Magdeburg Blau-Weiß",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcng5eTN5NkQybk16eFBRYXFjZDRyLVVuaU43MWFjTm54NFVFbVpHT3RSUktxaDJHMnFheTJub1hpYlBGUWdmNVRheDdkem5mcHBVdFRNZ2VHQVhid1RHajFpU3plT1ZwV0NhS2ZkV1FsOHc2TUwtQUdfRjduenQ3NS00dW9VY2kwc2RrMXNWdVpFUDh0N05zaXplVjdjN0k?oc=5",
+      "titel": "Torjäger Robert Glatzel fehlt Wolfsburg im Topspiel gegen Magdeburg - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPTGJtV0pLUnBqcEFjNmhVa2pMcVlzMTNZTmJLT18zcjJTUDZwYlFRRzFybnlRV0lyd3lDWXhDZ2w1RlcwcXMzYjVHLXpMN2thT3pLckFIYmpTMGJjbUxWajQ3Y0JyY0hVR1NHdFptS21FSlhDQnVYSS1aT2dEOTBZMFZpaGx0cF9Kb2VJMXN5Z1NSWjQyMHJxVktObWkwXzdhMzVWc2xHSTEzS1ZVS3RpV2hnVDZLU3c1R0E?oc=5",
+      "quelle": "NDR.de"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "sonstiges",
+    "text": "Wolfsburg hinkt hinter Hertha her und hat zwei weitere Ausfälle, die das Team hart treffen.",
+    "quellen": [
+     {
+      "titel": "2. Liga: Darum hinkt Aufstiegsfavorit VfL Wolfsburg hinter Hertha hinterher - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOOWh2ckI2YkxYN2hKdExXdlNhRFR5MzVDbzd5amppTTFsRHp2QWFTZlZJRGF5SjhLQTFsUEtVNGZxZjZva054eUM3cWFnbFNOaXRBWmFFZW5xQV9mNXREM2JoazlQdHRSVTJQUHc4dzJlcjF5Mm9tYndsTlYxUmlxSEtCYTRSVEJ0bkRYU2F2V2pEc1FzZG1WWWZSc2dFMWoybGpPNG44X2c?oc=5",
+      "quelle": "NDR.de"
+     },
+     {
+      "titel": "Vorteil FCM? Gleich zwei Ausfälle treffen den VfL Wolfsburg hart - Magdeburg Blau-Weiß",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNd1BfbkNkWk9VbzRVcEFvSTRQRlROdmJfT01yM0hIeF9ES3c4WWYyZWdwUWQxblJQNldsZjNtTVJ4ajRsTWVIdFRjUnMxdnpVeDNXSnNfZDQwelU1REc5S2dzWUVmdDVBNERJc1ZxQ010dmp6c0FDVVlmYmNXRjc2LTl0Q1l1UEpNVF9ad0tWei0xS0pmZ3RrUUFiVG1YRWpIY0hQN1Z1dUdNNUU?oc=5",
       "quelle": "Magdeburg Blau-Weiß"
      }
     ]
    },
    {
     "team": "gast",
-    "art": "stimmung",
-    "text": "Trainer Sander spricht über den Aufstiegstraum und seine Zukunft.",
+    "art": "trainer",
+    "text": "Trainer Petrik Sander spricht über den Aufstiegstraum und seine Zukunft, was auf eine hohe Motivation hindeutet.",
     "quellen": [
      {
       "titel": "1. FC Magdeburg: Trainer Petrik Sander spricht über Aufstiegstraum und seine Zukunft - BILD",
@@ -289,24 +436,24 @@
    }
   ],
   "tipp": [
-   2,
+   1,
    1
   ],
   "p": [
-   0.57,
-   0.21,
-   0.22
+   0.45,
+   0.3,
+   0.25
   ],
-  "vorschau": "Wolfsburg hat mit einem harten Ausfall zu kämpfen, bleibt aber Favorit. Magdeburg ist motiviert und spricht über den Aufstiegstraum. Das Modell geht von einem Heimsieg für Wolfsburg aus.",
+  "vorschau": "Wolfsburg muss ohne seinen Torjäger Glatzel auskommen und hat weitere Ausfälle, was die Offensivstärke schwächt. Magdeburg ist motiviert und könnte durch die Abwesenheit der Wolfsburger Stützen profitieren.",
   "anbieter": "Ollama",
-  "stand": "2026-12-04T13:14+00:00"
+  "stand": "2026-12-05T10:56+00:00"
  },
  "83729": {
   "infos": [
    {
     "team": "heim",
     "art": "stimmung",
-    "text": "Es gibt Frust und Wirbel um Trainer Rapp, der Dynamo angestachelt haben soll.",
+    "text": "St. Pauli verlor zuletzt auswärts in Dresden und der Trainer Rapp ist frustriert, was auf eine schlechte Auswärtsform hindeutet.",
     "quellen": [
      {
       "titel": "FC St. Pauli: Eric Smith brüllt Trainer Marcel Rapp an – Frust entlädt sich - Hamburger Abendblatt",
@@ -314,20 +461,42 @@
       "quelle": "Hamburger Abendblatt"
      },
      {
-      "titel": "Wirbel um Rapp-Worte: Hat St. Paulis Trainer Dynamo angestachelt? Vorwurf und Fakten - MOPO",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQkNTaHVqVFVNbVBQTW51b1dBMDFRLUNsQnV6WUk1aEVreldxTVp6elhYQ2hRUVp4NENOLTJLb21aRGZYcW5nTGJTY3hnMmt3OVN2LTNKLVl4UURCUTdDQWw4bUtUOUl4YVR2RHV4OVp3dUpCYmluSEhMTWVpcVF6aC02bXE2WGpGNzIyc2djLUpMZFk4VGU2MHQzVkIyZi1LdnM3emRsY1g4MXlmVjZadGItNlVkd0VWYTY4ZnZQME54eDZiWWc?oc=5",
-      "quelle": "MOPO"
+      "titel": "\"Grausam\": St. Pauli gibt Auswärtsdreier in Dresden spät aus der Hand - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeGVhMFhTNUctR0ZYOFBkQ0dsVGNyaFNvdS1qMVdyZWtyVC1CR0sxM2pxaGpDQXRXdXdwOFlVQ3Ytdlp1SzFfM1BxLVNpeWs0LXEwUGljSTJ2OXQzZmZBVkh3VmctWmJtdkxuNWxmZGFBd2hsNW9jN1YtdVRWZ3hSb1pDemhrSUR0MjhJT0czUTkxWV91cHhHZzRmU3RMTjVwSlR6Vm94WjBwa1duLVJXQk9yMzQ0eDlP?oc=5",
+      "quelle": "NDR.de"
+     },
+     {
+      "titel": "Nach Last-Minute-Niederlage: St. Paulis Trainer Rapp - \"Fußball ist manchmal grausam\" - sportschau.de",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQR0RoZkVLVng2c0V6dXJLWHhjaWxqV1UwTG5rbks1TmloQUNBXzQxeDlPMVctZXYyVE50Mk5YWWdfR0Zrc0tjYlhoSl96NnVQRDFWeW1OalpJM21GU0RGaEYzUGpubXRTaENUX1lZdnMtX09aV21DYU53Qld4VWNWM3BRZVV5YTVZRDM2Wl9EMThNcE5nWmxRQTVEUFViT19uYVkwLXM0bTkzX2lNQmVmM25XOXZTZTd1cWpLUC14R1ptcmpkMzNuQlQzVVluWmQ0cnNrcA?oc=5",
+      "quelle": "sportschau.de"
+     },
+     {
+      "titel": "Dynamo Dresden vs. FC St. Pauli 2:1 – …und auswärts grüßt das Unnötier - MillernTon",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYjdmMHY4cGpCdTgxMEZfb0IzZ2tFSTdqT3UtWElIS2U0ZHN3a19oRk5Cal9OckNkNjUyclZhMTF3SjE4RWtzWUpickYzMkJJVmo4Slg2MkV5V0E1NVdHLVFCQ0VheXRIWUVzVGYwa0FadGQ1WTEwd3pBTWhNbVc3ZTVPckh0akpNNTF2NUhkekUxZDRjMlUyUVRNSGo4UnBmazc0Yg?oc=5",
+      "quelle": "MillernTon"
      }
     ]
    },
    {
     "team": "gast",
-    "art": "stimmung",
-    "text": "Heidenheim verpasst Nürnberg einen Dämpfer trotz eigener Krise.",
+    "art": "verletzung",
+    "text": "Breunig trifft es am härtesten, was auf eine Verletzung oder Sperre hindeutet.",
     "quellen": [
      {
-      "titel": "Heidenheim verpasst Nürnberg einen Dämpfer trotz eigener Krise - Heidenheimer Zeitung",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNkNVT2xwd2RrRTh4ZU9iTEN0Slk4Q1M0d2RrTWJ4ZFluSmU5cFJ6el9PcFM0ZG5tZXp1YlhJdjhqWXN0eHdyRDFIdVk2cFd3NzZRR2N3ZGxPUjZQQWdwWEEyM0ZKYmhtM1JsMWZvaE80T0stZ2VyRUtuOHlvVnk2UWx0YzZ1WkpvNnQ0ZW9lNHJhT2hNRnZrVGZSVC1UYVU?oc=5",
+      "titel": "Heidenheimer Sorgen: Breunig trifft's am härtesten - Heidenheimer Zeitung",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQZVR3RVFUMHA0VURFN05zWFB5dThtWC1aTjNSemxES1FfV3E1UzJXOThuLUJuenhORUZDRVR0WEl5TjlmQVNmbEhrX2lkZGpBWEZraTRPcUpDRHcxM1F4NExjSXR3bWVxSU9hLThmVF81NWVlN1ZrUE1iOXRZOUxrNlhR?oc=5",
+      "quelle": "Heidenheimer Zeitung"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "trainer",
+    "text": "Trainer Frank Schmidt mischt die Karten neu, was auf taktische Änderungen hindeutet.",
+    "quellen": [
+     {
+      "titel": "Beim 1. FC Heidenheim ist kein Platz sicher: Wie Frank Schmidt die Karten neu mischt - Heidenheimer Zeitung",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUklfQUhHVlcyN3hwWE5HT3dMandZYWJ2by1pX2JSa0xNbHo4RGhCaERJMEo2YTdGTEF5TDhRbkR1UlcwaWVGTFVRcEpOZGhhNlZQWjZxaTBDRzJIdWF2OEdwdFlKWUZKeHpZSXdLZm4xYXN0NVlOZGpaVHp5X2U3YU1ucF9xQ3Y1RV8xLUlyZUczdHRlVkw5TnA4ZU5qMlFjUElycVhBLTMxQVpOeHBuLVZvVk9aazFmbzdjcGxlNA?oc=5",
       "quelle": "Heidenheimer Zeitung"
      }
     ]
@@ -338,37 +507,64 @@
    0
   ],
   "p": [
-   0.43,
-   0.27,
+   0.45,
+   0.25,
    0.3
   ],
-  "vorschau": "St. Pauli hat mit internen Spannungen und Frust zu kämpfen. Heidenheim ist in einer Krise, hat aber zuletzt Nürnberg gestoppt. Das Modell sieht einen knappen Heimsieg für St. Pauli.",
+  "vorschau": "St. Pauli hat Probleme in der Auswärtsform, aber zu Hause ist das Team stärker. Heidenheim muss ohne Breunig auskommen, was die Defensive schwächen könnte. Der Heimvorteil dürfte für St. Pauli entscheidend sein.",
   "anbieter": "Ollama",
-  "stand": "2026-12-04T13:14+00:00"
+  "stand": "2026-12-05T10:56+00:00"
  },
  "83732": {
   "infos": [
    {
     "team": "heim",
-    "art": "verletzung",
-    "text": "Duijvestijn fehlt Darmstadt bis Saisonende wegen einer Knie-OP.",
+    "art": "stimmung",
+    "text": "Darmstadt 98 ist im DFB-Pokal erfolgreich und hat eine starke Pokal-Auswärts-Mentalität, was dem Team Selbstvertrauen gibt.",
     "quellen": [
      {
-      "titel": "„Wunschspieler“ Duijvestijn fehlt Darmstadt bis Saisonende – Knie-OP erforderlich - Transfermarkt",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTjZvOG5zNFkxMkl3RUVnV0dJVlNwSVVTdGRWSnVta1Qzd1UwOGRjMEd1TW9OWlE5TmVVaU5vS2M2OGZlSjdNX2xROFNKek5JYUxDUV81R09QOHFGSWVFRHNYMGNDblYwallUazV2VndjUXhEMjM0X3EtSjlYNjBhY3JSS3FtQ3F3c0MyWkdHZDhoVGZacU5vcVVrOXZxajlFdTFqM3RITUVBdmxiUnNmdi1HRDE1UXVoNnNiOURhaVJOWnlWTk02Vg?oc=5",
-      "quelle": "Transfermarkt"
+      "titel": "DFB-Pokal: Darmstadt kegelt Mönchengladbach raus - sportschau.de",
+      "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQc1lVWllIdUh5S2Rjb0NvUk00SE1ZSXEzY290NVJ5dzZwemJEUDVzOFFSUEFyMDV2VFJZY29ZdG9ldUp4S3dtVDY2VWo5R2kzY2t6RVdRdUptSGFSRDJqQnZiSlhvMWwyei11UWNBTlRjOVYxZHNyRWxlSnIzX0gtN1habUtNb1BMTnFIRy05SmN4LWU0WUZtUWlBQWxwazJ3NzBnVXJCdDcySG1NMWxEcGlxUGx4SEV2UEVyX1dnbUJrcm0yZ2tLN1IzSnhTaUNvd1ozLWF4SHhOYncyeTlhaktkOWt6cmNhdlJzR2RKTE80Qzg?oc=5",
+      "quelle": "sportschau.de"
+     },
+     {
+      "titel": "Achtelfinale in Gladbach: Darmstadt 98 beschwört Pokal-Auswärts-Mentalität - hessenschau.de",
+      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPY0gzSEhjVG9CN1oyYUowNXI2SUdnUTNCVWFiX01SckpBOGdvNlFYNGFJSDg3cWYwWm8zNmxUdmhlX2RNUEh0UzJjbS1VdTdWZ2ViX2dLRHlDU0loV0ZVeUE3WEpqUUR4cnNkLTh0c2pnQWdnMGNrLUk4WnVMakRfOUMzRTRqc0l6cjNGV1RmNTJ5cUFINjhPUWEzaHhpYjIxbjU0cnJfZEFXMlhUc3o1eEJDek1wTXZWVzlVN05IY3dxWWd3Z2lYZXB0SFZVY2ZFVTBHOHRGMUtYVlRPcVU4V0t5WW5WLUdtdDlTYlczYk9Sdw?oc=5",
+      "quelle": "hessenschau.de"
+     },
+     {
+      "titel": "Borussia scheitert im DFB-Pokal: SV Darmstadt 98 überrumpelt Bundesliga-Schlusslicht Gladbach - n-tv.de",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOdDlwcW96d05Gc1ZBOFR4TmZNU2FMSHhZbVhLVURnQkpyTmZKX2l1UkdMX0pULXoySnFxMERuakdVYmtVdXl1Q0dKNE9TLTdXV183MkNYY3c2RDhMenlVU28yazFNZUJSaGNPUTBkcGNmcUt1dTJvZHRnaTQyZElYZFBsUWgyMFpNQnVGdXZTSEo0dlZjNlY4R194NG1sVExwbjNtUVlNaFV0aW9MMk11RURn?oc=5",
+      "quelle": "n-tv.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "verletzung",
+    "text": "Kornetka könnte für Eintracht Braunschweig zurückkehren, was eine positive Nachricht für die Gäste ist.",
+    "quellen": [
+     {
+      "titel": "BTSV-Star vor langersehnter Rückkehr? Kornetka sorgt für Hoffnung bei Eintracht Braunschweig - News38",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRWhYc3hzOTM4VHdwOWpTM3d4V05kT2JrVzBqNnZBNE12ZVRVcUE5bmJMc1NacmF3alVUMXVDRjBwTmJqYldBNDJjbGVBU2F2RzdqWnUtMEFkeVBaVGlzZXNseFpZYUhOVVBxbnRtY3JWR1pzSTRsVV9xT2UzdnhuMmZRU0ZiSGlQTjA0dmVhODhSbGpnUXRGcXJmQ1lOS1pGVVFBNHRZTno4SGtsSEs2UlI1WDFyZlV3dk9sdWh6NA?oc=5",
+      "quelle": "News38"
      }
     ]
    },
    {
     "team": "gast",
     "art": "stimmung",
-    "text": "Braunschweig rutscht auf den Relegationsrang nach einer Niederlage in Bochum.",
+    "text": "Braunschweig ist im Niedersachsen-Derby gegen Wolfsburg gefordert, was auf eine hohe Motivation hindeutet.",
     "quellen": [
      {
-      "titel": "Niederlage in Bochum: Braunschweig rutscht auf Relegationsrang - NDR.de",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNV2RnNWV0dUJrZU1CTng1akNWckhFaUhJbzI0WEZTcDQ5VU9BMzhyLVpIM1Q4R2gtVnRfY2Z1LXFvLWRVampaeU5seDA1cXJsOXZZSkhld1h1cG03dHlXOG5yY0E3UjBEOV83V0pnYnB1azFKVl9BY3g3dnJNWjBBb25oNGwwaFh4cEtRdm9tMl9rX0lzT0NOZkZISlJwUmo0Y21hRk9XVjNrRGxOdzQyTA?oc=5",
+      "titel": "Eintracht Braunschweig empfängt VfL Wolfsburg zum \"kleinen\" Derby - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUjF0TU1hblVXd19HRnFTZWpoZHA5Uk5PVXh5X1VmdjZwYjYwMWlQREFtUk53eVNXeW1rTFlCeTVkUGZpeUZ1MnpTdURra1BqQ09UeUsyYmxWX0hZMTV5dk1sclpRWm9famJPbFZ4b19PRHFNTTNxRWNoeEthMFdfem5FMkxGNkprODdncS0yTzZ0b0lDc0JVM3hUSDVpY0pDXzFJVUNMMzB3Uk0?oc=5",
       "quelle": "NDR.de"
+     },
+     {
+      "titel": "Niedersachsen-Derby: Einstiger Top-Favorit ist bei Traditionsklub gefordert - Frankfurter Rundschau",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQbmJZbHFfaXhQbEJRejliNVlNZi16MjJ5NjM2UnZMRjU3OU5mSEdCWW9jTTFMbXZUcUN4ZEFqQ3YzbGY5cDJJbmdFYUNPd2otOWlsTW5GX3Nsc3dJTGVBVTBnQzVEbmZwcGNSWUsxSnBBcTYwLW0tQ2VJNHRXcmhONTJPSmtfTS0wSWpQTmRTNHJjd1VlT0VHNzVpMW5lcV9TZTNkZkNUOTZ5QTlfc3JpYWpUcmRZNTlCQmNVOF9VaS1KanZweGEwdjUwcUstUUMtbkhKa3M3NTlXVzJYR1RUcA?oc=5",
+      "quelle": "Frankfurter Rundschau"
      }
     ]
    }
@@ -378,12 +574,12 @@
    0
   ],
   "p": [
-   0.49,
-   0.26,
-   0.25
+   0.4,
+   0.25,
+   0.35
   ],
-  "vorschau": "Darmstadt muss auf den verletzten Duijvestijn verzichten, bleibt aber Favorit. Braunschweig ist unter Druck, da sie auf dem Relegationsrang stehen. Das Modell sieht einen knappen Heimsieg für Darmstadt.",
+  "vorschau": "Darmstadt 98 profitiert von der Heimstärke und dem Selbstvertrauen aus dem Pokalerfolg. Braunschweig ist motiviert, aber die Formkurve spricht für die Lilien.",
   "anbieter": "Ollama",
-  "stand": "2026-12-04T13:14+00:00"
+  "stand": "2026-12-05T10:56+00:00"
  }
 }

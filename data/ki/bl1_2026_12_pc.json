@@ -66,20 +66,47 @@
    {
     "team": "heim",
     "art": "sperre",
-    "text": "RB Leipzig kämpft gegen die Sperre von Gruda nach einem Pokal-Eklat.",
+    "text": "Gruda ist für ein Pokalspiel gesperrt, RB Leipzig verzichtet auf Einspruch.",
     "quellen": [
      {
-      "titel": "Nach Pokal-Eklat: Leipzig kämpft gegen Gruda-Sperre - Sky.de",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNcmlacjJIRGFvQzV6bmlxay0tSXdwYkxVQzFuN2I4b0c3Q1NjXzJxMV9Vc1BGeW9qVzlPallNbkg0OHNNQjllbkFORk1hY1J4VFRlX001ZmloTnVhRC1JaFNjOVhUWGFJX2JkcE1rdUZySW05Yk1MU2ZEeXJBZEEwb0NTdks0M0k1VEhKdXM1QnBpbU5PWVhldk5BM2pWN1VseFNBaHM2Yw?oc=5",
-      "quelle": "Sky.de"
+      "titel": "RB Leipzig: Gruda nach Auseinandersetzung für ein Pokalspiel gesperrt - News vom 04.12.2026 - LVZ - Leipziger Volkszeitung",
+      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNcnJXUHFhRzFudlY2LWZhRHJpbFAzM2tWb191anZEOUtROHA3aERpcHBaQm0tbjIxMHhmTWh6MnUwa19mbkpQYU8zd1hzQ0Zjakt1U0NiOWJXTlV6d1hUZDN6UHZmUG41cUY5WEt2QUh2WHlpODRvcFREUXc5TFlIU0Utc0MzOUFBRU1PRV9pQU9GcVA4LVRydU9lb2FHZzlMd2ZZMmsyc21BTEJCMkxhLTZ6TDZfUzhDeWhEeEpkYU14eFMxcFVUTUtTOUxRUTZqUVFXWXQ0OXk2MHN2c0EzcVh2bWFwdTluUnRr0gGHAkFVX3lxTE1RR2ItX1AyU09vX1ZVX0tRdVVSZW4tWjRWelZFT3g4bFlWSkVGcmlEd0tlakVtVUNnUzBnQjlvN0pSNDJseG0wR3RadUlNV3gxZUQ1ZzFacmxyQ3ZMblZWelgyZDVjUjJXNTNGSk5SX2lfRXlqOHZUdmJfWS1uZ0JGdE9kNFNoSHFtUlBRZkUySkRwZ01JWUpNZFU4ODlLa0RyeWRPb0pfTHlwOEg5WmhYQ3I5TjFKU0F3QUF0RWpoRlNkaU5XbEZ4ZWpPRS03Zzc0OVdudjZSS3N3WDQyZ1Zsdy1nMGhOT05RMUdrVkRVV3lLZ2xYa1ZpN3VBcF9QRTROcDNlT3ZV?oc=5",
+      "quelle": "LVZ - Leipziger Volkszeitung"
+     },
+     {
+      "titel": "RB Leipzig verzichtet auf Einspruch gegen Gruda-Sperre - RB Leipzig",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUk1PZENmS0FBRnpKN2h4bHZVOW9xNFJJZU5QQ2ZDSnpCS1RfM2wwVnZYcFdVcHgtM1d2dEtFX3QyZVVHemc3dExTQ2hwM1JEMm1XX3dQTzFwV1ZrYWR5V25ybE9HU2dWT0hMYlg5OXdsa0tOeldQMjV3RmZnMlNMYXNxSDI2NmdEeE4td0lsSm80MG9TbFUteDFoV0pDWUJEb3piclhvaWRjNGtFZlRIYWpZWW5ybzFzZWEtMnBn?oc=5",
+      "quelle": "RB Leipzig"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "sonstiges",
+    "text": "RB Leipzig plant eine große Rotation, da die Mannschaft frische Beine braucht, nachdem sie im DFB-Pokal gegen Leverkusen 5:4 nach Verlängerung gewonnen hat.",
+    "quellen": [
+     {
+      "titel": "5:4 nach Verlängerung im DFB-Pokal-Achtelfinale! Leipzig gewinnt Spektakel in Leverkusen - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZVZHa1BJWHl6WGVEQU5jcGhSWTBNak1PeXVfcjJ1UVR1TnpYX0E4ckFwM2VyeFhlN0VYaXZwM1JMbUR1TFNBVExwUGo2SndoMHNXUmpwaFlFNWo1YmdMb1pHMWVhOTZLSDcxMmhCbURxZkVkUWJmZWU5OE1zQ2Qtcks2WHZfdFVW?oc=5",
+      "quelle": "Kicker"
+     },
+     {
+      "titel": "Große Rotation – RB braucht gegen Mainz 05 frische Beine in der Startelf - RBLive",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYjdJYkZ6clZtaVRZRHNEREM4bmtxMkNYTkJwTWx2SnNzNHJaWHEzODRQa1lCWDBRd3dxaVFXa2pvbTlEWXo4X2dBLXBMUFhFeDRrTnlXaGhxMWo2ZkwxT2JnVnZYZU1QcVQtcVllNHh0U2Jvb0lfTkwwMmJGMVRrQ0trNnh0MDNLdlR1YmhjakxrU2NXU3EzV2tJcEJXcG9NMk1iRnY4bm5yaWVRbFZtYmRB?oc=5",
+      "quelle": "RBLive"
      }
     ]
    },
    {
     "team": "gast",
     "art": "stimmung",
-    "text": "Mainz 05 feiert einen Last-Minute-Sieg, Trainer Fischer betont, dass sich die Mannschaft das verdient habe.",
+    "text": "Trainer Urs Fischer steht in der Pflicht, da Mainz 05 Alarm-Signale ernst nehmen muss, nachdem sie im Pokal gegen Darmstadt verloren haben.",
     "quellen": [
+     {
+      "titel": "Trainer Urs Fischer in der Pflicht: Mainz 05 muss die Alarm-Signale ernst nehmen - SWR",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQRXhiNmpxVUZ3Yjdad3puazlkcE1SRmc1elZ4OHQxWm5ZX1JUMlN2eDVRRE9SNlFvV0dGaWpjaWJSQ3Y0MGlfV0hla1JOUU5GMWVsZGstLWJSTFRNVmQ3TXFORzFpX09zc0ZqN1lZaWtTa3JQa05nRXNMZGRoVUp5aDVB?oc=5",
+      "quelle": "SWR"
+     },
      {
       "titel": "Nach Last-Minute-Sieg: Mainz-Trainer Fischer - \"Die Mannschaft hat sich das verdient\" - sportschau.de",
       "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNNW56Wm9mS3pqZXlnb2hGUURrbzRtckZJUzFLb0JIenk1MUxudmkza3dXTnB2OEpTcTJCeGhxV2ZYLWxLOV9pV1d6TjJhS21WaF9Ra2xrX0owVE4tX0ZJOEY4T1B0ZEFpZ3YxS2RtVEhkRmwtYWVFb3RVNkpyWVdwNWllRURMY0V5ZzY5YVFFemczX0l2bDY5bzdfRjdvVFN2dXRvZmo4YjdmWHlFQ0IySWtBN2RTdDBZTW1ZNklEQWFQeTI3WWwyUHZncHhpemhDTlBUV0J4UmdZeC1GMnBnLQ?oc=5",
@@ -93,42 +120,69 @@
    1
   ],
   "p": [
-   0.66,
-   0.18,
-   0.16
+   0.62,
+   0.2,
+   0.18
   ],
-  "vorschau": "RB Leipzig steht vor dem Spiel mit der Unsicherheit um die Sperre von Gruda. Mainz 05 kommt mit gutem Gefühl aus dem letzten Spiel, in dem sie einen Last-Minute-Sieg einfuhren. Das Modell sieht Leipzig als Favoriten, was durch die aktuelle Form beider Teams gestützt wird.",
+  "vorschau": "RB Leipzig reist mit viel Selbstvertrauen aus dem Pokalspiel gegen Leverkusen an, muss aber auf frische Kräfte setzen, da eine große Rotation angekündigt wurde. Mainz 05 steht unter Druck, da Trainer Fischer die jüngsten Misserfolge, insbesondere die Pokalniederlage, korrigieren muss. Das Modell sieht Leipzig als klaren Favoriten, was durch die aktuelle Form der Hausherren gestützt wird.",
   "anbieter": "Ollama",
-  "stand": "2026-12-04T13:10+00:00"
+  "stand": "2026-12-05T10:53+00:00"
  },
  "83257": {
   "infos": [
    {
     "team": "heim",
     "art": "sperre",
-    "text": "Facundo Medina von Bayer Leverkusen wurde für sechs Spiele gesperrt.",
+    "text": "Medina ist für sechs Spiele gesperrt, was Bayer Leverkusen in der Defensive schwächt.",
     "quellen": [
      {
-      "titel": "DFB-Pokal: Leverkusens Facundo Medina wird für sechs Spiele gesperrt - DIE ZEIT",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQMDV5RS00UF9PbktMb1BlUUtJT3dfV29sWXB0aXQ5UUc2c2E3Ry1aTncyWlQzNjJxRk1MZUExTFdXcERxNTh6dUQ1bnpZZXQ3NFliY0xPTmFGaHUxalQ5Tm01cHFwcGliaTR2dFZIVEpXMmlGcjU2Nm1tNlFYcXNXTy16a1Bod055NzNLQUJTSUgtQVkwSDZub3JRYWc5S2c3bXhWSmlkZ1RPWlJDSmln?oc=5",
-      "quelle": "DIE ZEIT"
+      "titel": "Bayer 04 Leverkusen: Lange Sperre für Medina - Radio Leverkusen",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQeUFmSllOd0VMVnlXcFFncldUa012M1p3MnVWQ05VRDIzMl8yZVY4VnpKR0NqZmZ3X0tTYlY1NS1zUzNCS0hIUGc0d1dEcXpBN19VMWRTeTF0TFNuOTdiVUE2T2tEbjFtMDR6NGNIWFRvVWx1Qkx0ZEZfbUVDLVJYUVlTbldYVTJBSEE2V3BMbjYyRnBuNkE?oc=5",
+      "quelle": "Radio Leverkusen"
+     },
+     {
+      "titel": "Für diese Klopperei wird Bayer Leverkusens Medina sechs Spiele gesperrt - n-tv.de",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNY2hOMzMzQm9YQmNuUW5mWjlKUmFNOEpRNGRpT2xBSDdkcjQtWGZPdFFjOFZQN3NHZW9WbnNtMzF5Tm02YkxzOFcwbkFjSDFEb25WVG5IYVZKNWJpdUxLTnZkdzV6ekNxYmNzU2d3QlVHc1hNZ0pPYUZjdWFidUZoMkdlVWZzazBBb3lXdlQ5Q21tT0pKdWlpMGFBZ3otUlR3QVdBaVIwXzUtV1d0bkNicWc3akNFSUpWUkduRndlbkljcElOZG02WUR5cHRZSXF3OXE4?oc=5",
+      "quelle": "n-tv.de"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Bayer Leverkusen eröffnet das Titelrennen und zeigt sich in guter Form, während die Mannschaft im Pokal gegen Leipzig knapp verlor.",
+    "quellen": [
+     {
+      "titel": "5:4 nach Verlängerung im DFB-Pokal-Achtelfinale! Leipzig gewinnt Spektakel in Leverkusen - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZVZHa1BJWHl6WGVEQU5jcGhSWTBNak1PeXVfcjJ1UVR1TnpYX0E4ckFwM2VyeFhlN0VYaXZwM1JMbUR1TFNBVExwUGo2SndoMHNXUmpwaFlFNWo1YmdMb1pHMWVhOTZLSDcxMmhCbURxZkVkUWJmZWU5OE1zQ2Qtcks2WHZfdFVW?oc=5",
+      "quelle": "Kicker"
+     },
+     {
+      "titel": "Bayer Leverkusen: Martínez auf Alonsos Spuren: Bayer 04 eröffnet das Titelrennen! - BILD",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOWWlwb1hNanZ4Zi1yYjREb3dkNGxiMDFtc2JNRzhmVDdtclROZ3ZBdmFrM3FiNEl1ZHNWUUJ0SWt4UHFOeE53U0s2UHl3bEI0ZzRqMUF6TUFMdEVLaURqNmZhMGg0d2x4N2xwelcwT0FVUVYtZ2JaeHpHSUJZR2tRc2hORERXVGFmOFB4U2p1NUxqR09MWHhEQTEzX0xNd0ZzSU9HSjE4cERWTkpFa00xODI3MXpDLUw4alRIeV9jZDJzR1doM09rNE9IUmNQaFNrYng0aFlR?oc=5",
+      "quelle": "BILD"
      }
     ]
    },
    {
     "team": "gast",
     "art": "stimmung",
-    "text": "Borussia Mönchengladbach hatte einen Pokal-Flop, bei dem drei Spieler für ausgespielt erklärt wurden, und der Kapitän sprach von einem Skandal.",
+    "text": "Borussia Mönchengladbach ist nach der peinlichen Pokal-Pleite gegen Darmstadt unter Druck, der Kapitän spricht von einem Skandal und der Trainer ist verärgert.",
     "quellen": [
      {
-      "titel": "Pokal-Flop mit Folgen: Dieses Gladbach-Trio hat bei Borussia ausgespielt - GladbachLIVE",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSmFUYlpnb3NXbjdNdnd4NWJybDdiOWdNc3FpeHBnQVNmY2EyVFZOZlVCaXlXejBJcU9aU01leW9jdXAwbXBRWWdXTDcwRUdhcV96TGpMRnBqaFl1NmxGbFdoMzItYTg1V1gwNS1HeVduQWVHMXZiamE4U1pzaE54NlYyYW93UDIzajNKQWlzZEdmalA0czJqcXh3UFpqWmEzaTlkWWV0LThUQ3FPNDNybWZwUlJqWlk?oc=5",
-      "quelle": "GladbachLIVE"
+      "titel": "Gladbach blamiert sich gegen Darmstadt - krasser VAR-Eingriff - SPORT1",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdjJwUmYyVk11YUVsS0E5RzhLZG56WV9tc0x3VnM0LWcySTVMbVFhNkZfbW1MaUptbVF1QVdNMElwQWtnSjEzeWU5ZjVldkxfZmI3cDR3YVZOd01IMjVwdEoyMXFCcS1Eb3dtWnVpdkdSbkFNSkJEWnhkZTZaT21EMUJKWmtZTGYxUGlPNGNIa3ZJbTRyUFhkbm1Md3Q1TEVxbzVfSmh0djg?oc=5",
+      "quelle": "SPORT1"
      },
      {
       "titel": "\"Wir müssen uns schämen\": Gladbach-Kapitän hält peinliche Pokal-Pleite für \"Skandal\" - n-tv.de",
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPeFc2UXpDQW9TcXl5UEVwbFBRc0FkbmlUM01nQkw1eW1lSFJrZnNySE91ZUVwMjNnLVA4NDNLck51bThPRUhIOHdjMVBmOXVsTHVsTThSbmpWOVFuQVdsR0h5QWJseklMNDRXNUJkTWVBSGp3M1RhQUVNNEYtT2N6WTNMNGRrOS1GWGZZU2EzWFZnb01TME9kSkZXS2VvSzNZWThDSkdMYkJDdXIwR0xJ?oc=5",
       "quelle": "n-tv.de"
+     },
+     {
+      "titel": "Bundesliga-Coach sauer: \"Es kotzt mich immer noch an\" - T-Online",
+      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPeEZOeGwwNXQ3UG1jNVdfenVBcVZMZF9OdGJrY1YtTHNoNExpWU1NV0k3U3NtMU9HSUpXMDY1Z3c4TW0zRzBxRVo3aktobDFXX3dSbm8xQUlkYmV6LUFpOFdvTzNUaGFiWDdaVnJlQ3RIeExsRDd0aE1yWFBjSEFWVU1sVVItSG9BYU1WZngxMG1DeUNWWHlZcGJ0Mjd4Y0libTdKSDJxMWRGZ0lRbE1VeHRjdjJDbU5uQ2I4VkR6cmM2c3JIbHc2TnFraHF5YnpURVhzanhCOA?oc=5",
+      "quelle": "T-Online"
      }
     ]
    }
@@ -138,25 +192,30 @@
    1
   ],
   "p": [
-   0.7172,
-   0.1616,
-   0.1212
+   0.73,
+   0.15,
+   0.12
   ],
-  "vorschau": "Bayer Leverkusen muss ohne Facundo Medina auskommen, der für sechs Spiele gesperrt ist. Borussia Mönchengladbach kämpft mit den Folgen eines peinlichen Pokal-Aus und muss sich neu motivieren. Die Formkurve und die personelle Situation sprechen für Leverkusen.",
+  "vorschau": "Bayer Leverkusen ist trotz der Sperre von Medina in der Favoritenrolle und will den Titelkampf anführen. Borussia Mönchengladbach steckt in einer Krise nach der blamablen Pokalniederlage und muss sich schämen, wie der Kapitän betonte. Die Formkurve spricht klar für die Hausherren, die ihre spielerische Überlegenheit nutzen sollten.",
   "anbieter": "Ollama",
-  "stand": "2026-12-04T13:10+00:00"
+  "stand": "2026-12-05T10:53+00:00"
  },
  "83258": {
   "infos": [
    {
     "team": "heim",
     "art": "stimmung",
-    "text": "SC Freiburg hatte ein Topspiel-Trauma, als sie in der Nachspielzeit den Ausgleich kassierten und die Tabellenführung verpassten.",
+    "text": "SC Freiburg gilt als Spitzenteam, das im Pokal gegen Leipzig ins Viertelfinale einzog, hat aber ein Topspiel-Trauma.",
     "quellen": [
      {
-      "titel": "Freiburg: Schade! Dem SC Freiburg fehlt eine Minute zur Tabellenführung! - In der vorletzten Minute der Nachspielzeit den Ausgleich kassiert - Unentschieden 2:2 (2:0) im Spitzenspiel gegen RB Leipzig - RegioTrends.de",
-      "link": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxQV1lBTm43bHcyckFyX0Z6VXlVWldDZ3ZiQlh0dnNzdXpSR1NsWHdkQ0lhcGlpcTc0Z0Y1M2lRT1F5V3hKdkpxZFRzUXhuUlMySlJPWTRjOEtmT19haTd2YV9teFJJRTVvZVl4Vmkwa3pFZWFyZkpJMmhOVkY4MGdhcGhCX3VFNVN5WlVwOThxdGN6cWZZc0x1b2hQLTNhVjM0V2lDYUNWQndHNnE0bUdzcDBvRG5jaExTbm5tUUZ3VTktakpkNXloWGl5bDNpbzRQZGRwMUVVdUFXN192U0xCSzg1OS15NGEzazJaMWdBaTZEOWphX2JJOEEwd1Y2Mmp5NkI0UUQtMWJET2NpeXc0bjBtNU45M3ItNEpwU3J6MENYV1Mza1lKQWFPeDJsWjhCcnYtUml2TENrdmlaN0xUeUZXQzJmdnJtakRNTHN5Zy1ZdFlIMkVlS0ZHRXdWY0JZYk43TzZvQmx2X1E3V0l5Ylg5WEFNTUU?oc=5",
-      "quelle": "RegioTrends.de"
+      "titel": "Der SC Freiburg ein Spitzenteam? Nur eine Sache fehlt noch - SWR",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBRSE4zVEV2SnltczZUWEFiRkxSZzk3akhSWk8wSUI0RW9SQ3E4SDN6MlFjZVM4M3lVZklqSmZ3SzdZSWxoSkZKeGxlcXZWLTVaVDd0Tnh2S0pBUnZQVHNNdjFVWmR2LWVuSEJsMkRTZFU0SVRo?oc=5",
+      "quelle": "SWR"
+     },
+     {
+      "titel": "Nach Kanatés Ausgleich: Joker Matanovic köpft Freiburg ins Viertelfinale - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOeXp2Q291dC0ta3NFNE4yZGhBMGhZLTNSNEhldjl2cEh2eVUtQ0M0UUJMakcyN1JvMWNDLVNwZ1ctZXkxTkxhUGVTR0o2enBBcGNiQ2JnYkViNmdaT2FqekxjNW9jdU9pbW9KZ1BoOW12TlN2RGp5MW1fbFVISE9yZ3hkNl9wdWs?oc=5",
+      "quelle": "Kicker"
      },
      {
       "titel": "\"Hätten mehr verdient gehabt\": Topspiel-Trauma des SC Freiburg hält an - sportschau.de",
@@ -168,12 +227,34 @@
    {
     "team": "gast",
     "art": "sperre",
-    "text": "Hoffenheim kämpft um die Sperre von Kabak, die bis zur Winterpause gilt.",
+    "text": "Ozan Kabak bleibt für vier Spiele gesperrt, da die TSG Hoffenheim den Einspruch zurückgezogen hat.",
     "quellen": [
      {
-      "titel": "Sperre bis zur Winterpause: Hoffenheim kämpft um Kabak - Kicker",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOOHc2M0V3MGFsUUVZUjZFeVFHRjV3WDl1bXZlQ01jdXFEMG13MEUzLUhLdklOcWhSRlF1RmRDWURwRDdyLU5XUWdBdHBqbnNDTTZYVXRlM1hzR25FenN5QVVhTnpVcXM2YmRISFYwLWJDMy1aTkFhR0xqcUM4cmdHeFY5V28wMUs3TGdxT19lU2NzUC1ya0sw?oc=5",
-      "quelle": "Kicker"
+      "titel": "Ozan Kabak remains suspended for four matches - TSG Hoffenheim",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQi1IaEhsWHZNcDNlbk1KMzVfOGlBTEpIUjM0LWVCaVBsUmEtbFNuX0k5VG91bk51M01lTDFDTE51ak5fYzNFYkhrMlExUDNLVzFqUFJlWE9qeUhNRFRndVNfRk5BQWRYYnhGanJKX0hORnpRMDFmUE5UYnRCNEFQMWJDUHlMclFXNGtoSmMwellMUnVNLTRxTnJsdjU4MFhYV2c?oc=5",
+      "quelle": "TSG Hoffenheim"
+     },
+     {
+      "titel": "TSG zieht Einspruch zurück: Hoffenheim-Profi bleibt vier Spiele gesperrt - Sky.de",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPdlBZODNySkpTcnlOSXJGLVdpT05lYnNFQ3JTRFFtS182UFkxbVZHazdMRmJqdXduQUJKSHBPNTJsclF0N0F3UFdISWZZVFR6Nmh0U3JmM3dUTllUV2VlZlNSWXRCUjh0YW5lSkU3MmRIQjhuYVhJTmJ5dWw3a2w3Zy1oSkhBeTVEb2ZvbTZQOXpsemhsOWRFdTZ3WTZTdnE2S05vNC0xR2kyS1poWnNoS1ZJZzBseUVOYmVqLXlPWEpiYTA?oc=5",
+      "quelle": "Sky.de"
+     },
+     {
+      "titel": "Hoffenheim zieht Einspruch zurück: Kabaks Vier-Spiele-Sperre bleibt bestehen - Transfermarkt",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOU1l2Q2tUTDFuQlZZc09Halo0dGtRSGJXSWFzcnZNRl9CRDZkZXk0UmFwZXgwN0VuUjFHYXVsdlBFNlhWV3NFek1nb2dEOTZCa2hsalFWYzFpZUFFYmdyNmh6bHNEQlRnVDVwbldhaEMteFJNRnMzMUtpVXdxbkRyb3ltdjAteXpMU0prTmpSeDB2bnFCaUtldFkxRWJvR1pKUGJYNHhqUFFtV3A1cllJNE5lRk40MzVzQ1NuNmZR?oc=5",
+      "quelle": "Transfermarkt"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Hoffenheim hadert mit einer desolaten ersten Halbzeit und ist in einer schwachen Phase.",
+    "quellen": [
+     {
+      "titel": "\"Schwer in Worte zu fassen\" - Hoffenheim hadert mit desolater erster Halbzeit - SWR",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxONUJmX2lzdVRqZW5UMkN4Q1VGRERmb19vX01OMFdDTklNZmxESHl2bkJGVzFnYmZKWVN2ZTEzcVpDOWh6QmtfWi1oV3NQam5oQ0dlZDB1eEhxUWRyWHRlbWZaci1tVThtZ2twQkU5ZlN5UWotTWNBMHFfTHZpWThUTlEybnVUOEE?oc=5",
+      "quelle": "SWR"
      }
     ]
    }
@@ -183,32 +264,59 @@
    1
   ],
   "p": [
-   0.5455,
-   0.2222,
-   0.2323
+   0.51,
+   0.24,
+   0.25
   ],
-  "vorschau": "SC Freiburg will nach dem verpassten Tabellenführer-Spiel gegen RB Leipzig wieder in die Spur finden. TSG Hoffenheim muss ohne Kabak auskommen, der bis zur Winterpause gesperrt ist. Beide Teams haben in letzter Zeit mit Unentschieden zu kämpfen, was auf ein enges Spiel hindeutet.",
+  "vorschau": "SC Freiburg profitiert von der guten Form und dem Pokalerfolg, während TSG Hoffenheim mit der Sperre von Kabak und einer schwachen Gesamtleistung zu kämpfen hat. Die Hausherren haben den Vorteil, dass sie spielerisch stabiler auftreten, während der Gast mit personellen und formbedingten Problemen zu tun hat. Ein Heimsieg ist daher die wahrscheinlichste Option.",
   "anbieter": "Ollama",
-  "stand": "2026-12-04T13:10+00:00"
+  "stand": "2026-12-05T10:53+00:00"
  },
  "83260": {
   "infos": [
    {
     "team": "heim",
-    "art": "trainer",
-    "text": "Ex-FCA-Trainer Jess Thorup wird laut Berichten neuer Coach bei Union Berlin, was auf eine Traineränderung bei Augsburg hindeutet.",
+    "art": "stimmung",
+    "text": "FC Augsburg will im Pokal 'überwintern' und hat nach der Pokal-Blamage Sorgen, da ein Profi fehlt.",
     "quellen": [
      {
-      "titel": "Ex-FCA-Trainer Jess Thorup wird laut Berichten neuer Coach bei Union Berlin - Augsburger Allgemeine",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQbVRuaGxvSnhUV3BtTXptVkFndHNKMkU2cXhFRzBSTjhZX1hKMVR1UHJCNWpmcFJTcUt4X2YtWmwtTTQxTnZTSWU2ZmlTdzZST19IT2hNbWsxazBNekZKVVF5UDNkTkRIUE5FajlPajR5THFuckI0UFRlc1FkZWszejNnem5zUGI4eU1RY1BoYlRXTkJVRzZkVHI3eUtkb3VaU08wSUVXcG9FTjR4RjhIVjRKblk3S1RJQkktV0ljbzhLMDFaTU5UbkUyaEZDY1VRdWc?oc=5",
+      "titel": "Aufstellung VfL Bochum - FC Augsburg 1:2 | Achtelfinale, DFB-Pokal 2026/2027 - sport.de",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNLS12TlUtUEZneEZpMW0yTW1vMm1tRHk0X3FYX0tlaG9RMS1RTlhnNUpzZ2p0REcyelZKRTRud1lmUUhGTnpCQ1I0OGhDWUpadzBxYmVxTkR1eHZ0U0dKajd1Zkk5UmFESWFsbzdnVzIxWW5JUFdIQlpBT0VlZzZuWTJxNTQ2a0xMbUFBSHdtb1FKMzlTNnJNcGhBUTZCZk0?oc=5",
+      "quelle": "sport.de"
+     },
+     {
+      "titel": "Nach Pokal-Blamage: FC-Sorgen vor Augsburg-Reise: Profi fehlt weiter - Express",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPb09zRVFCM2NPY0hNcjhTMnlkTEhYUWtYc0pHYW0xaFVkM0YyVHRqT3FHM3J6XzE2ZkZvV3hkY2VPbDFGRzlHdGZ4RFo4Y1RpLXZycXozSDRYb2FfMFZhOWdUWTlYVUZicjNVWFdrc0xIYXJnRDdDSlpMcml4ekEtOWVuUl9MeXNrU2xqXzFqc0puYW14Y2pXVldxWDZqdk1jOGtqMTAxczBTdElmVUhMdFdBQUVkQQ?oc=5",
+      "quelle": "Express"
+     },
+     {
+      "titel": "FCA-Trainer Manuel Baum will auch im Pokal „überwintern“ - Augsburger Allgemeine",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPV0FLTloxT0JGUHk0dlpiak5aNGU2Tm5CNXNJRjB6eFFudzEtcmN0Y2dkTkFMSkFCZFBMX213akFKQXZ6S3hVTDgtNXBjMUNEMkF6dTQzS0w5bUQzal8xRHNaV2VuanhkQ2VqUkNlRWE3b2lpbl95RU1FaG5GTnZicXdVSkhQMEZNS2RFMEZ3Zld0SFZOSlhERGhZRkJpR2E4Mi1XNVp5V2V1eEVVTGxLeXZaejVEaFN3anlyOF9xUVNkR19wbjlpUlAzMUxDT3hodFZGSUJpdkI?oc=5",
       "quelle": "Augsburger Allgemeine"
      }
     ]
    },
    {
     "team": "gast",
+    "art": "trainer",
+    "text": "Beim 1. FC Köln tobt eine Trainerdebatte, und Trainer Wagner kündigt nach dem Pokal-Debakel Veränderungen an.",
+    "quellen": [
+     {
+      "titel": "Kommentar: Endlich hat der 1. FC Köln wieder eine Trainerdebatte - Sport - SZ.de - SZ.de",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSldUcnNTZTB1bFlwYlFlT19GYXhJRm96TFFVdGFzSEw5TUFsbDJSMmZqWFJ5RzJxUGhHaXZRTXFVdVEyaGtDcVF6M1FMTTB6TGtUanVGbVZlZTM1SS13QjJmQU9ZeDRkcGI2VE1CclkzNFNGUHY3VjBmRUtzenlTdHdVVkV4amtQbDJ5M2kzY0JYSjBIWlpQaUEzUFZsTmtMN0JpNA?oc=5",
+      "quelle": "SZ.de"
+     },
+     {
+      "titel": "Nordrhein-Westfalen: 1. FC Köln: Nach Pokal-Debakel - Wagner kündigt Veränderungen an - tagesschau.de",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNMC1iZ2tpUFI2US1vZ0w4V1VYa2M5YkN0Y3RRQXBOdllNcFMtRzJBRVVFc0J1NnUwX0w0MDRXdGpNTE9jSFFIME1aSmQzeFpQSmxZTzYwUER1OXB1SzRKbmlER0xxWlZHZkFlbjBRUjZPcVRXVG9zZjBfaElWTUM4ZjQwamJFdnFGeEJzZlRPaWhhTDFnTlpqNi0xV3l5UEJFNWlUbGk1MFlKbnBBc1otdXI4ZWxJeWFzV29VNVF2QWZBTEo2bnJlcDY1bzNXcDByOHFJ?oc=5",
+      "quelle": "tagesschau.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
     "art": "verletzung",
-    "text": "Der 1. FC Köln hat sieben verletzte Profis, aber die Rückkehr bahnt sich an.",
+    "text": "Sieben Profis des 1. FC Köln sind verletzt, was das Lazarett belastet.",
     "quellen": [
      {
       "titel": "Sieben Profis verletzt: FC-Lazarett: Rückkehr bahnt sich an - Express",
@@ -219,24 +327,24 @@
    }
   ],
   "tipp": [
-   2,
+   1,
    1
   ],
   "p": [
-   0.5,
-   0.24,
-   0.26
+   0.4,
+   0.3,
+   0.3
   ],
-  "vorschau": "FC Augsburg steht vor einer möglichen Traineränderung, da Jess Thorup als neuer Coach bei Union Berlin gehandelt wird. Der 1. FC Köln kämpft mit Verletzungsproblemen, aber einige Spieler kehren zurück. Das Spiel könnte eng werden, da beide Teams in der Tabelle nah beieinander liegen.",
+  "vorschau": "Beide Teams stecken in einer schwierigen Phase: Augsburg hat Pokalprobleme und Personalsorgen, während Köln mit einer Trainerdebatte und zahlreichen Verletzungen kämpft. Die hohen Ausfallquoten bei Köln könnten den Gast schwächen, aber auch Augsburg ist nicht in Bestform. Ein enges Spiel mit Remis-Charakter ist daher wahrscheinlich.",
   "anbieter": "Ollama",
-  "stand": "2026-12-04T13:10+00:00"
+  "stand": "2026-12-05T10:53+00:00"
  },
  "83261": {
   "infos": [
    {
     "team": "heim",
     "art": "trainer",
-    "text": "1. FC Union Berlin trennt sich von Trainer Mauro Lustrinelli und holt offenbar Jess Thorup als neuen Coach.",
+    "text": "Union Berlin trennt sich nach einer Sieglosserie von Trainer Mauro Lustrinelli, Jess Thorup wird offenbar neuer Trainer.",
     "quellen": [
      {
       "titel": "Nach Sieglosserie: 1. FC Union Berlin trennt sich von Trainer Mauro Lustrinelli - sportschau.de",
@@ -252,14 +360,24 @@
       "titel": "Zingler: \"Tränen geflossen\": Sky: Union Berlin holt dänischen Trainer Jess Thorup - n-tv.de",
       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSV8wNzF0UnJqRFdsSTEzdkUwdUpGSXVoNExSLVJqLS1mSTNqU1l5YWhiUTBkT0ViUkxoZmtrZktMMlVSeUkwYnEyWDZLVTMwbmdLVE1HNGx5aWJqR2g1YUNueGNiMEZmTVg4ekJzNGZ4T2xSMmI5ZUFRcjFRTHBlZUFBeTZ1dmRtTlo1MGJYZ2JGOU5WWm5FRkdDbGFkSHpEWkNybGhR?oc=5",
       "quelle": "n-tv.de"
+     },
+     {
+      "titel": "Mauro Lustrinelli: Union Berlin feuert seinen Trainer, und der Sportchef muss im Sommer gehen - WELT",
+      "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxQOW04LUdfQWlnekhTcGF6WGRsVlIxRzNjNlZZTVE1WlE4Qko0YTJnaFczeFg4MV9nLUJMUkM2NVB0X3U0LUFabXp4c0M0Wkc4YXA4SFBpMWEyckhPWG1PSXZXb3hzclJFbkx5OEpfa0VWb0swbXF5SGs2czlqR2FyMTRaT2pwSmJiUmdvQUhXQzFtb0tycV9vZl91VjBqRWs2RkU4WEkwd0JvRy1RV3k0aVAzSGg5XzVaOWp0dWlWWkQxeVFFbk01N3VrcnlUMVo4REZFYmI3RkRHY0MwQW9VWTd2eGlCYy1iN2pob0JnaDNoQjRORlU3LTRqUjZaN1ZUTFNpRF8tRUQzQmZBQmg2MjFBZnUwVlVyZjVDWg?oc=5",
+      "quelle": "WELT"
      }
     ]
    },
    {
     "team": "gast",
-    "art": "verletzung",
-    "text": "Mario Vušković vom HSV ist wohl fit, während Trainer Merlin Polzin kränkelt.",
+    "art": "sonstiges",
+    "text": "Mario Vušković ist nach seiner Dopingsperre wieder fit, während HSV-Trainer Merlin Polzin kränkelt.",
     "quellen": [
+     {
+      "titel": "Hamburger SV: Mario Vušković spricht über sein Comeback nach Dopingsperre - Spiegel",
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQa2gwNFVHZ2NmY08yOWhIN0VkSW16UFhDTmtlOTMwZ2VySHdNTkZoRzA1NGowYV84ejB1SnNSLXlkM0V5a1RPM2pBZ3Z4RkxoLUJhaVhkLTlOdzRaUDFIN0w0MGtEcWdhRmhtUUItbEktRjdzczVHYkFocXFYclZEOFE3cHE2MEVPU1RtSVJyTFpjUzctTHBtWFd1bVRvLTdmQ2lVREhub0ZQUlRtYk5CeVVoTmd6LUR1N1hQWXZYSkN3VFVaQm5TbEhGZnN5R1gxb3YzbVpVdUM2cHcza0x6YzlLMnk?oc=5",
+      "quelle": "Spiegel"
+     },
      {
       "titel": "HSV bei Union Berlin: Mario Vuskovic wohl fit - Trainer Merlin Polzin kränkelt - NDR.de",
       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTEE3XzAwZ3IxQmdic0VWajg5YWtwMFJCUGZqb2d5NnVObU4tb3lpcllZRUZTeFRkMjZKSGRWR1psWHZ6ZTlsODZKZDZqb0VoUnJJUmZsY3RkWHoxeXp0SFE2SFlaUHBmXzVZd2t1NGVrR1FDMks1dU5VSnhZeTRyNTJQdVRUeDRWcnlzWnlIMnVWMUNuMHNUS0xnNm4xbGRhYkhKVDZ3WWNsQndaQXhmbA?oc=5",
@@ -270,40 +388,60 @@
   ],
   "tipp": [
    1,
-   0
+   1
   ],
   "p": [
-   0.3939,
-   0.2727,
-   0.3333
+   0.35,
+   0.35,
+   0.3
   ],
-  "vorschau": "Union Berlin steht vor einem Trainerwechsel, da Mauro Lustrinelli entlassen und Jess Thorup als neuer Coach gehandelt wird. Beim HSV ist Mario Vušković wieder einsatzbereit, während Trainer Merlin Polzin krank ist. Die Unsicherheit bei Union könnte das Spiel beeinflussen.",
+  "vorschau": "Union Berlin steht vor einem Trainerwechsel, was zu Unruhe im Team führen könnte, während der HSV mit der Rückkehr von Vušković und einem kränkelnden Trainer antritt. Die Situation bei Union ist instabil, was den Heimvorteil mindert. Ein enges Remis ist aufgrund der Unsicherheit auf beiden Seiten eine realistische Option.",
   "anbieter": "Ollama",
-  "stand": "2026-12-04T13:10+00:00"
+  "stand": "2026-12-05T10:53+00:00"
  },
  "83259": {
   "infos": [
    {
-    "team": "gast",
-    "art": "verletzung",
-    "text": "Justin Njinmah fällt bei Werder Bremen verletzt aus, während Paul Erevbenagie sein Startelf-Debüt gibt.",
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Eintracht Frankfurt hat sich im Pokal gegen Dortmund durchgesetzt und ist heiß auf das nächste Spiel, Trainer Adi Hütter entfacht das 'Eintracht-Feuer'.",
     "quellen": [
      {
-      "titel": "Startelf-Debüt für Paul Erevbenagie, Justin Njinmah fällt aus - Werder Bremen",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5tbkFNaWxUMm1DdHM2NHFNVzFRZlZBaG12Skx3bEhvYWtKd0puQl9qRjFWa2Y5SHJmcFMyWGMyamFHclNINDZIS21iU0hEQnF4TUVZQ0ppZF91aVBTOG9IYUY1VVUwWTFUX2ppSUh0YmV1ajdtbHFtdi1DUk5TSEU?oc=5",
-      "quelle": "Werder Bremen"
+      "titel": "Eintracht Frankfurt vor DFB-Pokal: Gute Einzelspieler werden zur eingeschworenen Gruppe - FAZ",
+      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOMDZobk12d0tQWWRXMVFhd1lVbVFUZUItSFNOdGVmM2h4bElpdW9ZX2J6ZmxQZDVVTFhGZnp4X2JSLTlvZVpUQVN3RjVsdFRkeVNncE4yT25MNDdKNGJMOWZoUEFIX1FnVTNIT1Bjem1JYVZYelRtcEl0UnpNR3J3dUo1SFdDT19TNnM4STZ5N29ZbzhpUEk1YlBjTndrZmVvX2Y5c3dOc1lXb0U0R3RIWS14S0JIa2otY1psQ3FkcmxVQThuLWF5U2RHUTRLU2dEWDNYN0RORHlLVDJtQ1BKYXhYWkVzTTZaa2NCWFZKTF9uY1ExcnNFQWxYVjVBM19sOXc?oc=5",
+      "quelle": "FAZ"
+     },
+     {
+      "titel": "Chancenwucher, Fehlerfestival und Ebnoutalib: BVB schlägt sich in Frankfurt selbst - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxObklWLTlzc1FqV2gyTlhwTXFLa24xUU1aQkZhYWpuRnVQS1lCdkpfZDZXejl0c081elhqN25XQWRDNlBGUDg5NF85dTlXWU5sLVRPNUt2RkxNS0hVZW9mS2lXZlpJWWtxNGdmQjc4S0E0MFE4dTRSN21WaHVQbFpiWDJHa3A0T3Qw?oc=5",
+      "quelle": "Kicker"
+     },
+     {
+      "titel": "DFB-Pokal gegen Dortmund: Eintracht Frankfurt heiß auf Fight gegen BVB - hessenschau.de",
+      "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNa2hGZ1JEMlNqV05ON0NPRnlOdk1HandOMXhTb3NnNGhvSG9YWFJlZjRBd3pwazh6U2Z4YXJXbFBGTzY5aFM3M0Q0eEFTcUdTRnhKdkNHZ2ZabGU3OTZsQVNVSi1GRGlqMVhoaF9KMFJpaWF1a1c5UWJYSDVZZ0trVWZLeUZxODVWM3pKRFhnUkxybV85YjdZRnVSN3pYXzM2eGRELTR0U3piWGxMM2t1WFV4cnI2Q3lvYVZqOTRpTzBUNVdUczJFaE1TRldXXzd6dmF6UnNTNENsQkZjS3M2SDZSUjh4YThsUU1xYzQ0U0I1R3ZHTW40RG5Lcm4ybl9LNkIyS01sYlkwVTQ?oc=5",
+      "quelle": "hessenschau.de"
+     },
+     {
+      "titel": "Vor Heimspiel gegen Bremen: Wie Adi Hütter das Eintracht-Feuer entfacht hat - hessenschau.de",
+      "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOS013SWZvZVVuZ3VzTzJIRXlxYmVXMy1ac0c3aXNpM1NIUnlmYTVkZTk5WV9BTkxPaEl1eWdhQm5rUGliWU1BLTZKUE5xN1VWWXhPYkNQVW9KUy1tWkFPTTF4Tk1OSjRiRFBUTXhMbVlERG9JRGJGZm0ydWdvYXlEWVd0R0xpVXRFOUg2WlNHODU3UmxiSGNfV3gzSHFDbzdremg4LWV6d2R2Z2kzQ05HWXpGbmRHM3NqTERCMElYampPQ1FFZGd3aWtfRUQtaDZReHl4N203TGFrVklGM2RJZnExNTJ3eXBEZDExYmoyQVdVV0U4S2hIeFR6UHAwOTZ5aVBBY3hR?oc=5",
+      "quelle": "hessenschau.de"
      }
     ]
    },
    {
     "team": "gast",
-    "art": "stimmung",
-    "text": "Werder Bremen hat Eintracht Frankfurt in der Tabelle überholt und wird als Widerstandskämpfer bezeichnet.",
+    "art": "verletzung",
+    "text": "Bei Werder Bremen kehrt Grüll zurück, während Njinmah weiter pausieren muss.",
     "quellen": [
      {
-      "titel": "Wie die grün-weißen Widerstandskämpfer von Werder Bremen Eintracht Frankfurt überholt haben - Frankfurter Rundschau",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOX3BFRDVacmYxUF9VLUJTbzQ3akxsYUtEdWRJQ3otUEF2SENSWHpOeVpuVkdxb2FpazB5LTVyT2h1OTFHREgxT2lyNkJCWGp0dkNzWnM3QUpPeTBHYlR6UVhiWkZPY25KR1dLNjFMU3JVYjdoR3NQbTIyN3ljM3RlWDRTb1FrcE5yOVpULWdib2ZpTElBRkVDTEdqTzctU05KbUV1TDhOeGduVThfZmtrR2hwOWtPb01pTUFYb1FRekp1Qjg0QldJTlh2V2NZT3VuRllyYzc5VUZacUVmeko2ZA?oc=5",
-      "quelle": "Frankfurter Rundschau"
+      "titel": "Grüll kehrt zurück, Njinmah muss weiter pausieren - Werder Bremen",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE44MjJnQmR6a0VjbkxtclNnUTRNVDRrbVBHSndKbE4ycDRWZl9IVU10TzhOY212b0tiUThhNk1MNVJpLVk4S0s5ZVUtczBjU2NMbmVEejFaUGdWVEYzWWw5NFAyUUlZT0hQeEpkMlR1LVhWVFVuSFJPa3BDc0s?oc=5",
+      "quelle": "Werder Bremen"
+     },
+     {
+      "titel": "Ausfälle bei Werder Bremen gegen Eintracht Frankfurt: Ein Angreifer kehrt zurück, einer fehlt verletzt - Fehmarnsches Tageblatt",
+      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNMUkwdEZma1RwTGpDRmtIMXBFYzc4UUFELXVFazVhYVplLW5VZHowYXhJUEpZSGk3UzNmVU0xak56LVVfanFJZnpTc3FYMy1rMDV1eVF2TTNlVHd5LVd6MDBPOWtXdm1oVG9sLWg1amJORnJBQVBHRUowWDZZWm4yT1VVX2s4VklPMjYtY25uVWlEcW9Xem9jX0JVZmx5dkR6WjJiUngyM0hJNWRLOHhRV2VJXzRBNHdOem9fS1BtQXFrMWJ0OFhoUG1wRmlGeFBYNEtOMWRYMzRUSnRHb0I0SEk3ZkQtUHpjTVVRMg?oc=5",
+      "quelle": "Fehmarnsches Tageblatt"
      }
     ]
    }
@@ -313,37 +451,47 @@
    1
   ],
   "p": [
-   0.49,
-   0.23,
-   0.28
+   0.46,
+   0.24,
+   0.3
   ],
-  "vorschau": "Eintracht Frankfurt will nach dem Pokalspiel gegen Dortmund wieder in der Bundesliga punkten. Werder Bremen kommt mit gutem Gefühl aus der Tabelle, hat aber mit der Verletzung von Justin Njinmah zu kämpfen. Das Spiel könnte eng werden, da beide Teams in der Tabelle nah beieinander liegen.",
+  "vorschau": "Eintracht Frankfurt ist nach dem Pokalerfolg gegen Dortmund in guter Stimmung und will diese Energie in die Liga übertragen. Werder Bremen hat personelle Schwankungen, mit der Rückkehr von Grüll und dem Ausfall von Njinmah. Die Hausherren haben den psychologischen Vorteil, aber Bremen hat gezeigt, dass sie konkurrenzfähig sind.",
   "anbieter": "Ollama",
-  "stand": "2026-12-04T13:10+00:00"
+  "stand": "2026-12-05T10:53+00:00"
  },
  "83262": {
   "infos": [
    {
     "team": "heim",
     "art": "trainer",
-    "text": "Es gibt Gerüchte über einen Trainerwechsel beim FC Schalke 04, wobei Miron Muslic vor dem Aus steht.",
+    "text": "Bei Schalke 04 gibt es Trainer-Beben, die Kapitäne suchen ein Krisengespräch mit Muslic, und es gibt Gerüchte über einen Trainerwechsel.",
     "quellen": [
      {
-      "titel": "Trainerwechsel? Huub Stevens zählt Miron Muslic vom FC Schalke 04 an - SPOX.com",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWGpqZl9MRkpLMUhsUEtmTS1rOS1uWUN1Z25jeE5jOW5kaGVoaUNKektfTlk5dTQ4d1h0ZHpXT3RhcUN4QkhnckFVWWtFZ0tEeWFrMWdQM3B3STMzSzlBM1U0UkRJaU1mRkZPTzIzeHE2UmVXcTdhXzlJTWxwczhBOXhsUm1pUFdGQXhHMTVmVXo2MTdSXzNVM2JTQy0zeUhTc2JBX0otMldYLVh4QXE2Tk41WFQ1alBMVWFvLWdVVjM?oc=5",
-      "quelle": "SPOX.com"
+      "titel": "Schalke 04: Ein Trainer, der seiner Mannschaft das Vertrauen entzieht, ist ratlos - WELT",
+      "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOdDZGTTRnUE95Xy16d3Z0TEJtNUZoQlRVZzdvU0NOamNLWHJINENROGl5YVBtdmdQbU83OUFZMTh0VGZQNzMxSHdkQnpNWGk1dmp3aExjb0ktOUQ3M1hjcWVlNEdfVjNTZXZtcXE3azZmdE9zbEFlRzBNNktYOE45WGlUZ0J5SXVSYXlSelFUa3B2aG5RSDExVlEwTnBuVVRudFpRQ0RjTVZQMW5DVXJuMUtHR2YzaDZIR01UOTF4clREVGUxeDJGaU1CWENDd0lLSE51U3JsNEcwVUV2QVB3ZG1uY0lQZmtFZThWOUt3OWEzaV8tX0MtbXl2N2x3bHladGVrbnVB?oc=5",
+      "quelle": "WELT"
      },
      {
-      "titel": "Muslic vor dem Aus? Schalke trifft Trainer-Entscheidung - fussballdaten.de",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPbDJreE9GYVZwdTJaQTFvQ1pLd2xYaGxmendYcVprU3I5NWpueG1LU1paM0Zvajd1OTZlOWg4R2lURjRqSHZidXhjclVBRXhKRW1obnp5Y1YyTmEyUXhmYmFOcnUwbXlDRjROdk1nSDB2MnlUMkJsV0NDdmtGdkdtMnNQdjVwcDR1Tm5rbFdIX0k?oc=5",
-      "quelle": "fussballdaten.de"
+      "titel": "Trainer-Beben bei Schalke? Muslic-Prognose lässt aufhorchen - sport.de",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYmZMQmN6bW1Ra0hiN1BlUGxXWENwWjVIM0YwZVU1ektJekVDLWhKZ3FDRkpFVXRoWm9YdjF6LWpsT0EtdC0xZkVRb2V4dm5OdzQwSVd6cjlpZ1JSenlaQ3FmdFNZUHVsdkpvby1aV3Y3alE2Y2hvZTZpV3V5T1NrZ3R5RVZZQVJhV095UjU1TDFEbHZPNF9jdnlhdlpSbVFwai16SHhRMA?oc=5",
+      "quelle": "sport.de"
+     },
+     {
+      "titel": "Trainerwechsel? Huub Stevens zählt Miron Muslic vom FC Schalke 04 an - SPOX",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWGpqZl9MRkpLMUhsUEtmTS1rOS1uWUN1Z25jeE5jOW5kaGVoaUNKektfTlk5dTQ4d1h0ZHpXT3RhcUN4QkhnckFVWWtFZ0tEeWFrMWdQM3B3STMzSzlBM1U0UkRJaU1mRkZPTzIzeHE2UmVXcTdhXzlJTWxwczhBOXhsUm1pUFdGQXhHMTVmVXo2MTdSXzNVM2JTQy0zeUhTc2JBX0otMldYLVh4QXE2Tk41WFQ1alBMVWFvLWdVVjM?oc=5",
+      "quelle": "SPOX"
+     },
+     {
+      "titel": "Schalke-Kapitäne suchen Krisengespräch mit Muslic: Aussprache nach Paderborn-Debakel - Sky.de",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOX29UaDk0VFh0aGN5YXFXc2MwUUMtdzZiUmN2NGJJZXl1V1FSaXo0SDdrUl8zYXh3ZWFSTklxRGNLLWZEUHcxeDllb1dPUGFFYWRobS1wZVNiR0ZPbWRER3lpQ2tuai1sMVZrcjA3OVdjVXNST3VMTTRlTmFxM0ZzSUJVcmU4ZUJWa3BOQ01WX2xtRnlWMWVjZXA3MURBYXd4eXZaSU5STGwxVnUtUFF2Q3Z6MzB5aEsydVNHcWpsY0otSkdQWUUxWjRKTGRxZk9kS2lSSQ?oc=5",
+      "quelle": "Sky.de"
      }
     ]
    },
    {
     "team": "gast",
     "art": "verletzung",
-    "text": "Karetsas und Sabitzer fehlen Borussia Dortmund, wobei Karetsas erneut verletzt ist.",
+    "text": "Karetsas und Sabitzer fehlen Borussia Dortmund, wobei Karetsas neue Sorgen bereitet.",
     "quellen": [
      {
       "titel": "Karetsas und Sabitzer fehlen Borussia Dortmund bei Eintracht Frankfurt - Sky.de",
@@ -354,51 +502,41 @@
       "titel": "Wieder der Fuß! Neue BVB-Sorgen um Karetsas: Kovac gibt Update - Ruhr Nachrichten",
       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQd3QxY3pZVER1anp2V0FGM2ZUand4UG9XeVZhTDRITzJEUFoxX3JlNEJWMVJtcEV5Y2lnMEtVdkJZVW55aVpzQjUtenBDdE80S1V1UkpST1lxaGo4NFFENVlfdjl3ZDJ1bmo0UGkzeGNOTEFtalNGaEZPelpjYTN0QUNxMEl4WDFwQjFPMm1RLWtVblU0azBhWFpOdnh5RlJ1UWszeGYwTDFCX0NVZGxzZUkxcDhMZ2xnNV92c2FvcDl0Zw?oc=5",
       "quelle": "Ruhr Nachrichten"
-     },
-     {
-      "titel": "BVB: Nächstes Drama um Dortmund-Griechen | Karetsas wieder verletzt - Sport Bild",
-      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPZmRJU294Y3RPbjhZMmJsQlB3ODBFLVFHZlZObWlRd292NFZrV0NoSG9ZQzA5Tng4VDFZX2prWWlLQXdRTXZwTDU5WndaVFkyeUlyVm1UUnRLM0l5UWhVdHpQdlR0TDZLYzB4NXZROTBYSGtWc3A0X2VyZGx4b1k3dm9fMUhyVGcxbzBDbkdyZ3pRV05NMm4xVUNxNVVKMDZlTVZsdTJ0eWhsWWk3YW1Tc3pJd3I3MU1ZTzZ1SnFDQjlHZmx5QTZRSDNXNUI5cFM0Rmdqa0IwV1lBWW8?oc=5",
-      "quelle": "Sport Bild"
      }
     ]
    }
   ],
   "tipp": [
    0,
-   1
+   2
   ],
   "p": [
-   0.17,
-   0.25,
+   0.2,
+   0.22,
    0.58
   ],
-  "vorschau": "FC Schalke 04 steht unter Druck, da es Gerüchte über einen Trainerwechsel gibt. Borussia Dortmund muss ohne Karetsas und Sabitzer auskommen, die verletzt sind. Trotz der personellen Probleme ist Dortmund der Favorit, was durch die aktuelle Form beider Teams gestützt wird.",
+  "vorschau": "Schalke 04 ist in einer tiefen Krise mit Trainerunsicherheit und internen Konflikten, während Borussia Dortmund trotz Ausfällen von Karetsas und Sabitzer die klar bessere Mannschaft ist. Die Formkurve und die Stabilität sprechen deutlich für den BVB, der das Revierderby gewinnen sollte.",
   "anbieter": "Ollama",
-  "stand": "2026-12-04T13:10+00:00"
+  "stand": "2026-12-05T10:53+00:00"
  },
  "83263": {
   "infos": [
    {
     "team": "heim",
     "art": "stimmung",
-    "text": "SV 07 Elversberg hatte ein 0:5-Debakel gegen Köln, was die Stimmung im Team trübt.",
+    "text": "SV Elversberg hat Verletzungssorgen und steckt in einem Formtief, was sie gegen Stuttgart ausnutzen wollen.",
     "quellen": [
      {
-      "titel": "SV Elversberg: Trainer Wagner warnte – dann kam das 0:5-Debakel - BILD",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOemFyejBJbTRKWXE4Q05ZalE0TU5Da2VTYjVpZkJ1ZUgxTmNJbTdSWC00QVNyZlA5VHVIeGRGcW9TMXpnOHd1dkFRVzZmOUEzb1NpQXNLQkZ3VnZOOHZPYTJqT1dFVG43b21hRGE2d2drSWh4RFoyQmkwanY0ZHVtU3BtWWNndm9xRUcwdlZPM2FMaEh2VzdqVEpqdWozNGFnMG11V3J1THJxWXhtWUNDWlNyaUJZVUppUmVXTw?oc=5",
-      "quelle": "BILD"
-     },
-     {
-      "titel": "Liveticker 1. FC Köln - SV 07 Elversberg 5:0 | 11. Spieltag, Bundesliga 2026/2027 - sport.de",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQdzRXcXlMem1udDNuQ1ZWcTluODF0SW1DcEc5TmlYQnVDdm94UFRoSWFxRzdUc3JjbUpLaFNrWGJoMnpHOFlUREdnTzBtaHBQa2dCWTVaVlB6WE5Cd3lfT3paMklHYlJtZWlZYVphQjJKSWhrLUNPSTBjOWZTM1liM2xEdWxVc1RDV0E5bkFncU8weUdRWXg4bWVib0VCTjg5NnhURHBR?oc=5",
-      "quelle": "sport.de"
+      "titel": "Bundesliga-Duell: Verletzungssorgen und Formtief – was der SV Elversberg gegen Stuttgart nutzen kann - Saarbrücker Zeitung",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNZEVTVk5nMGc4bElMa2hTekJrazZyN0JFcTdpb1BucV80Z242YWpraDFqeFBmakJLUmlEWnNnQzRWcUJqSVFWM2oteWJVTko4d3JnUmcyckdzU19JT0xtMWVvUGoyRVJmbDZvelpoSTlHOEhORDRxLTdiejZqREo4MTZNTlpDZ041aGZIZTBBUkFjRXZhSU1EOC1KU05UWU5NN3BuUFZsVkhBWnc3ZUxxY0JOczdmcXd1N3MtQ2Qzb1dFUk5FQUNIQTlXbVYwbEE?oc=5",
+      "quelle": "Saarbrücker Zeitung"
      }
     ]
    },
    {
     "team": "gast",
     "art": "verletzung",
-    "text": "Abwehrchef Chabot vom VfB Stuttgart fällt bis Jahresende aus.",
+    "text": "Abwehrchef Chabot fällt beim VfB Stuttgart bis Jahresende aus.",
     "quellen": [
      {
       "titel": "Rückschlag für den VfB Stuttgart - Abwehrchef Chabot fällt bis Jahresende aus - SWR",
@@ -413,12 +551,12 @@
    2
   ],
   "p": [
-   0.3131,
-   0.2323,
-   0.4545
+   0.27,
+   0.22,
+   0.51
   ],
-  "vorschau": "SV 07 Elversberg will nach dem hohen Verlust gegen Köln wieder in die Spur finden. VfB Stuttgart muss ohne Abwehrchef Chabot auskommen, der bis Jahresende verletzt ist. Trotz der Verletzung ist Stuttgart der Favorit, was durch die aktuelle Form beider Teams gestützt wird.",
+  "vorschau": "VfB Stuttgart ist trotz des Ausfalls von Chabot die favorisierte Mannschaft, während SV Elversberg mit Verletzungen und Formproblemen zu kämpfen hat. Der Gast hat die spielerische Qualität, um das Spiel zu dominieren, aber Elversberg kann mit Heimvorteil und Kampfgeist überraschen. Ein knapper Auswärtssieg ist die wahrscheinlichste Option.",
   "anbieter": "Ollama",
-  "stand": "2026-12-04T13:10+00:00"
+  "stand": "2026-12-05T10:53+00:00"
  }
 }
