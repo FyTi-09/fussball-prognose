@@ -395,8 +395,20 @@
   "infos": [
    {
     "team": "heim",
+    "art": "stimmung",
+    "text": "Der VfL Wolfsburg hinkt als Aufstiegsfavorit hinter Hertha BSC hinterher.",
+    "quellen": [
+     {
+      "titel": "2. Liga: Darum hinkt Aufstiegsfavorit VfL Wolfsburg hinter Hertha hinterher - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOOWh2ckI2YkxYN2hKdExXdlNhRFR5MzVDbzd5amppTTFsRHp2QWFTZlZJRGF5SjhLQTFsUEtVNGZxZjZva054eUM3cWFnbFNOaXRBWmFFZW5xQV9mNXREM2JoazlQdHRSVTJQUHc4dzJlcjF5Mm9tYndsTlYxUmlxSEtCYTRSVEJ0bkRYU2F2V2pEc1FzZG1WWWZSc2dFMWoybGpPNG44X2c?oc=5",
+      "quelle": "NDR.de"
+     }
+    ]
+   },
+   {
+    "team": "heim",
     "art": "verletzung",
-    "text": "Torjäger Robert Glatzel fehlt dem VfL Wolfsburg, was ein harter Ausfall ist.",
+    "text": "Torjäger Robert Glatzel fehlt dem VfL Wolfsburg im Spiel gegen Magdeburg.",
     "quellen": [
      {
       "titel": "Torjäger Robert Glatzel fehlt Wolfsburg im Topspiel gegen Magdeburg - NDR.de",
@@ -408,13 +420,8 @@
    {
     "team": "heim",
     "art": "sonstiges",
-    "text": "Wolfsburg hinkt hinter Hertha her und hat zwei weitere Ausfälle, die das Team hart treffen.",
+    "text": "Zwei weitere Ausfälle treffen den VfL Wolfsburg hart.",
     "quellen": [
-     {
-      "titel": "2. Liga: Darum hinkt Aufstiegsfavorit VfL Wolfsburg hinter Hertha hinterher - NDR.de",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOOWh2ckI2YkxYN2hKdExXdlNhRFR5MzVDbzd5amppTTFsRHp2QWFTZlZJRGF5SjhLQTFsUEtVNGZxZjZva054eUM3cWFnbFNOaXRBWmFFZW5xQV9mNXREM2JoazlQdHRSVTJQUHc4dzJlcjF5Mm9tYndsTlYxUmlxSEtCYTRSVEJ0bkRYU2F2V2pEc1FzZG1WWWZSc2dFMWoybGpPNG44X2c?oc=5",
-      "quelle": "NDR.de"
-     },
      {
       "titel": "Vorteil FCM? Gleich zwei Ausfälle treffen den VfL Wolfsburg hart - Magdeburg Blau-Weiß",
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNd1BfbkNkWk9VbzRVcEFvSTRQRlROdmJfT01yM0hIeF9ES3c4WWYyZWdwUWQxblJQNldsZjNtTVJ4ajRsTWVIdFRjUnMxdnpVeDNXSnNfZDQwelU1REc5S2dzWUVmdDVBNERJc1ZxQ010dmp6c0FDVVlmYmNXRjc2LTl0Q1l1UEpNVF9ad0tWei0xS0pmZ3RrUUFiVG1YRWpIY0hQN1Z1dUdNNUU?oc=5",
@@ -424,13 +431,13 @@
    },
    {
     "team": "gast",
-    "art": "trainer",
-    "text": "Trainer Petrik Sander spricht über den Aufstiegstraum und seine Zukunft, was auf eine hohe Motivation hindeutet.",
+    "art": "stimmung",
+    "text": "Der 1. FC Magdeburg wird vom Wolfsburger Trainer als Vorbild für viele bezeichnet.",
     "quellen": [
      {
-      "titel": "1. FC Magdeburg: Trainer Petrik Sander spricht über Aufstiegstraum und seine Zukunft - BILD",
-      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQUW1zLTdsZ1U0U3VKcFRBNTE3eUZEU19UeXlNSDhDajhYOHh4cFlqcjM3M180cnpiTzBoQlVKWXZway1PNEtyN2ZwOU01OExNdXBrX0lfcnIxSHJ5VXdYUDF1MDk0MlQtdjN4WGJ6NnAwS1VzSmgweDI0Zlo1LWpDcWZoaUZhN3laSkM4enlFVVRoZFo4Rm1wd09Ka3BRM3dtSTdCYlFDZnNmSmVEY1ZYWk8xcl81Sm9JdnhPR01pNmV1clZ0MFh2bFFkR0NlMTFjZ04tXzl3OHdsWDg?oc=5",
-      "quelle": "BILD"
+      "titel": "„Magdeburg kann für viele ein Vorbild sein“: VfL-Wolfsburg-Trainer Strobl schwärmt vom Gegner - WAZ-ONLINE.de",
+      "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQR2xlUFUzaGlBNTh6ZUFac2VBdzg4WFBaVjVqU2xzUVFjSzdsWS15OTNpdHFldGltS3hDWEMxdlNQbW44RnROU1RBTHNGQ1hnMXJpY3FfcWdyWVc2ZkZmQ0RoWmtIeEZZbk1TYWVaWGpIc2JJYkZIR1J1d0FOUmNqV2h0dWJNdjBtNEl2dmZQdjJRLTlER2ZLMnVoUGx3NFZWNDFoc0llelZaZnByd2Z6cW5YMFh4STJ1NUNPODdCNDBWbjNCQU9tdHpmWDV5UGh0M1Rhc0p6RldhWGlZUG5iMkxGaDA4bkxGTzNrT3VRNk5wNEIyNEVYatIBlAJBVV95cUxQb21BOVZmbjNXd1VFcV95QlNLNkxLNjRoaGc5b090d3VlUUhWbmRwWjFUSzZnYWlmN1lRVDhfdFpHbWoxbnQ0VnNDQjRrT2JVR3p0bkR1elBndDR4SVk0T1loR2lBVzBjT2xXUVUyd2tVOVJXVEF1a0ozTWlNS2tKMmt2VWVvWXVXb19xem5kUmNoR1daSk9kSUZpMEUzRzBkRlFKX2ZiRHI5S0dPUkh3SEMwM2NXYTZRMkYtMUVqWHppTjEtWWhuQ0JKVHVWMXhrU0VnczNQZjIxaEd3bnREbjZ5NjBXNzNOSmJWSUpvNllnTlZCRUxtdHdCS3c4OU13RFRuVlZKeWlqU21tZHVxVGc3Z0U?oc=5",
+      "quelle": "WAZ-ONLINE.de"
      }
     ]
    }
@@ -440,63 +447,48 @@
    1
   ],
   "p": [
-   0.45,
-   0.3,
+   0.4,
+   0.35,
    0.25
   ],
-  "vorschau": "Wolfsburg muss ohne seinen Torjäger Glatzel auskommen und hat weitere Ausfälle, was die Offensivstärke schwächt. Magdeburg ist motiviert und könnte durch die Abwesenheit der Wolfsburger Stützen profitieren.",
+  "vorschau": "Der VfL Wolfsburg muss ohne seinen Torjäger Glatzel und mit weiteren Ausfällen antreten, was die Offensivkraft einschränkt. Der 1. FC Magdeburg reist als stabiler Gegner an, der vom Wolfsburger Trainer hoch gelobt wird. Angesichts der personellen Schwäche des Hausherren ist ein enges Spiel mit Remis-Tendenz wahrscheinlich.",
   "anbieter": "Ollama",
-  "stand": "2026-12-05T10:56+00:00"
+  "stand": "2026-12-06T09:30+00:00"
  },
  "83729": {
   "infos": [
    {
     "team": "heim",
     "art": "stimmung",
-    "text": "St. Pauli verlor zuletzt auswärts in Dresden und der Trainer Rapp ist frustriert, was auf eine schlechte Auswärtsform hindeutet.",
+    "text": "Es kam zu einer emotionalen Auseinandersetzung, bei der Eric Smith Trainer Marcel Rapp anbrüllte.",
     "quellen": [
      {
       "titel": "FC St. Pauli: Eric Smith brüllt Trainer Marcel Rapp an – Frust entlädt sich - Hamburger Abendblatt",
       "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNWmZZZzE5Nm1qcHM1Mm9mbU84SXhCdHJ2VG5Eam01a2pGcTBzZ19mMmFmVWEzRlpoTW5tNWxvZ0RfWjFzZWN4dFZyQ2o2UHBtdnJmYXVQZGcwekhfRFJiNUowSzctUTU5UmRqem9hTUhqbVlfNmZfYXV2LTNndUJEY2dCanRPOGN2OW1BNnNlM0k2aDJPeWdYbVQxOUZ1SmpVdXk4Szh5cHNLTDBoRE5wcVpNellyM2xqaVFNald5VDhHR3dxQk5TaVFFOWU3dUIxdzJNU2ZqYlU?oc=5",
       "quelle": "Hamburger Abendblatt"
-     },
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "sonstiges",
+    "text": "Trainer Marcel Rapp steht vor einer heiklen personellen Entscheidung auf der linken Seite.",
+    "quellen": [
      {
-      "titel": "\"Grausam\": St. Pauli gibt Auswärtsdreier in Dresden spät aus der Hand - NDR.de",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeGVhMFhTNUctR0ZYOFBkQ0dsVGNyaFNvdS1qMVdyZWtyVC1CR0sxM2pxaGpDQXRXdXdwOFlVQ3Ytdlp1SzFfM1BxLVNpeWs0LXEwUGljSTJ2OXQzZmZBVkh3VmctWmJtdkxuNWxmZGFBd2hsNW9jN1YtdVRWZ3hSb1pDemhrSUR0MjhJT0czUTkxWV91cHhHZzRmU3RMTjVwSlR6Vm94WjBwa1duLVJXQk9yMzQ0eDlP?oc=5",
-      "quelle": "NDR.de"
-     },
-     {
-      "titel": "Nach Last-Minute-Niederlage: St. Paulis Trainer Rapp - \"Fußball ist manchmal grausam\" - sportschau.de",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQR0RoZkVLVng2c0V6dXJLWHhjaWxqV1UwTG5rbks1TmloQUNBXzQxeDlPMVctZXYyVE50Mk5YWWdfR0Zrc0tjYlhoSl96NnVQRDFWeW1OalpJM21GU0RGaEYzUGpubXRTaENUX1lZdnMtX09aV21DYU53Qld4VWNWM3BRZVV5YTVZRDM2Wl9EMThNcE5nWmxRQTVEUFViT19uYVkwLXM0bTkzX2lNQmVmM25XOXZTZTd1cWpLUC14R1ptcmpkMzNuQlQzVVluWmQ0cnNrcA?oc=5",
-      "quelle": "sportschau.de"
-     },
-     {
-      "titel": "Dynamo Dresden vs. FC St. Pauli 2:1 – …und auswärts grüßt das Unnötier - MillernTon",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYjdmMHY4cGpCdTgxMEZfb0IzZ2tFSTdqT3UtWElIS2U0ZHN3a19oRk5Cal9OckNkNjUyclZhMTF3SjE4RWtzWUpickYzMkJJVmo4Slg2MkV5V0E1NVdHLVFCQ0VheXRIWUVzVGYwa0FadGQ1WTEwd3pBTWhNbVc3ZTVPckh0akpNNTF2NUhkekUxZDRjMlUyUVRNSGo4UnBmazc0Yg?oc=5",
-      "quelle": "MillernTon"
+      "titel": "St. Pauli: Rapp vor heikler Entscheidung auf links - MOPO",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNRHpPNEVpOGNlNldDYWFuSlk5ZFFKUUxJRmxIdVlZNEFpbW5WOE9CVzJSaG9LLV9aRmhRdHhuM0swdEJoS0dtZ1g3Yk93YjlnZ2h2X3lFZ1BEREZZOGRuOGN2UDFtdGNxS3IydjFLYUJfTDlxZTB3VFptX2tsc0ZpQjlJQWFIdllwZWhpSXF3TENaTm9tekFoUXk1TnZJWWFkMU1iWjRiNXJ6SG5OMDdGWkptMG9QcHZXY0lXUk4xaXBoY2Zy?oc=5",
+      "quelle": "MOPO"
      }
     ]
    },
    {
     "team": "gast",
     "art": "verletzung",
-    "text": "Breunig trifft es am härtesten, was auf eine Verletzung oder Sperre hindeutet.",
+    "text": "Der 1. FC Heidenheim reist mit Personalsorgen an, wobei Breunig am härtesten getroffen ist.",
     "quellen": [
      {
       "titel": "Heidenheimer Sorgen: Breunig trifft's am härtesten - Heidenheimer Zeitung",
       "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQZVR3RVFUMHA0VURFN05zWFB5dThtWC1aTjNSemxES1FfV3E1UzJXOThuLUJuenhORUZDRVR0WEl5TjlmQVNmbEhrX2lkZGpBWEZraTRPcUpDRHcxM1F4NExjSXR3bWVxSU9hLThmVF81NWVlN1ZrUE1iOXRZOUxrNlhR?oc=5",
-      "quelle": "Heidenheimer Zeitung"
-     }
-    ]
-   },
-   {
-    "team": "gast",
-    "art": "trainer",
-    "text": "Trainer Frank Schmidt mischt die Karten neu, was auf taktische Änderungen hindeutet.",
-    "quellen": [
-     {
-      "titel": "Beim 1. FC Heidenheim ist kein Platz sicher: Wie Frank Schmidt die Karten neu mischt - Heidenheimer Zeitung",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUklfQUhHVlcyN3hwWE5HT3dMandZYWJ2by1pX2JSa0xNbHo4RGhCaERJMEo2YTdGTEF5TDhRbkR1UlcwaWVGTFVRcEpOZGhhNlZQWjZxaTBDRzJIdWF2OEdwdFlKWUZKeHpZSXdLZm4xYXN0NVlOZGpaVHp5X2U3YU1ucF9xQ3Y1RV8xLUlyZUczdHRlVkw5TnA4ZU5qMlFjUElycVhBLTMxQVpOeHBuLVZvVk9aazFmbzdjcGxlNA?oc=5",
       "quelle": "Heidenheimer Zeitung"
      }
     ]
@@ -511,26 +503,21 @@
    0.25,
    0.3
   ],
-  "vorschau": "St. Pauli hat Probleme in der Auswärtsform, aber zu Hause ist das Team stärker. Heidenheim muss ohne Breunig auskommen, was die Defensive schwächen könnte. Der Heimvorteil dürfte für St. Pauli entscheidend sein.",
+  "vorschau": "Beim FC St. Pauli herrscht angesichts der internen Konflikte und der personellen Entscheidungen auf der linken Seite eine angespannte Stimmung. Der Gast aus Heidenheim hat mit Verletzungsproblemen zu kämpfen, was die Offensivstärke dämpfen könnte. Ein enges Spiel mit Chancen für beide Seiten, wobei der Heimvorteil bei St. Pauli entscheidend sein dürfte.",
   "anbieter": "Ollama",
-  "stand": "2026-12-05T10:56+00:00"
+  "stand": "2026-12-06T09:30+00:00"
  },
  "83732": {
   "infos": [
    {
     "team": "heim",
     "art": "stimmung",
-    "text": "Darmstadt 98 ist im DFB-Pokal erfolgreich und hat eine starke Pokal-Auswärts-Mentalität, was dem Team Selbstvertrauen gibt.",
+    "text": "Der SV Darmstadt 98 hat im DFB-Pokal Borussia Mönchengladbach besiegt und zeigt sich in guter Form.",
     "quellen": [
      {
       "titel": "DFB-Pokal: Darmstadt kegelt Mönchengladbach raus - sportschau.de",
       "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQc1lVWllIdUh5S2Rjb0NvUk00SE1ZSXEzY290NVJ5dzZwemJEUDVzOFFSUEFyMDV2VFJZY29ZdG9ldUp4S3dtVDY2VWo5R2kzY2t6RVdRdUptSGFSRDJqQnZiSlhvMWwyei11UWNBTlRjOVYxZHNyRWxlSnIzX0gtN1habUtNb1BMTnFIRy05SmN4LWU0WUZtUWlBQWxwazJ3NzBnVXJCdDcySG1NMWxEcGlxUGx4SEV2UEVyX1dnbUJrcm0yZ2tLN1IzSnhTaUNvd1ozLWF4SHhOYncyeTlhaktkOWt6cmNhdlJzR2RKTE80Qzg?oc=5",
       "quelle": "sportschau.de"
-     },
-     {
-      "titel": "Achtelfinale in Gladbach: Darmstadt 98 beschwört Pokal-Auswärts-Mentalität - hessenschau.de",
-      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPY0gzSEhjVG9CN1oyYUowNXI2SUdnUTNCVWFiX01SckpBOGdvNlFYNGFJSDg3cWYwWm8zNmxUdmhlX2RNUEh0UzJjbS1VdTdWZ2ViX2dLRHlDU0loV0ZVeUE3WEpqUUR4cnNkLTh0c2pnQWdnMGNrLUk4WnVMakRfOUMzRTRqc0l6cjNGV1RmNTJ5cUFINjhPUWEzaHhpYjIxbjU0cnJfZEFXMlhUc3o1eEJDek1wTXZWVzlVN05IY3dxWWd3Z2lYZXB0SFZVY2ZFVTBHOHRGMUtYVlRPcVU4V0t5WW5WLUdtdDlTYlczYk9Sdw?oc=5",
-      "quelle": "hessenschau.de"
      },
      {
       "titel": "Borussia scheitert im DFB-Pokal: SV Darmstadt 98 überrumpelt Bundesliga-Schlusslicht Gladbach - n-tv.de",
@@ -541,45 +528,45 @@
    },
    {
     "team": "gast",
-    "art": "verletzung",
-    "text": "Kornetka könnte für Eintracht Braunschweig zurückkehren, was eine positive Nachricht für die Gäste ist.",
+    "art": "stimmung",
+    "text": "Eintracht Braunschweig rutschte nach der Niederlage in Bochum auf den Relegationsrang ab.",
     "quellen": [
+     {
+      "titel": "Niederlage in Bochum: Braunschweig rutscht auf Relegationsrang - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNV2RnNWV0dUJrZU1CTng1akNWckhFaUhJbzI0WEZTcDQ5VU9BMzhyLVpIM1Q4R2gtVnRfY2Z1LXFvLWRVampaeU5seDA1cXJsOXZZSkhld1h1cG03dHlXOG5yY0E3UjBEOV83V0pnYnB1azFKVl9BY3g3dnJNWjBBb25oNGwwaFh4cEtRdm9tMl9rX0lzT0NOZkZISlJwUmo0Y21hRk9XVjNrRGxOdzQyTA?oc=5",
+      "quelle": "NDR.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "verletzung",
+    "text": "Es gibt gute Nachrichten aus dem Trainingslager, und der Star Kornetka könnte zurückkehren, was Hoffnung macht.",
+    "quellen": [
+     {
+      "titel": "Eintracht Braunschweig: Gute Nachrichten aus Windischgarsten - FuPa ⚽️",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRjhYSUlVQlZhSTdPZG45dFpzZ1FTbktLSDdtZHpSdm4yTHpNeW5Nd0RvTkhHQTN6WmZnRFFqLTZaeDA1cHJyV2l4UUlVMDdNOC1sSWhGYVYwMDlURkhydFA2XzRlSzMwcmpTaDlwcURONVlPRkhiV05qTnJqUlZPbEpRVThGTnZhTVpGRUNyOXFIN2JpX01QNw?oc=5",
+      "quelle": "FuPa ⚽️"
+     },
      {
       "titel": "BTSV-Star vor langersehnter Rückkehr? Kornetka sorgt für Hoffnung bei Eintracht Braunschweig - News38",
       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRWhYc3hzOTM4VHdwOWpTM3d4V05kT2JrVzBqNnZBNE12ZVRVcUE5bmJMc1NacmF3alVUMXVDRjBwTmJqYldBNDJjbGVBU2F2RzdqWnUtMEFkeVBaVGlzZXNseFpZYUhOVVBxbnRtY3JWR1pzSTRsVV9xT2UzdnhuMmZRU0ZiSGlQTjA0dmVhODhSbGpnUXRGcXJmQ1lOS1pGVVFBNHRZTno4SGtsSEs2UlI1WDFyZlV3dk9sdWh6NA?oc=5",
       "quelle": "News38"
      }
     ]
-   },
-   {
-    "team": "gast",
-    "art": "stimmung",
-    "text": "Braunschweig ist im Niedersachsen-Derby gegen Wolfsburg gefordert, was auf eine hohe Motivation hindeutet.",
-    "quellen": [
-     {
-      "titel": "Eintracht Braunschweig empfängt VfL Wolfsburg zum \"kleinen\" Derby - NDR.de",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUjF0TU1hblVXd19HRnFTZWpoZHA5Uk5PVXh5X1VmdjZwYjYwMWlQREFtUk53eVNXeW1rTFlCeTVkUGZpeUZ1MnpTdURra1BqQ09UeUsyYmxWX0hZMTV5dk1sclpRWm9famJPbFZ4b19PRHFNTTNxRWNoeEthMFdfem5FMkxGNkprODdncS0yTzZ0b0lDc0JVM3hUSDVpY0pDXzFJVUNMMzB3Uk0?oc=5",
-      "quelle": "NDR.de"
-     },
-     {
-      "titel": "Niedersachsen-Derby: Einstiger Top-Favorit ist bei Traditionsklub gefordert - Frankfurter Rundschau",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQbmJZbHFfaXhQbEJRejliNVlNZi16MjJ5NjM2UnZMRjU3OU5mSEdCWW9jTTFMbXZUcUN4ZEFqQ3YzbGY5cDJJbmdFYUNPd2otOWlsTW5GX3Nsc3dJTGVBVTBnQzVEbmZwcGNSWUsxSnBBcTYwLW0tQ2VJNHRXcmhONTJPSmtfTS0wSWpQTmRTNHJjd1VlT0VHNzVpMW5lcV9TZTNkZkNUOTZ5QTlfc3JpYWpUcmRZNTlCQmNVOF9VaS1KanZweGEwdjUwcUstUUMtbkhKa3M3NTlXVzJYR1RUcA?oc=5",
-      "quelle": "Frankfurter Rundschau"
-     }
-    ]
    }
   ],
   "tipp": [
-   1,
-   0
+   2,
+   1
   ],
   "p": [
-   0.4,
+   0.45,
    0.25,
-   0.35
+   0.3
   ],
-  "vorschau": "Darmstadt 98 profitiert von der Heimstärke und dem Selbstvertrauen aus dem Pokalerfolg. Braunschweig ist motiviert, aber die Formkurve spricht für die Lilien.",
+  "vorschau": "Darmstadt 98 kommt mit einem Selbstvertrauensschub aus dem DFB-Pokal-Sieg über Gladbach in die Partie. Braunschweig steht unter Druck, da der Verein auf dem Relegationsrang steht, profitiert aber von der möglichen Rückkehr von Kornetka. Das Heimteam dürfte durch die aktuelle Form den Vorteil haben, während Braunschweig um jeden Punkt kämpfen wird.",
   "anbieter": "Ollama",
-  "stand": "2026-12-05T10:56+00:00"
+  "stand": "2026-12-06T09:30+00:00"
  }
 }
