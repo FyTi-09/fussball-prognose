@@ -1,0 +1,71 @@
+{
+ "83269": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "verletzung",
+    "text": "Der HSV kämpft mit einer Verletzungs-Misere.",
+    "quellen": [
+     {
+      "titel": "HSV: Verletzungs-Misere! Hamburger entwickelt Daten-Plattform - Sport Bild",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOVTNZd2JVTk9UMTVubjFDVEJscklwd2lwY2FiLThNdklnM0dmSWZ6ekoxQVgwemFiTFE0MkZodHh5ZVpST29ndXBuci1UUm1uMTdlS284ak5kYmhDVF9ZOUhib3JQZ3lNd2hPN1ZVWlVsS0JDaTFJRHNNU0lOd2gzMExDQWQyVjVrazFsTkRXcFhRQjAzYVIybTl6bnU2RXVrR0dsSExfQlRfVWV0NlFFYnZtZHNYRHZfWVFvWDBCWkl6WUU5SmZuXzZoZDQ?oc=5",
+      "quelle": "Sport Bild"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "sonstiges",
+    "text": "Mario Vuskovic ist wohl fit für das Spiel.",
+    "quellen": [
+     {
+      "titel": "HSV bei Union Berlin: Mario Vuskovic wohl fit - Trainer Merlin Polzin kränkelt - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTEE3XzAwZ3IxQmdic0VWajg5YWtwMFJCUGZqb2d5NnVObU4tb3lpcllZRUZTeFRkMjZKSGRWR1psWHZ6ZTlsODZKZDZqb0VoUnJJUmZsY3RkWHoxeXp0SFE2SFlaUHBmXzVZd2t1NGVrR1FDMks1dU5VSnhZeTRyNTJQdVRUeDRWcnlzWnlIMnVWMUNuMHNUS0xnNm4xbGRhYkhKVDZ3WWNsQndaQXhmbA?oc=5",
+      "quelle": "NDR.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "trainer",
+    "text": "FC Schalke 04 ist offenbar auf ein Trainer-Beben vorbereitet und wappnet sich für das mögliche Aus von Miron Muslic.",
+    "quellen": [
+     {
+      "titel": "FC Schalke 04 offenbar auf Trainer-Beben vorbereitet - sport.de",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcDkydVBYYnp4bGZvT3hCZDljaTJKTWtYMEdzUnlkYk5McnlhNG11ZkJEaEN6SElsRzdrT1RYT0owWTlaSjh2Rm1LT3cyVnVsQjI4YWxHbDVaUDZBNy0xV29wcFhCNGRDdmREcFJFcHhhQlktRWRGSElZcFNoNnhEeUpHZ2NuSUxMV19RQ0ZfT2x3Vk1K?oc=5",
+      "quelle": "sport.de"
+     },
+     {
+      "titel": "Zittern um den Job: Schalke wappnet sich offenbar schon für das Muslic-Aus - Express",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRDFUSmpqNldoRGFjX2VWMGZGbVVRWUotYUZxX251SllXR05yQlFTV3JfRUpLQnFUcnBpT1pBelZSNGYtelh5NGlBQTFuNjNYVTNKZ3lDSC1CcTI2RGFUaHBCQkFZLUZMd0F0eHRhcVZEM1ZQMnNNdnZvbXlISFJiLW9FcmFERlZjVU1lT3pvTXJBTldwMGNrNThNak43eUV2MENOZll1Q1FzdjRlOFZBVg?oc=5",
+      "quelle": "Express"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "verletzung",
+    "text": "Ein Leistungsträger fällt aus und verpasst das Spiel.",
+    "quellen": [
+     {
+      "titel": "Ausfall bei Schalke: Leistungsträger verpasst Revierderby - fussballdaten.de",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTFl4UFJ0aTIza3dXcmFtSm1pUEh6S0V1bGcyUU9ZOGNTTl9yUkcwVGl3WDNtZXZrQktSb0dNaVl1T1BlaUdGUl9aQ0dQVGpRb3lNU050eDFqMU94UHRiSldROEtQcUU1eUNILVZzSndwVWJYQTRLWlRSQUVNUnFaX2NYM29LOUMxRnVpS2N6REwwUQ?oc=5",
+      "quelle": "fussballdaten.de"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   0
+  ],
+  "p": [
+   0.5,
+   0.27,
+   0.23
+  ],
+  "vorschau": "Hamburger SV muss mit einer angespannten Verletzungssituation in die Partie, während Mario Vuskovic voraussichtlich zur Verfügung steht. Bei FC Schalke 04 herrscht Unruhe um den Trainerposten, da das Team offenbar für einen möglichen Wechsel vorbereitet ist. Zudem muss der Gast auf einen wichtigen Leistungsträger verzichten.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-07T20:01+00:00"
+ }
+}
