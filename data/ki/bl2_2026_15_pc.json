@@ -1,0 +1,92 @@
+{
+ "83747": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Trainer Oliver Kirch ist nach dem letzten Spiel angefressen und spricht von einem entscheidenden Nachteil, warnt aber gleichzeitig vor der Qualität des Gegners.",
+    "quellen": [
+     {
+      "titel": "Arminia-Trainer Kirch angefressen: „Wir hatten einen entscheidenden Nachteil\" - Westfalen-Blatt",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNYmNhNHF2U0p1SERBMGhvVWgxZWV5TkpmWUhxUkJETFk3eHRZUG5SekZQWEdYMGVvY3NaMW5LSlEtS1luYkVDTXV4ZXVfMVI3NHlNLU1tX092RFFrNmZtWnZpTEpfWXBQc3J4WFNndnJBR2llNXJUc0twT1l6T18zSllJRDY3d0hIM3lfVURvd1ZTakZ3Vi1xa0MwUXlMd2dDcHoyVktlcmxVSWdtSS0ybEZzRFVoc1MzSHFsWXI4NldjRS1Od0Y1dTVYX2phX2t6?oc=5",
+      "quelle": "Westfalen-Blatt"
+     },
+     {
+      "titel": "Arminia-Trainer Kirch warnt vor Dresden: „Gehören fußballerisch zu den Besten“ - Neue Westfälische",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQZGZsU3FwUEFDSjg4azZLRnpTMjZyMXFEa1VqbjIydm0xc2NlTWhnaVY4TzFVN1FOR3hfbFRQU2szd0c1ZWpVNS1takl2WXM4aEUzSENXYnBpYVN4Y0h6UGNVSUdPX3YwR2tzMzNOUHNlaG5jTWJCc2VtTkw1M2J6Rzh1NnFHTE5qSzBRNFlOdzBubFJ5UmtKdTVMbFdiUjFfcUNzSXY0Sm1Nb3BpTnA1UXNaYnBPRjhCdEJ4NGNzQnpDRmVsZDByVkh4aFJnVFhsQWt4RUcyNU5CQkRoZXRR?oc=5",
+      "quelle": "Neue Westfälische"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "sonstiges",
+    "text": "Das Sturmzentrum von Arminia Bielefeld zeigt zwei Gesichter, was auf Unbeständigkeit in der Offensive hindeutet.",
+    "quellen": [
+     {
+      "titel": "Ein Arminia-Sturmzentrum mit zwei Gesichtern - Westfalen-Blatt",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOXB5Z2RxNUx5MnRpZ0FBbm14Z1hyMkFGUEZKZU5fNktISGlJR1dVaXdzcVhFWkJUVGVZZDkxeXlWM1l0Ym1FdDNRbG9Ra250MVdvTUV6QTZSYVlQMDdyRGRMdjgzY3podUpiVjBDc1l5NHhhSzgwbUkwQS14dWlmRW5PX2NSRDJnazNuWDRzRXREOVNiZ3ZiMHQ5ZnJMWU5zcVpDRGFCT2o?oc=5",
+      "quelle": "Westfalen-Blatt"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   0
+  ],
+  "p": [
+   0.4545,
+   0.2727,
+   0.2727
+  ],
+  "vorschau": "Arminia Bielefeld steht unter Druck, da Trainer Oliver Kirch mit der aktuellen Situation unzufrieden ist und auf einen entscheidenden Nachteil im letzten Spiel verweist. Das Sturmzentrum der Ostwestfalen zeigt dabei eine inkonsistente Leistung. Das Modell sieht den Heimvorteil als entscheidend für einen knappen Sieg.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-07T18:01+00:00"
+ },
+ "83748": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Magdeburg hat im Topspiel gegen Wolfsburg gewonnen und befindet sich in guter Form, während es in der Region eine Debatte über die Qualität des 'Ostfußballs' gibt.",
+    "quellen": [
+     {
+      "titel": "2. Bundesliga: Magdeburg bezwingt Wolfsburg im Topspiel - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWmxOd2ZBZVdYWGpGQURfOE1rSlcwWUJkajdIZTV4LUV6R3RZMnFMdHZLeEdXTkZyM3V0cmZDZXN0ZmlkTjF0bzhubnA5WlY2cWhneVdETnZvSENIMkR2eXRFcktkNHNMYzN2MTNxWHAxWS1TdC1NUFVWYk53YTZTX2xaVUNTTXlZem5J?oc=5",
+      "quelle": "Kicker"
+     },
+     {
+      "titel": "Sander sieht Ostfußball-Krise: \"... aber für die Qualität spricht das nicht\" - Magdeburg Blau-Weiß",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNVFpheTFiUE85b3Nkd3JpdjJEYjdPY3JxTDItWGJaNDQtYzdYSGdhTDgwRFhtbmdPOUZFT0ctSWthWjNUNHlBb2dvc0s4SExwYVB6T0NUQTJUQWFaOUhkM04tYnFEUUJNZjRHbWF0OV85Q3JQbm1jeWhvdDQwR0NXYWdIZG54V2xDOGdEZlZKTThPVGduUTJHcw?oc=5",
+      "quelle": "Magdeburg Blau-Weiß"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Der 1. FC Nürnberg hat die dritte Niederlage in Serie kassiert und liegt nun hinter dem 1. FC Kaiserslautern, was auf eine schwierige Phase hindeutet.",
+    "quellen": [
+     {
+      "titel": "2. Liga: 1. FC Nürnberg kassiert dritte Niederlage in Serie – FCK zieht vorbei - FAZ",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQcHBkSkJHOWFqVjF1LWM4cElpREVvbHJnZ2lEbWgzbE9RR19ReGxyM0tiV2pjM0dTNkhpcU1Wa2RZMUtWcFBubWhpN28wMmJld1Roa0VGWEhKa1JVNnYtcWNuUlJrSmgyc3NfX1dzZ1E4ZXpCeHg2eHc0MHNUYU9UVzNBWlBsaTVYTUpvZXZvY2ctTWFSbW84RkJOM0RJa19idmptdmtsdnZPUF9DdXgzNENqRjFkMElJVElNSlJ0NGp4dDY2bE1kRkd3Q3VoRHVpYjdhNEtlUG1md3pwQjRoR1pR?oc=5",
+      "quelle": "FAZ"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   2,
+   1
+  ],
+  "p": [
+   0.55,
+   0.21,
+   0.24
+  ],
+  "vorschau": "Der 1. FC Magdeburg kommt mit einem Sieg im Topspiel gegen Wolfsburg in die Partie und zeigt sich stabil. Der 1. FC Nürnberg hingegen steckt in einer Negativserie mit drei Niederlagen in Folge. Die Formkurven sprechen klar für den Gastgeber, der laut Modell favorisiert ist.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-07T18:01+00:00"
+ }
+}
