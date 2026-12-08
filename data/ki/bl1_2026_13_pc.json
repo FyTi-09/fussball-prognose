@@ -252,5 +252,55 @@
   "vorschau": "SC Paderborn 07 muss ohne wichtigen Mittelfeldspieler Curda auskommen, was die offensive Kreativität einschränkt. SV 07 Elversberg kommt mit großem Selbstvertrauen aus dem spektakulären Sieg gegen Stuttgart und zeigt eine starke Offensivleistung. Trotz des Heimvorteils von Paderborn spricht die aktuelle Form und die individuelle Qualität für einen Auswärtssieg von Elversberg.",
   "anbieter": "Ollama",
   "stand": "2026-12-08T17:11+00:00"
+ },
+ "83268": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "trainer",
+    "text": "Trainer Eugen Polanski steht vor dem Rauswurf, da der Verein in der Krise steckt.",
+    "quellen": [
+     {
+      "titel": "Fußball: Borussia Gladbach in der Krise – Trainer Eugen Polanski steht vor dem Rauswurf - WELT",
+      "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOSGZUcUJwT3J2UWV4eW43aXI5a2cyZ3NwMU40alpXWm1ra0t4M0ZGTlZWQk4xNXpWamZHTmc0Y2REZTVRQXpCOTdLNmNPY3FmMi1jUG9PMUJsd2NIXy0ydXBOMXo4RU1SRndiOVdjbFI1ZktoLVBaWjlXYmN1ZHJkZjlxN0ZicXFnSnh3UEJYV283ZGdIVnNmSkxYYjlFcnZBekUycmU3NW9RUVIzc2FnNGRxdGpRbENwLWtpRXFvMnlRTmxRX1k3cnNxU2I0Q2k2UHo0UUxaMUdlb1dXX1VBdnA0cTlrR1dLUVZybndOYWN4NnI3RzFCUC1pczJRSjdOMnBEMlV4cWoxWDNEaFNPLWNKOHlIbWwwY2M2c1pyMA?oc=5",
+      "quelle": "WELT"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "verletzung",
+    "text": "Kapitän Robin Koch verpasst das Spiel verletzt und musste zuvor bereits frühzeitig vom Platz.",
+    "quellen": [
+     {
+      "titel": "Eintracht Frankfurt: Kapitän Robin Koch verpasst Jahresabschluss verletzt - hessenschau.de",
+      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNWW1mMTdLOXotdVhmaU9ZYm9zLXoyS2J4QnRJX1RZR25ONUQ0N19FT2FZZXFZVTFTUzdUSDRVOE51T2F2UUIwTzdWVTgwNWgxTklIUmxWdEluT2M5UG5RZmJHc1poM0JBZHhwWWttdUVrb01HcTRjcnd6Nmp5TWFCOVlyd3VWWXhZRG1NbTFFVmN1eldwaUNLY29hRC13aDhTUWtFaDg4dHFlYnFJZFhNLXJMYnhvRlVsWTNmdFBJeGtUcUppNVh5NEFjSzZfeFZ2WEs1X0lETFVnczNsamJRZTlaZnhuNlVVQnk4c0JnZGtGQQ?oc=5",
+      "quelle": "hessenschau.de"
+     },
+     {
+      "titel": "Bitterer Verletzungsrückschlag für Eintracht Frankfurt: Formstarker Kapitän muss frühzeitig vom Platz - Frankfurter Rundschau",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ25tcGlSeWRmYVY0aEZBSzMzRHJqX3lYR09GYnJmQ0xqeFROcDdlbjB0N1dqdFdkNVdvWEc4eHhKX2haVEJBXzBwS3dVU3h2eEdRRW5yRGNHRExXTGNtNVllM1FMYU4xUXZCdEhwVlhldVJlVGNRR3JUVWR6NXBiNXRRNlplWEtvbDA0anN2VXNrSVN4S1ljejRwVWRheXVrUkJEb2tIa1pBbWI3T2VYUHlB?oc=5",
+      "quelle": "Frankfurter Rundschau"
+     },
+     {
+      "titel": "Robin Koch verletzt: Hütter enthüllt Leidensgeschichte des Eintracht-Kapitäns - Sky.de",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNMzZ0cklSS0s3Sy1aaGZyc0FCRk9qemowU0FVTC1nWlNrU0cyenNoLVc4MUlnRllFRW11OW56RkRPUEUtYXlYdjJYMHlmZUhvV2txRlRVN1FmTVJpZjFFVzJZT2hEaEdpbDZ5a2xSOENfZkx1Y1dCeHJYRUtJOFA4VVhOdHBEUFZqUWs4NUdySlJKWVYwd1RkQ000UXR3MWk1WTYyN1F3dE9hQlZBaUNvZ3RhX21GSFNlNWl4T2VRNE5oYXlfSk9uZnRwQ3A?oc=5",
+      "quelle": "Sky.de"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   1
+  ],
+  "p": [
+   0.35,
+   0.3,
+   0.35
+  ],
+  "vorschau": "Borussia Mönchengladbach steht unter Druck, da Trainer Eugen Polanski vor dem Rauswurf steht. Bei Eintracht Frankfurt fehlt Kapitän Robin Koch aufgrund einer Verletzung. Das Modell sieht eine ausgeglichene Partie, wobei die personellen Schwächen des Gastes und die interne Krise des Heimteams für Unsicherheit sorgen.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T18:01+00:00"
  }
 }
