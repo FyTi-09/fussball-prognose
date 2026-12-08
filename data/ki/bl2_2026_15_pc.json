@@ -228,5 +228,74 @@
   "vorschau": "Eintracht Braunschweig muss nach der Niederlage gegen Darmstadt punkten, um nicht weiter abzurutschen. Der Karlsruher SC steht unter Zugzwang, hat aber mit der Jobgarantie für Trainer Senft Stabilität. Das Modell erwartet einen knappen Heimsieg für Braunschweig.",
   "anbieter": "Ollama",
   "stand": "2026-12-08T17:13+00:00"
+ },
+ "83745": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "verletzung",
+    "text": "Dynamo Dresden sorgt sich um Abwehrchef Thomas Keller, da unklar ist, ob er wieder verletzt ist.",
+    "quellen": [
+     {
+      "titel": "Dynamo Dresden sorgt sich um Thomas Keller: Ist der Abwehrchef wieder verletzt? - Sächsische Zeitung",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNcUdocHJzWWduUFFzWklYMmdfUGNtU1dERjlvbDI1ZDRZdmhBZkFCY2YxYWdJVXJOU1dSNVRXZGN2d193VkxFTlBUa251V0txdTRQOFlvOWxidWlOeTlOT3dtbkVpQlJjVzhSNmIwYXVYYXBsLWdsdGxNYXc3LU9fOU5ZMm5mTW1RdEJIVHFVcm9Na001dkRCTUJoQWFPLUtEdVA1dTEwX2pMYnpxTzlQR28yWldzSExmMF9nWHRfMnNLclNRMlA0Q1o4VUxtaXNPaGdrMFlDcTdFeVpqZWczNmtEUmhzUdIBggJBVV95cUxQMVA0QUQwMjcxd044T2o5aG1rR3ctOEJoOFNoMTdwNm90eFhva1RfZVJZQ0ZESmU3TkRpSVNfQ0diN08xckdXalVGeGZja2tlNHR1b2hBV0M1Wi0wTWJYaXJpSEpmNGljcjlLTUVseF9mTEtyZGRmUnVlRldwaXNqZG5fS19wa1BaQ2ZPM2FJdklaY20tQ0VNaFA4T0xyQ01QYjM4cDlXbi1IcC1oR1J1d0NkTEhlMTFwWGJ6VDQ1V19BZ0tFbFRTSWhHMjA5QmVlM0dxNW1BbEtfT3FsanF6UFlxSHFmdUZLU1JQWFJjZHNZMHJ1UmFvZTJFMmZ1SzI4OFE?oc=5",
+      "quelle": "Sächsische Zeitung"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Das Team trennte sich zuletzt torlos von Bielefeld, was als enttäuschend bewertet wurde.",
+    "quellen": [
+     {
+      "titel": "Erstmals kein Jubel auf der Alm: Bielefeld trennt sich auch von Dresden torlos - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNVTY3elNySmx1Szg1aEZXWnNaZHM4dWlBUmlwX0VENFYxc1hIeWFxcTNidnluZGRBTzFfdVBlUjRjNWotT3VZUHVzWUNldDhzUjVFbllsTmtYMkMzNTUxWnZneUdWaW5uNjlIbjFsNHM0Zm5jZzF5b3paVkJocl9leUZyTDJvc3hv?oc=5",
+      "quelle": "Kicker"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "sonstiges",
+    "text": "Energie Cottbus hat weiterhin Personalsorgen, gibt es aber auch gute Nachrichten.",
+    "quellen": [
+     {
+      "titel": "Energie Cottbus 2. Bundesliga: Weiter Personalsorgen beim FCE - aber auch gute Nachrichten - Lausitzer Rundschau",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQckI4cjJXU2o1WFFQRTBOU0M5WU1ieDlFN0tOemxaQTREUTlxU0E1NU80SXZkLXV2eXRwTE5XbjRqWDNfY2k5ODZIX3haSC12cWhvWW1UOVNUOEg2M3IwMzhHTWtLVm5ZaG84RXhIMm5aZWljMnFhYUw5WGZPVHdNdTBkc29CblNiOEhHNUJjc21qZThnbnViYjFULU9zalhYT3oxT2M0ZEIxUlZab2VoeGltMjU4WkZuSExuc3M5VDFkcUxDa1dScnNfdXhuY0ZGSFJrd1JxVnc?oc=5",
+      "quelle": "Lausitzer Rundschau"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Die Situation wird als extrem anstrengend beschrieben, wobei das Team den Klassenerhalt anstrebt.",
+    "quellen": [
+     {
+      "titel": "Energie Cottbus: „Es ist extrem anstrengend“ - FuPa ⚽️",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPX3ljd3BLeUU0UnVEcE1Qd0MydzdicHdXbV85Uy1qMFdEY043UEE1UElGQTVsMGczZHV5d19wWmJ3OXEzR0pKdUxTTnVTUHdzY3lqelFkZkprLU9rNnpDYkJuV3hOVkc4dFJ1MllNREFKM0NhRmg3VTRwT29QNUFHcQ?oc=5",
+      "quelle": "FuPa ⚽️"
+     },
+     {
+      "titel": "\"Pele\" Wollitz legt sich nach Befreiungsschlag fest – \"Wir bleiben in der Liga\" - RevierSport online",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQMlJXUm5tck9YOXBhV3NWRFFSdGxKY2kzaGQ2c0lHendJZ2hVdjVnRS13YktrUFJoVzFweGJ2YThpVVZFVTZkTUxwbzFkbExtX2ZQalJKR1c0dGZHalpNMWR4R1hwOWhHX2VWbXpJWVVwTENBVkRGS2Jhc0Nrb1BUVTZYWURqLUozdDdhZUpVNzNWOGF0Y3p1OEIwUU9JS04zTVl1ZFZsSG5JSFVndDAxWWE0UFc3Xzg2QjJtTHlRY2FtUzdfM29nQWZieVVFNlQt?oc=5",
+      "quelle": "RevierSport online"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   2,
+   1
+  ],
+  "p": [
+   0.54,
+   0.23,
+   0.23
+  ],
+  "vorschau": "Dynamo Dresden reist mit dem Druck aus dem torlosen Remis gegen Bielefeld an und muss auf die Fitness von Abwehrchef Thomas Keller achten. Energie Cottbus kämpft im Abstiegskampf weiter mit Personalsorgen, bleibt aber laut Trainer Wollitz optimistisch. Das Modell sieht den Hausherren leicht im Vorteil, was durch die aktuelle Formkurve beider Teams gestützt wird.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T20:01+00:00"
  }
 }
