@@ -3,30 +3,25 @@
   "infos": [
    {
     "team": "heim",
-    "art": "stimmung",
-    "text": "Trainer Oliver Kirch ist nach dem letzten Spiel angefressen und spricht von einem entscheidenden Nachteil, warnt aber gleichzeitig vor der Qualität des Gegners.",
+    "art": "sonstiges",
+    "text": "Arminia Bielefeld spielt ohne Joel Grodowski, was als Schwächung des Teams wahrgenommen wird.",
     "quellen": [
      {
-      "titel": "Arminia-Trainer Kirch angefressen: „Wir hatten einen entscheidenden Nachteil\" - Westfalen-Blatt",
-      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNYmNhNHF2U0p1SERBMGhvVWgxZWV5TkpmWUhxUkJETFk3eHRZUG5SekZQWEdYMGVvY3NaMW5LSlEtS1luYkVDTXV4ZXVfMVI3NHlNLU1tX092RFFrNmZtWnZpTEpfWXBQc3J4WFNndnJBR2llNXJUc0twT1l6T18zSllJRDY3d0hIM3lfVURvd1ZTakZ3Vi1xa0MwUXlMd2dDcHoyVktlcmxVSWdtSS0ybEZzRFVoc1MzSHFsWXI4NldjRS1Od0Y1dTVYX2phX2t6?oc=5",
-      "quelle": "Westfalen-Blatt"
-     },
-     {
-      "titel": "Arminia-Trainer Kirch warnt vor Dresden: „Gehören fußballerisch zu den Besten“ - Neue Westfälische",
-      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQZGZsU3FwUEFDSjg4azZLRnpTMjZyMXFEa1VqbjIydm0xc2NlTWhnaVY4TzFVN1FOR3hfbFRQU2szd0c1ZWpVNS1takl2WXM4aEUzSENXYnBpYVN4Y0h6UGNVSUdPX3YwR2tzMzNOUHNlaG5jTWJCc2VtTkw1M2J6Rzh1NnFHTE5qSzBRNFlOdzBubFJ5UmtKdTVMbFdiUjFfcUNzSXY0Sm1Nb3BpTnA1UXNaYnBPRjhCdEJ4NGNzQnpDRmVsZDByVkh4aFJnVFhsQWt4RUcyNU5CQkRoZXRR?oc=5",
-      "quelle": "Neue Westfälische"
+      "titel": "Oh Jonny – wie Arminia Bielefeld sich ohne Joel Grodowski schlägt - Mindener Tageblatt",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPWGxyYXFLSGpYWmNrcS1lT1hhWlRVeFh4NTZKcVF5dVA1Vy1OeVVPb0tXaTlHcjdkd1FZSmVoSFhqb0I2cW5DOGtxSUVKc2ZOQ0pyclI5U3AtQ3VLN0lrT2NGVTNrbTRkSnM5T3pXX2lPeWVSYkYyRVBxWVoyQlRRSGp5TFFDR0MwNk9LVVN0cW1UdWhqYnJkYllrUmxTVGN4cDRGRzV4M1hfQWpxWVJERnhxblh0WjBoYU9MaQ?oc=5",
+      "quelle": "Mindener Tageblatt"
      }
     ]
    },
    {
-    "team": "heim",
-    "art": "sonstiges",
-    "text": "Das Sturmzentrum von Arminia Bielefeld zeigt zwei Gesichter, was auf Unbeständigkeit in der Offensive hindeutet.",
+    "team": "gast",
+    "art": "stimmung",
+    "text": "1. FC Kaiserslautern ist personell dezimiert, hat aber durch einen Zittersieg gegen Fürth den Anschluss an die Spitze gehalten.",
     "quellen": [
      {
-      "titel": "Ein Arminia-Sturmzentrum mit zwei Gesichtern - Westfalen-Blatt",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOXB5Z2RxNUx5MnRpZ0FBbm14Z1hyMkFGUEZKZU5fNktISGlJR1dVaXdzcVhFWkJUVGVZZDkxeXlWM1l0Ym1FdDNRbG9Ra250MVdvTUV6QTZSYVlQMDdyRGRMdjgzY3podUpiVjBDc1l5NHhhSzgwbUkwQS14dWlmRW5PX2NSRDJnazNuWDRzRXREOVNiZ3ZiMHQ5ZnJMWU5zcVpDRGFCT2o?oc=5",
-      "quelle": "Westfalen-Blatt"
+      "titel": "Dezimiertes Lautern bleibt nach Zittersieg gegen Fürth oben dran - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNemJsZmVQLTQ4RWVmZDBoMk9iNmVIVTVOWFUwMEZaWGE5YlhuOFNjZ21QRWlfVTlYN3ZHTVo5cEtMc010UDJ6NnBndXlCYjhvMDJ4WW96NHVUcWRiUU9GRl9QN2d0N1dUMUtYdTMzU3ctaGl1Qlc0SFRIV0FodllWc3o1eENOQQ?oc=5",
+      "quelle": "Kicker"
      }
     ]
    }
@@ -36,20 +31,20 @@
    0
   ],
   "p": [
-   0.4545,
-   0.2727,
-   0.2727
+   0.45,
+   0.27,
+   0.28
   ],
-  "vorschau": "Arminia Bielefeld steht unter Druck, da Trainer Oliver Kirch mit der aktuellen Situation unzufrieden ist und auf einen entscheidenden Nachteil im letzten Spiel verweist. Das Sturmzentrum der Ostwestfalen zeigt dabei eine inkonsistente Leistung. Das Modell sieht den Heimvorteil als entscheidend für einen knappen Sieg.",
+  "vorschau": "Arminia Bielefeld muss auf Joel Grodowski verzichten, was die Offensivkraft beeinträchtigen könnte. Der 1. FC Kaiserslautern reist personell geschwächt an, bleibt aber durch den Sieg gegen Fürth in der Tabelle oben dran. Das Modell sieht einen knappen Heimsieg für Bielefeld.",
   "anbieter": "Ollama",
-  "stand": "2026-12-07T18:01+00:00"
+  "stand": "2026-12-08T17:13+00:00"
  },
  "83748": {
   "infos": [
    {
     "team": "heim",
     "art": "stimmung",
-    "text": "Magdeburg hat im Topspiel gegen Wolfsburg gewonnen und befindet sich in guter Form, während es in der Region eine Debatte über die Qualität des 'Ostfußballs' gibt.",
+    "text": "1. FC Magdeburg befindet sich im Höhenflug und hat zuletzt im Topspiel gegen Wolfsburg gewonnen.",
     "quellen": [
      {
       "titel": "2. Bundesliga: Magdeburg bezwingt Wolfsburg im Topspiel - Kicker",
@@ -57,16 +52,16 @@
       "quelle": "Kicker"
      },
      {
-      "titel": "Sander sieht Ostfußball-Krise: \"... aber für die Qualität spricht das nicht\" - Magdeburg Blau-Weiß",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNVFpheTFiUE85b3Nkd3JpdjJEYjdPY3JxTDItWGJaNDQtYzdYSGdhTDgwRFhtbmdPOUZFT0ctSWthWjNUNHlBb2dvc0s4SExwYVB6T0NUQTJUQWFaOUhkM04tYnFEUUJNZjRHbWF0OV85Q3JQbm1jeWhvdDQwR0NXYWdIZG54V2xDOGdEZlZKTThPVGduUTJHcw?oc=5",
-      "quelle": "Magdeburg Blau-Weiß"
+      "titel": "Magdeburgs Höhenflug: Warum der Erfolg auch aus der zweiten Reihe kommt - MDR.de",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE81Q1FjcHZMSDJJbjBmeE1xcDZGUXQwYVV0dFNuaHItZlRBeUNlWlFNWFUzNGY4ZzVzaG9nZFkxQTJGUzl1OE9lY2FHc0RpVFpOUXJ3M3R5UXR5aU5QSVZiZkVmSW94QWNoVlpB?oc=5",
+      "quelle": "MDR.de"
      }
     ]
    },
    {
     "team": "gast",
     "art": "stimmung",
-    "text": "Der 1. FC Nürnberg hat die dritte Niederlage in Serie kassiert und liegt nun hinter dem 1. FC Kaiserslautern, was auf eine schwierige Phase hindeutet.",
+    "text": "1. FC Nürnberg hat die dritte Niederlage in Serie kassiert und steht unter Zugzwang.",
     "quellen": [
      {
       "titel": "2. Liga: 1. FC Nürnberg kassiert dritte Niederlage in Serie – FCK zieht vorbei - FAZ",
@@ -85,8 +80,153 @@
    0.21,
    0.24
   ],
-  "vorschau": "Der 1. FC Magdeburg kommt mit einem Sieg im Topspiel gegen Wolfsburg in die Partie und zeigt sich stabil. Der 1. FC Nürnberg hingegen steckt in einer Negativserie mit drei Niederlagen in Folge. Die Formkurven sprechen klar für den Gastgeber, der laut Modell favorisiert ist.",
+  "vorschau": "Der 1. FC Magdeburg kommt mit viel Selbstvertrauen aus dem Sieg gegen Wolfsburg und dem Höhenflug in der Liga. Der 1. FC Nürnberg steckt in einer Krise mit drei Niederlagen in Folge. Das Modell favorisiert einen Heimsieg für Magdeburg.",
   "anbieter": "Ollama",
-  "stand": "2026-12-07T18:01+00:00"
+  "stand": "2026-12-08T17:13+00:00"
+ },
+ "83743": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "sonstiges",
+    "text": "Hertha BSC hat ein Sturm-Problem und diskutiert über die Chance für einen Youngster.",
+    "quellen": [
+     {
+      "titel": "Hertha BSC hat ein Sturm-Problem – bekommt dieser Youngster seine Chance? - fussballdaten.de",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcWRfUHFMMUpWU2tEWGdvcElOOG9GaklwNUgwZEtpRUFzVGs0cVhqYjVWbGs1dVZkVjdyMDh3cVlPWXFrMVVnX1VTejl3MkVwRVRfY21VdVN1Nm12Tjk2ZWw3eU94YTBtWFZZeVR6LWVILUlXZEFva2ZBMElGb05FdHRGX3BxelR5dDVLQ29ybUtjaUc4a1pqSWM2M1VPQQ?oc=5",
+      "quelle": "fussballdaten.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "SV Darmstadt 98 hat im DFB-Pokal Borussia Mönchengladbach ausgeschaltet und zeigt sich in guter Form.",
+    "quellen": [
+     {
+      "titel": "DFB-Pokal: Darmstadt kegelt Mönchengladbach raus - sportschau.de",
+      "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQc1lVWllIdUh5S2Rjb0NvUk00SE1ZSXEzY290NVJ5dzZwemJEUDVzOFFSUEFyMDV2VFJZY29ZdG9ldUp4S3dtVDY2VWo5R2kzY2t6RVdRdUptSGFSRDJqQnZiSlhvMWwyei11UWNBTlRjOVYxZHNyRWxlSnIzX0gtN1habUtNb1BMTnFIRy05SmN4LWU0WUZtUWlBQWxwazJ3NzBnVXJCdDcySG1NMWxEcGlxUGx4SEV2UEVyX1dnbUJrcm0yZ2tLN1IzSnhTaUNvd1ozLWF4SHhOYncyeTlhaktkOWt6cmNhdlJzR2RKTE80Qzg?oc=5",
+      "quelle": "sportschau.de"
+     },
+     {
+      "titel": "Borussia scheitert im DFB-Pokal: SV Darmstadt 98 überrumpelt Bundesliga-Schlusslicht Gladbach - n-tv.de",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOdDlwcW96d05Gc1ZBOFR4TmZNU2FMSHhZbVhLVURnQkpyTmZKX2l1UkdMX0pULXoySnFxMERuakdVYmtVdXl1Q0dKNE9TLTdXV183MkNYY3c2RDhMenlVU28yazFNZUJSaGNPUTBkcGNmcUt1dTJvZHRnaTQyZElYZFBsUWgyMFpNQnVGdXZTSEo0dlZjNlY4R194NG1sVExwbjNtUVlNaFV0aW9MMk11RURn?oc=5",
+      "quelle": "n-tv.de"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   2,
+   0
+  ],
+  "p": [
+   0.65,
+   0.2,
+   0.15
+  ],
+  "vorschau": "Hertha BSC kämpft mit einem Sturm-Problem, was die Offensivstärke einschränken könnte. SV Darmstadt 98 ist durch den Pokalerfolg gegen Gladbach motiviert, bleibt aber der Außenseiter. Das Modell geht klar von einem Heimsieg für Hertha aus.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T17:13+00:00"
+ },
+ "83746": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Holstein Kiel hat im DFB-Pokal den 1. FC Köln besiegt und sich für das Viertelfinale qualifiziert.",
+    "quellen": [
+     {
+      "titel": "Dreierpack von de Regt: Holstein Kiel zieht ins Pokal-Viertelfinale ein - NDR.de",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNWDAzVWhoTVlzV2pEZGRtUXdzYV9sQ2hQTDM4YW9RRThGSG1kcGl5LXpFX0p2Wjc3QTVLM1JnbENhTkVKT1lrTkl1cmlSMlJhLWs1UzEyZnpxaWtjeW1YS3RvVHl0ODAtVjRmaDVZelV0aXZQd1oxOVl2R0tpRWlNSWc3UGlVOVZ0ZVJ5dWZIN0l5QWRuTEN2bEEzQVZKYVRDSXVYTVVjMUR5UTlxd25VWEdJZWJrUDRoaW1JeDl3c2J4OHlzblJITWJMdjNPSHFhTkE?oc=5",
+      "quelle": "NDR.de"
+     },
+     {
+      "titel": "DFB-Pokal: Holstein Kiel zerlegt desolaten 1. FC Köln - sportschau.de",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOMnpNMTNyS1pDSkgyVXNnZlJpSEdGSXg4bVJvanVaNldNdVRsTV9MNWN3VHlURDFKajQtWXVrMnJIUWFJWmJNY041R0RsR0NIUy1ZTWFzWmYzbFJac2Fkd2VScG1WTm1MZnRRT3hQcVBBUmhQQWJXdWpsakotdU03NVlUZU94RW1iNHh2M0ZNbVhWdGsyS0pTLXRVR0NQeERibTY2ZUtGOWZkSFRaMnhmNVhTeTJ2bFlQYzZXOXN5bWFHMVZVRlVNYVM0eWttTHUzWnJMakhkNDhGQQ?oc=5",
+      "quelle": "sportschau.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Hannover 96 hat zuletzt ein Remis gegen Hertha BSC geholt, wobei Keeper Weinkauf eine starke Leistung zeigte.",
+    "quellen": [
+     {
+      "titel": "Keeper Weinkauf versetzt Hannover in Ekstase: 96 holt Remis gegen Hertha - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMUYzUWpMSWZhLWQtTjFiYjFlU2JZQWhrUXJmM2c1VDMwZkxrME9kOVg4bC1DenF5cksxWjRYbjh5ZjhRVFcxR2xaeFk0NGd5emVsaTItMXV4dm5RdDlrb3dBN2dneEU0S2JHaUhMSTJwdEJpUG5xenp6Z1M0bmN5VWUyM2ZuQQ?oc=5",
+      "quelle": "Kicker"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   0
+  ],
+  "p": [
+   0.4242,
+   0.2727,
+   0.303
+  ],
+  "vorschau": "Holstein Kiel profitiert von der guten Stimmung nach dem Pokalerfolg gegen Köln. Hannover 96 ist durch das Remis gegen Hertha stabil, bleibt aber der Außenseiter. Das Modell sieht einen knappen Heimsieg für Kiel.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T17:13+00:00"
+ },
+ "83749": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Eintracht Braunschweig hat zuletzt gegen Darmstadt 98 verloren, was zu Kritik am Trainer führte.",
+    "quellen": [
+     {
+      "titel": "\"Bodenlos von A bis Z!\" Kohhfeldt wütet nach Braunschweig-Spiel - News38",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQX2h1dkdUcnRjbHEzLVhob01YRVFfaFZ2dUJqT3RQRFZzZnV3MlR5anhfNXVGQ0ppczRXMDJqWmljaDgzZkFjT3d1cFpxRzJ2bkl4RGFBZFFUeWdzZWQ5NUJadm5RNmxPVjlwODQ0NWV0cmVTVlRNdVZKckZlWEZvdW9EQzBPSEcwTVZvVGxSTk0xeXFvUUdNM2lmVGFJYnF0ZEhOY3V2WGdaTm0yMXRjZDY4c0hxQzRoclgwM29ZUlBsbFdDV2llUWtwcXBSdw?oc=5",
+      "quelle": "News38"
+     },
+     {
+      "titel": "Darmstadt setzt Aufholjagd fort: Lilien schlagen Braunschweig - Sky.de",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOdGdkWU5MR2RZeVV0akIyOTV1VEk5akpQcWU5ekwyZkNicUxpbkFlcGs1TXJ5YU5oRGJscHAzSDdIVVJhMUF5RVlTTzBLd012U2JFRUZ4QlJfUXM0bVNNN3B0MnNtQ3RZSnlXQV9qY1JWV3pXOG9kZzM2YTdzRVlPSw?oc=5",
+      "quelle": "Sky.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "trainer",
+    "text": "Karlsruher SC steht unter Zugzwang, Trainer Maximilian Senft hat jedoch eine Jobgarantie vom Sportgeschäftsführer erhalten.",
+    "quellen": [
+     {
+      "titel": "Karlsruher SC am Abgrund! Mögliches Endspiel für Trainer Senft steht bevor - Sky.de",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZ3ZYNWFOMXVSaGRmWHEwbEQwZzViR1pJd3ZtLUdvRW1wczh0cGxmYjU2MXgtbFBNN2ZfMHEtQ1FMMGFpNE14WGFtcEYxZTloZUFudUZCMU5yUGIwOHZ2SFcyVGk0NHZNOEtrOF9OZEhBdjFLTnBUNFdVYmNhQlQ3QjVQU0JhWVlWNGZwUmJzYm45LXV4TE5kQTFnVlJ3Y2xIYTBheG0taUhuYm4xS1lWMTlBRnR5VFVJallGQUpuRm90WW8?oc=5",
+      "quelle": "Sky.de"
+     },
+     {
+      "titel": "Jobgarantie vom Sportgeschäftsführer: Mario Eggimann: \"In Braunschweig wird Maximilian Senft an der Linie stehen\" - sportschau.de",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPaHZlSFFWWm1PeHQ3cUw5N05zbEhud1pWX1QyRW1IMjVzWExXQ1BpTFozdlYxSTY5MW5naXZVSi0zQWZDOGpmWjBpM1JUaTUxa2RzY3lDSEh5dVZ0M0JTRlI1aXlpTXdycldHNE5EaDJ0VVZieFpYenFUSm9FZ050RmV6djRqQmZrS0R3N1FVcUE0Ty01OEM3T2hRelVyWDNFejBsdW1Bbi1lbXpCeS1mYzhFemZ2bV9mNXJQMUhGOFY5UQ?oc=5",
+      "quelle": "sportschau.de"
+     },
+     {
+      "titel": "Eggimanns klare Jobgarantie für Senft - Hempel erklärt kuriosen Platzverweis für KSC-Arzt - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQb1JnRkNPc1A5SVdPd1BhMUZIbnE3TUdIT1V2d0ZFODFJTnhhOF9JMWFYWmVkOWN0SXhpVnNUSlgzTFgxMklCU3VUZG1ackRwdzBFNlF3SDZJMzNfMnBBaUVDd3Q2SjhCVDZKbXljTlBWYk9yeVVZUUVDTk5DQUNGZnRFQXg3T0pfNmNUVXkwa2tLeGk5ekJScVhIdE9aT1J0VllSc3FDUUJ2OF85R0NUYVhBdVRLLVdXbTBUV2pCZXJxZUlwSV9N?oc=5",
+      "quelle": "Kicker"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   2,
+   1
+  ],
+  "p": [
+   0.47,
+   0.25,
+   0.28
+  ],
+  "vorschau": "Eintracht Braunschweig muss nach der Niederlage gegen Darmstadt punkten, um nicht weiter abzurutschen. Der Karlsruher SC steht unter Zugzwang, hat aber mit der Jobgarantie für Trainer Senft Stabilität. Das Modell erwartet einen knappen Heimsieg für Braunschweig.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T17:13+00:00"
  }
 }

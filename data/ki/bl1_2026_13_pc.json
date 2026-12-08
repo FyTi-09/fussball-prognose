@@ -4,48 +4,36 @@
    {
     "team": "heim",
     "art": "verletzung",
-    "text": "Der HSV kämpft mit einer Verletzungs-Misere.",
+    "text": "Der HSV kämpft mit einer Verletzungs-Misere, was die personelle Situation belastet.",
     "quellen": [
      {
-      "titel": "HSV: Verletzungs-Misere! Hamburger entwickelt Daten-Plattform - Sport Bild",
+      "titel": "HSV: Verletzungs-Misere! Hamburger entwickelt Daten-Plattform | Fußball - Sport Bild",
       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOVTNZd2JVTk9UMTVubjFDVEJscklwd2lwY2FiLThNdklnM0dmSWZ6ekoxQVgwemFiTFE0MkZodHh5ZVpST29ndXBuci1UUm1uMTdlS284ak5kYmhDVF9ZOUhib3JQZ3lNd2hPN1ZVWlVsS0JDaTFJRHNNU0lOd2gzMExDQWQyVjVrazFsTkRXcFhRQjAzYVIybTl6bnU2RXVrR0dsSExfQlRfVWV0NlFFYnZtZHNYRHZfWVFvWDBCWkl6WUU5SmZuXzZoZDQ?oc=5",
       "quelle": "Sport Bild"
      }
     ]
    },
    {
-    "team": "heim",
-    "art": "sonstiges",
-    "text": "Mario Vuskovic ist wohl fit für das Spiel.",
-    "quellen": [
-     {
-      "titel": "HSV bei Union Berlin: Mario Vuskovic wohl fit - Trainer Merlin Polzin kränkelt - NDR.de",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTEE3XzAwZ3IxQmdic0VWajg5YWtwMFJCUGZqb2d5NnVObU4tb3lpcllZRUZTeFRkMjZKSGRWR1psWHZ6ZTlsODZKZDZqb0VoUnJJUmZsY3RkWHoxeXp0SFE2SFlaUHBmXzVZd2t1NGVrR1FDMks1dU5VSnhZeTRyNTJQdVRUeDRWcnlzWnlIMnVWMUNuMHNUS0xnNm4xbGRhYkhKVDZ3WWNsQndaQXhmbA?oc=5",
-      "quelle": "NDR.de"
-     }
-    ]
-   },
-   {
     "team": "gast",
     "art": "trainer",
-    "text": "FC Schalke 04 ist offenbar auf ein Trainer-Beben vorbereitet und wappnet sich für das mögliche Aus von Miron Muslic.",
+    "text": "Bei Schalke 04 herrscht Unsicherheit um Trainer Miron Muslic, da der Verein sich offenbar auf ein mögliches Trainer-Aus vorbereitet.",
     "quellen": [
-     {
-      "titel": "FC Schalke 04 offenbar auf Trainer-Beben vorbereitet - sport.de",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcDkydVBYYnp4bGZvT3hCZDljaTJKTWtYMEdzUnlkYk5McnlhNG11ZkJEaEN6SElsRzdrT1RYT0owWTlaSjh2Rm1LT3cyVnVsQjI4YWxHbDVaUDZBNy0xV29wcFhCNGRDdmREcFJFcHhhQlktRWRGSElZcFNoNnhEeUpHZ2NuSUxMV19RQ0ZfT2x3Vk1K?oc=5",
-      "quelle": "sport.de"
-     },
      {
       "titel": "Zittern um den Job: Schalke wappnet sich offenbar schon für das Muslic-Aus - Express",
       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRDFUSmpqNldoRGFjX2VWMGZGbVVRWUotYUZxX251SllXR05yQlFTV3JfRUpLQnFUcnBpT1pBelZSNGYtelh5NGlBQTFuNjNYVTNKZ3lDSC1CcTI2RGFUaHBCQkFZLUZMd0F0eHRhcVZEM1ZQMnNNdnZvbXlISFJiLW9FcmFERlZjVU1lT3pvTXJBTldwMGNrNThNak43eUV2MENOZll1Q1FzdjRlOFZBVg?oc=5",
       "quelle": "Express"
+     },
+     {
+      "titel": "FC Schalke 04 offenbar auf Trainer-Beben vorbereitet - sport.de",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcDkydVBYYnp4bGZvT3hCZDljaTJKTWtYMEdzUnlkYk5McnlhNG11ZkJEaEN6SElsRzdrT1RYT0owWTlaSjh2Rm1LT3cyVnVsQjI4YWxHbDVaUDZBNy0xV29wcFhCNGRDdmREcFJFcHhhQlktRWRGSElZcFNoNnhEeUpHZ2NuSUxMV19RQ0ZfT2x3Vk1K?oc=5",
+      "quelle": "sport.de"
      }
     ]
    },
    {
     "team": "gast",
     "art": "verletzung",
-    "text": "Ein Leistungsträger fällt aus und verpasst das Spiel.",
+    "text": "Ein Leistungsträger von Schalke 04 fällt aus und verpasst wichtige Spiele.",
     "quellen": [
      {
       "titel": "Ausfall bei Schalke: Leistungsträger verpasst Revierderby - fussballdaten.de",
@@ -64,8 +52,205 @@
    0.27,
    0.23
   ],
-  "vorschau": "Hamburger SV muss mit einer angespannten Verletzungssituation in die Partie, während Mario Vuskovic voraussichtlich zur Verfügung steht. Bei FC Schalke 04 herrscht Unruhe um den Trainerposten, da das Team offenbar für einen möglichen Wechsel vorbereitet ist. Zudem muss der Gast auf einen wichtigen Leistungsträger verzichten.",
+  "vorschau": "Der Hamburger SV profitiert von der instabilen Lage beim FC Schalke 04, wo Trainer Miron Muslic unter Druck steht und personelle Ausfälle zu verkraften sind. Die Verletzungsproblematik beim HSV könnte die Offensivkraft einschränken, was ein enges Spiel verspricht. Schalke muss auswärts punkten, um die Trainerdebatte zu beruhigen, steht aber vor großen Herausforderungen.",
   "anbieter": "Ollama",
-  "stand": "2026-12-07T20:01+00:00"
+  "stand": "2026-12-08T17:11+00:00"
+ },
+ "83264": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "sonstiges",
+    "text": "Borussia Dortmund fehlt vor dem Spiel Energie, was auf eine hohe Belastung durch internationale Aufgaben hindeutet.",
+    "quellen": [
+     {
+      "titel": "Champions League – Borussia Dortmund fehlt vor dem Duell mit Inter Mailand Energie - nd-aktuell.de",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOY0t4UHY5NC1lU2NYdWpqcmI2blRzVkdrYXI0Zm5raHJ3ME9TNWdCd1hUUEVsNFVZb0hZYWM4SERlYXRGdnZCZFM4ZlY0WmN4bFdRX21rQ0Z6cmw4TVRUcGVGUXMzb1M5Mjh2X0lyeml6d3pydTFsZWplRUoxVFFZOHlKbE1FVzdfdmJpTjdIQXJjZmkwRWZ6a0o1ZHEzSHV2TE9Zd3JncTZvdWlpSzJIbjFyOGJGa3hUMnNlTzZkS2h3Q1RLVkE?oc=5",
+      "quelle": "nd-aktuell.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "FC Augsburg befindet sich in guter Form und gewann zuletzt gegen Köln, was die Moral im Team stärkt.",
+    "quellen": [
+     {
+      "titel": "Eine Ecke leitet den nächsten Sieg ein: Augsburg schlägt Köln - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZkZXNnYtU0pjVE9jSDcwQkszb0tUMUdEaEJVUnFaTlNOV0xkOEhTS3lFaFUzem1hWE9Hclg4V1d0azRrbmtpWWhMSGZfeTFXU09RUlViRWpJR0FjcW9PV28zaXhOUTBSMXZtWkd1SDRSZjlvM2lOR0VYdlU5RXBwTjZqUVA?oc=5",
+      "quelle": "Kicker"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   2,
+   0
+  ],
+  "p": [
+   0.64,
+   0.21,
+   0.15
+  ],
+  "vorschau": "Borussia Dortmund ist als klarer Favorit in das Spiel gegangen, muss jedoch mit der Erschöpfung aus den Champions-League-Aufgaben rechnen. FC Augsburg kommt mit Selbstvertrauen aus dem Sieg gegen Köln und könnte den BVB vor Probleme stellen. Trotz der guten Form des Gastes spricht die Heimstärke und die individuelle Qualität für einen Dortmunder Sieg.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T17:11+00:00"
+ },
+ "83265": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "VfB Stuttgart steckt in einer Krise nach der deutlichen 2:5-Niederlage gegen Elversberg, was zu Kritik am Trainer und der Mannschaft führt.",
+    "quellen": [
+     {
+      "titel": "„Nicht die richtige Entscheidung“: VfB-Trainer Hoeneß übt Selbstkritik nach 2:5 - Zeitungsverlag Waiblingen",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOMFdsYXhBYzBjVU5PamFQUFkyeExCYmgwY2RNWUFqSXpQenBkU3N5WFd3aFlHcUt3ZnFadjhLR2ZfYjVGN093V0RRUFp4V01mOExLVURtZmd3WFBzWUY2QjdCdGp5aTNaM0QtRXhkaDEydmFxaTNNbmlxQm5XNE00cTBPQzdZUFBiS3FxbVBQZHpoVXVzT2QwZTFlT3V5SGo4bldGSl9LcG5qRVRCaTBzMXVOOWhwWDdfX1JVNGVKbnJ1ZjJBMmdlb18xbw?oc=5",
+      "quelle": "Zeitungsverlag Waiblingen"
+     },
+     {
+      "titel": "Vogelwild in Elversberg: VfB Stuttgart geht beim Aufsteiger baden - SWR",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdHV2Mzkzb2p0Y3FOXy1kSktYRTd2MFl0cTRWMmcxbGpBcTBrT21Yc3FXMEM4a0cwYzVwelNOcGJyTi10TDdXTWhnUjJaa2NmVVRHWUFBaEo2d2ZNVjhrU0NRbV9hNVd0c1BqaGNCRlFvSVFtUWdKY2NfRHNvUThBektvRlIydlk3?oc=5",
+      "quelle": "SWR"
+     }
+    ]
+   },
+   {
+    "team": "heim",
+    "art": "verletzung",
+    "text": "In der Abwehr von Stuttgart fehlen wichtige Spieler wie Jeff Chabot und Finn Jeltsch, was das Defensivpuzzle erschwert.",
+    "quellen": [
+     {
+      "titel": "VfB Stuttgart: Jeff Chabot verletzt, Finn Jeltsch angeschlagen: Abwehr-Puzzle beim VfB - BILD",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQRnJNRjROWUozZmJyaEdIVlBYcHJyMDhVSHlpTGxDTC1aTUdXU0h4QXZBT0s2bzN5S3ZReEszMzV5WXN1cmJJYVgtWnVqUGRFMW1uQnJ5di1Wd0o0SzZmTnF5aXE1Nm5PU3RvWnpuWmpKVjhEdG1SNDBWTTdnX1lFd1pzdXBNSjJzWDRjVFhoNGZwcElMZzRyeVFXa3Fzcm5FcXlJcGRQendoNzg1bTFDb0cxNkxrVGY1azQ0NnFrV1UtWFRTQm55bEVoNkNEMFlINFk0OHQwZWIwSzQ?oc=5",
+      "quelle": "BILD"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "trainer",
+    "text": "Union Berlin startet mit neuem Trainer Jess Thorup, der sein Debüt mit einer Niederlage gegen den HSV gab.",
+    "quellen": [
+     {
+      "titel": "1. FC Union Berlin: Trainer Jess Thorup startet mit 1:2 gegen HSV - FAZ",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOMVFjaXNsRWtpa3A1cXlGQ1ZJSmhOai1PbHZIMU4yREt0MG9adjNsUDFXeUZmR1RPOTNoRWRBTXZxa20yb3ZIeWRTVTJBa2ltel9Uall0dFRDRThFMzFSWlcxcEl3ZzBYbzlmMnZtY1NROWxUWXVFVlFIMVYzM0VMdzdlYnB2dEZTeE5Eajd5Nm1YNjZmS1VNbWg3UlZQeHdiTzNnNmFFdmQ5RUswU3NPU182M0RUSGs3VFh6WVpISUNsSXZfN2QwMnJNTllvc0lLYlFj?oc=5",
+      "quelle": "FAZ"
+     },
+     {
+      "titel": "Capaldos Lucky Punch: Union verliert trotz guter Leistung beim Thorup-Debüt - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBjOVNhOUtaZ3lqa09UNUg4M19LWHU4WURVbGtjWEVLSVc5akhRMUxLemtIMmFwRkxwNWZ2WDRpZy1jT3R2Zk9INTFxTkJBcDlGNk9lbEJ1RzZOVnYyNk84R0ZzeGlMaTVocFVqSVcyV3hTZFpZMXdTUmZZek9iZw?oc=5",
+      "quelle": "Kicker"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   2,
+   1
+  ],
+  "p": [
+   0.65,
+   0.2,
+   0.15
+  ],
+  "vorschau": "VfB Stuttgart steht unter Druck, nach der herben Pleite gegen Elversberg wieder in die Spur zu finden, und muss mit personellen Engpässen in der Abwehr klarkommen. Union Berlin ist mit neuem Trainer Jess Thorup angetreten und will sich nach dem schlechten Start in der Bundesliga stabilisieren. Trotz der Krise der Hausherufe bleibt Stuttgart aufgrund der Heimstärke Favorit, muss aber seine Defensive stabilisieren.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T17:11+00:00"
+ },
+ "83270": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "trainer",
+    "text": "Beim 1. FC Köln tobt eine Trainerdebatte, nachdem es Rufe nach dem Raus für den Trainer gab, was die Stimmung im Verein belastet.",
+    "quellen": [
+     {
+      "titel": "Kommentar: Endlich hat der 1. FC Köln wieder eine Trainerdebatte - Sport - SZ.de - SZ.de",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSldUcnNTZTB1bFlwYlFlT19GYXhJRm96TFFVdGFzSEw5TUFsbDJSMmZqWFJ5RzJxUGhHaXZRTXFVdVEyaGtDcVF6M1FMTTB6TGtUanVGbVZlZTM1SS13QjJmQU9ZeDRkcGI2VE1CclkzNFNGUHY3VjBmRUtzenlTdHdVVkV4amtQbDJ5M2kzY0JYSjBIWlpQaUEzUFZsTmtMN0JpNA?oc=5",
+      "quelle": "SZ.de"
+     },
+     {
+      "titel": "1. FC Köln: Nach Wagner-Raus-Rufen: Flammender Trainer-Appell vom Köln-Boss! - BILD",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeGNaTVVzTHhka2JROTFTWW5YQ0ZaNEgyeVY1MENNNW5LQUMyVjhGUUVuZm1ZV195TmJ1dWhQWGZORnNOS2RBQWlLU2xGMVNpeVhvQnVKT1dMTU5ncVJEU0dBYXBjVGlVckY1eGZBTjRwbElvU2JtN3NPMmVfeUh1SjR4aFppYUR2QXBuMWgxZEJobmMzalEyOGx4R3ZPTy1FOHlMVmZSZ1p4dlh4M3pySGc2NmIwZklDOVV5d1ZTZHp4dUNwUDVBbGo3cHFmLWM?oc=5",
+      "quelle": "BILD"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "sperre",
+    "text": "RB Leipzigs Gruda ist für ein Pokalspiel gesperrt, was die personelle Rotation im Kader beeinflusst.",
+    "quellen": [
+     {
+      "titel": "RB Leipzig: Gruda nach Auseinandersetzung für ein Pokalspiel gesperrt - News vom 06.12.2026 - LVZ - Leipziger Volkszeitung",
+      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPVXBoN09ySkMxRklyUDBnMFo2OVNoVi1EMGtYU1JoQ1JtUW5FSl92NEs1OUNISVc5SVNkNFdLTDdPcWY5NEg2MjlNc3NfSTdrZXRiYUZhN3VnclZjcHIydWo0alFQcjgySlowUzlNU1pSSW14ZnpTczM3a1VLZllMWWJUb0VQdDdzQVUyZzBMSlZNUTUwM0tDR2RCU0czSXVJZlNGOEdmczBIQktDUHY1S18zZ05kQktqeDFHLXB6Zm9lR0VZTUVpWFo2SWFvaVZQY1N5eHJPMlBlRU1qWVZfdEVvYmxxTTMtdFhz0gGHAkFVX3lxTFBkekpvdG1FaVd5MHhvQ3pOMFZMZ3Q2MzMyRHVNWmkxbnRBZ0lMOXVCYUdTa2dFT3RQcmJ1TG91TC1XM0xDVjZYbTBBQXJFZ1JjYkhnSHhLSUtVZmV3cVZVZm5aYnBkR21YT3FnYXJ0SWhhdXFfYm15QkNsOWdnODBhREZ3YzY2M2pzbzN0THFDb1lCakFvWjdYMXU4LWp5cFFvZnBsSDdTRjFVcUFTQ0NERjY4LWxPRXJfU09MeXFqRFBQeW1jTmVEbE13cXpibi1udVl3TVdUZFdrcmJzUjBGc2NHRTVBMDdQTU1tQU4yQWNnMmRnLXdtOFZSSDJoeWVndzRlYVk0?oc=5",
+      "quelle": "LVZ - Leipziger Volkszeitung"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   2
+  ],
+  "p": [
+   0.28,
+   0.24,
+   0.48
+  ],
+  "vorschau": "Der 1. FC Köln kämpft mit internen Unruhen und einer Trainerdebatte, was die Konzentration auf das Spiel beeinträchtigen könnte. RB Leipzig ist personell flexibel und kann auf die Sperre von Gruda in anderen Wettbewerben reagieren, bleibt aber der Favorit. Die aktuelle Form und die Stabilität von Leipzig sprechen für einen Auswärtssieg in Köln.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T17:11+00:00"
+ },
+ "83272": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "verletzung",
+    "text": "SC Paderborn 07 muss auf Leistungsträger Laurin Curda verzichten, der eine längere Verletzungspause droht.",
+    "quellen": [
+     {
+      "titel": "Curda fällt aus - SC Paderborn 07",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5tNkxweWtuNTJxRzQxeXlFbExHQW1tcFZxSmJMR0NjQVVIQXRyb1l4Tnl5bWg0SVMxNmNZNktnTkJxNHhkM3FkRmpjVEZ0WXZOaFlzcXJMNWtXUlNLVzhVdVdPMA?oc=5",
+      "quelle": "SC Paderborn 07"
+     },
+     {
+      "titel": "SC Paderborn 07: Laurin Curda droht längere Verletzungspause - Westfalen-Blatt",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZWtqQ2ZsajlOcnU0TjhvWHZERjUyYWRLRW80REVtWjhFWHV3QktjYWFEeEJ1TFpEck5nUkdnZUlZWjllSUZBbHViR0dLOEU4U210RlByOUM1OEh6S0ZveVpqcTNZSFRIdlcwOVNrZ2Q5YjVkU0ZwVHBKRl9lcFIzTU9GTXdjS29VQ0g3OWtlNUVXUFFZeGZYaWlWRDc0djFuMjdiaThPY0N6RjlvRXE5QzhMakxTTUc5?oc=5",
+      "quelle": "Westfalen-Blatt"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "SV 07 Elversberg befindet sich in starker Form und gewann zuletzt deutlich gegen VfB Stuttgart, was die Moral im Team hoch hält.",
+    "quellen": [
+     {
+      "titel": "Aufstellung SV 07 Elversberg - VfB Stuttgart 5:2 | 12. Spieltag, Bundesliga 2026/2027 - sport.de",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQemtPQ2F4THJwT1ZNOGZXdHN3TGN1VXBObUJNRDl6ZGhoVWpEblJ5OUhjS0pvUUQxaTFERmNQZkdMT3YwWTdBYTY1cVFpa0hQUlRad2ZsZlRzcmduaUIzQWlmTnRQSjhxMmdqcURCS1lNR3J1UnZYNVc0Uk5YU1hOVGR5eEZoaUZmbW1LTWdoUGpYeXBwLW1Fb3EyVnVvdlVuczRyN3h6M1hWZzQ?oc=5",
+      "quelle": "sport.de"
+     },
+     {
+      "titel": "Aufsteiger Elversberg lässt Stuttgart verzweifeln - WEB.DE",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQaFpYNHFjXzF1dmQtVHQxTUVvaWQyNDBlN0dMRWNRaDJfRkpTZVgycUotRzhQd0l0aG1jUmFwdHpjRjlhZXJEamRVU25XMTVjdm5pZ0ZQT2hEdDlLR1Q0Qnk5VllNU3owcG1iY0Q0MWd4cDQ3YmE3bzB3NG5jOFhXMmQxcWctaFpRT2JXcnNQNW1uV1JfNlg4M0NFY1FWb1N2TzRRUnJ1SFJyam1qYXc?oc=5",
+      "quelle": "WEB.DE"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   2
+  ],
+  "p": [
+   0.4,
+   0.25,
+   0.35
+  ],
+  "vorschau": "SC Paderborn 07 muss ohne wichtigen Mittelfeldspieler Curda auskommen, was die offensive Kreativität einschränkt. SV 07 Elversberg kommt mit großem Selbstvertrauen aus dem spektakulären Sieg gegen Stuttgart und zeigt eine starke Offensivleistung. Trotz des Heimvorteils von Paderborn spricht die aktuelle Form und die individuelle Qualität für einen Auswärtssieg von Elversberg.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T17:11+00:00"
  }
 }

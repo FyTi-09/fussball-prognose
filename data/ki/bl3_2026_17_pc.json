@@ -1,6 +1,41 @@
 {
  "84910": {
-  "infos": [],
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Viktoria Köln befindet sich in starker Form und hat zuletzt die Liga 'überrollt', unter anderem mit einem 4:1-Sieg gegen Würzburg.",
+    "quellen": [
+     {
+      "titel": "iktoria Köln überrennt auch Würzburg - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQSUFUV3dpZzE4eU03WktGZWMtRnNkbEl1Tmd1MU1SRUxWQ2VHeFVxTmgtX3JRTjZtRWRtc2dZVEo2V2FxV1JZWDk2cHl3VzZaSzJOb0JuV3drSW9UdWNsNVoteC1lOW9nT0gwQXNqeVhIX1ZVOXIxald2WEZmZWx0V2ItaXk?oc=5",
+      "quelle": "Kicker"
+     },
+     {
+      "titel": "3. Liga: Viktoria Köln überrollt die Liga – \"Nach 36 Minuten 4:0, das ist schon ein Brett\" - RevierSport online",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQUzZvWWIxbXFqaVY0YnJRVUQ1NWhrYlRqUV9EWWs5ZjlwaWJybDhUQmNNUXV5SzNiN1Zua2NEeTV1SG5oczZtWHFXdk80NGNULUlFSExwRzlVRk5JeC1tUW5keW5kRG5wTUVZdjJ6YVluM29ZQUJPVkhVSHE5bzcxTk43QlYtTEdMWFUwS0MxUFBXLXR2RV9pTmxlbXhPdEl1LXEtWmx1ZFV4Mm5aUmIzYkFuUkRuT2NVREFpQUF3?oc=5",
+      "quelle": "RevierSport online"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "trainer",
+    "text": "Trainer Jens Langeneke steht weiter im Ungewissen, während er den Aufstieg abhakt und die Realität der Situation betont.",
+    "quellen": [
+     {
+      "titel": "\"Wir sollten in der Realität leben\" - Trainer Langeneke hakt den Aufstieg ab - RevierSport online",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPU09XRjVaY2dWVWV1ZHZWMUgzY2F1dmNjdDNvdGw2b0NsdXREQWwwRGxUU3pCNkhxbW5GVWlIVGhkZ285cEJITV9tWlhyX2Y3UlU5N0NCbUd4a2VZNUNSa2xsTDF6UEZKTUpqZEJ4aE1Hd0ZiWTFmZi1CRHhBcjUtVU5XLVZ2Rjc4bVlLX1JTdnNkczNYWDBDLTFEaFBZVW9xdGVqY1B1TlYtb2hqcXhMakJnc3JMV3QxTzRZZnMyZ0R0aU5QeWdfRm8yaHNLR2lkd1JFbDJn?oc=5",
+      "quelle": "RevierSport online"
+     },
+     {
+      "titel": "Fortuna Düsseldorf: Jens Langeneke weiter im Ungewissen - BILD",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbW5lM2M0UnFDX0ZLRmZiUzE1eV9EVHVIN3FGa0JucmZWdWNsN3F1ZTJsdWRXVHpzYzF2SGJwMklGQ1J2RTM4WDY2VTZKbm1JT2lEekFRdmlyNmRRM0M3WXNOdmRlS2p2bVVhc3hBWHYxTHpjdThvM2MwcU9NbVU3SEM1bWEwQWtDc0NRdWw2c3NneEZTVTM4SkNLYzljMTJndmdPRHJheGYzV3R3UThTcUNLMi1CUQ?oc=5",
+      "quelle": "BILD"
+     }
+    ]
+   }
+  ],
   "tipp": [
    2,
    1
@@ -10,8 +45,333 @@
    0.24,
    0.22
   ],
-  "vorschau": "Viktoria Köln empfängt Fortuna Düsseldorf in einem Duell, bei dem das statistische Modell einen Heimsieg favorisiert. Da keine aktuellen Schlagzeilen zu Verletzungen oder personellen Änderungen vorliegen, bleibt die Prognose unverändert. Beide Teams werden voraussichtlich mit ihren Stammformationen antreten.",
+  "vorschau": "Viktoria Köln kommt mit großem Selbstvertrauen aus der jüngsten Siegesserie, während Fortuna Düsseldorf unter Trainerunsicherheit leidet. Das Modell sieht den Heimvorteil als entscheidenden Faktor, da die Gäste aktuell keine klare Richtung aufweisen.",
   "anbieter": "Ollama",
-  "stand": "2026-12-07T18:01+00:00"
+  "stand": "2026-12-08T17:16+00:00"
+ },
+ "84906": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Rot-Weiss Essen feiert den sechsten Sieg in Folge und zeigt eine sehr stabile Form.",
+    "quellen": [
+     {
+      "titel": "Janssen trifft gegen Ex-Klub Meppen: Essen feiert sechsten Sieg in Serie - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE45ejdhQ1phY3F1M2hkcGtfN1g0bDRmVWIyMkZhMG81NUVtYi0tN1JGVEJfVnR4Yk1SWGtiV3BhODBzeUJfUzM4a0xsdFZ2amRqTDBZc1RGekljT3g4SlMwekNreWUzX3lIUDFHWUttOGdfd3gxTUVISHVn?oc=5",
+      "quelle": "Kicker"
+     },
+     {
+      "titel": "Sechster Sieg in Folge - Rot-Weiss Essen gewinnt in Meppen - Radio Essen",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRlFjU3RzbkdzcFl6MGgtOS1SLWo4Tjg2RXM0LTJzX1JIZzdxRlNYbW1acUhjbHdBWnZxd25aRUxwNERKUDRTdmh1aUNJMXR1VVhGRHE2SElxaWVnbHY3anZJYkpUSHlucmkxdlM1dGNldHdpLVJwZjZzcjF3ZGVQVW1BZ0lNcFpqOGZNNzBWM0ZwQVQ2NHdFMTU0LXBwLUU?oc=5",
+      "quelle": "Radio Essen"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Der MSV Duisburg ist ebenfalls erfolgreich und wird als Aufstiegsanwärter gehandelt, der jedoch noch den großen Beweis schuldig ist.",
+    "quellen": [
+     {
+      "titel": "Kommentar: Dem MSV Duisburg fehlt noch der eine große Beweis - RevierSport online",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRTJlQ1VSLXZjSEVKZmtCTVdlUnpBeWRIV0U2bE44bWlLOWZzMGFxR3hTS1N6TWVpY2xuLWZNRk9aR3dGb2ZNM2ZZSGU4Y09PVHU5TEVhbEdDOG5FZ012cy1rbEFTVjdUejVWb2xVeVN6YWFUbmluNnpNQmJPeW16MmVLRE5vcHRoM2tCVE02dHdLenQwbGlpTVNoRHEwanY1cVptejNvMA?oc=5",
+      "quelle": "RevierSport online"
+     },
+     {
+      "titel": "Warum der MSV Duisburg aufsteigt in sechs Gründen - FuPa ⚽️",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQ3pVeGhYWnR6dWdLdEVTSGRJcEVnODA2cDhZLVZQQnVzckEtS3lqc28wTzl2LV93Z1dtNmZxYUlMT2VrVGVGVUJiYkE4NHpMZ3Foa1BLZm9lX2dJbWZaejcxeEdlRUlhUW9HaDEyV1d4YWNGbW1BRW1aTk80dnV1TGEyWWVwNG4xQkNsaA?oc=5",
+      "quelle": "FuPa ⚽️"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   2,
+   1
+  ],
+  "p": [
+   0.42,
+   0.25,
+   0.33
+  ],
+  "vorschau": "Beide Teams kommen mit positiven Serien in das Derby, wobei Essen mit sechs Siegen in Folge den längeren Atem hat. Das Modell favorisiert den Heimsieg leicht, was angesichts der aktuellen Formkurven beider Mannschaften plausibel erscheint.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T17:16+00:00"
+ },
+ "84908": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Der SV Wehen Wiesbaden verliert laut Berichten seinen Flow und hatte zuletzt Schwierigkeiten, konstant zu punkten.",
+    "quellen": [
+     {
+      "titel": "Der SV Wehen Wiesbaden verliert seinen Flow - hessenschau.de",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNaDRwUzlFZ3lfb3dSdmFUQV9MZ2twaFpWdElNeVl2NWVucnlCaXhUaUtBYzF4dnpVaHlDblhnSE41WXBYamkxRDJEWXA4RC1xZDllNTQyZlVjUnlMdEhnbC0zSkFWTXhJaFpwcUkzdUdLQ1NZLUswRlNfZEVfcUl5VjR6NUVuUXpTUWhFYkUwZW15b1FSZTFPREZLV3FzWkVtb1dCVDl5bHNKVVgwaDMzVDhpcEFlT0UyeHJkeEJzTnBHb3ZkeU5IV0xn?oc=5",
+      "quelle": "hessenschau.de"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "VfB Stuttgart II kassierte zuletzt eine deutliche 0:4-Niederlage gegen Großaspach und 'stolpert' in der Liga.",
+    "quellen": [
+     {
+      "titel": "Aufstellung VfB Stuttgart II - SG Sonnenhof Großaspach 0:4 | 16. Spieltag, 3. Liga 2026/2027 - sport.de",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNaHc4VHkzTC01cFJKSmdmRGg1bW1yS3FLRWRyS0dEYWszRW10akxXNUs0cHpQSWt0NV9nQW95WUpEQmtWQjFoZENIRnByWXVlQ0k5Y21TVm5lOFZFSk5FU0NQV29VWmh6M3ZPenNoOGJvVldCb0VjWk1UNXBXbWpjLVhMUHBqTTRoVDB3QnFESVY1RjBJRENJVEo5OEMyQkFLUnpJWWRueU15RTZjdzRpUzM3ME8?oc=5",
+      "quelle": "sport.de"
+     },
+     {
+      "titel": "VfB Stuttgart II verliert gegen die SG Sonnenhof Großaspach - SWR",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUVdGdm4tRElvMXZob2dIVXhBc3Q2SEFiQVMzMWtWcURXVENFMF9DYXdIOFdRRm5TcmhLbURudGFSeXRfMWpLRzZJZkxQOG5tQU5DSW0yWFBUd2dYLTZjS3JvbDJ5TXJia2ZRTkxlcTF3TEVFUDNjQTJ0Y0stNDRqVGxlOHJDZUcwekJCbDZFTFdzZWpadXZ1QWdKV3FLcnhSd0E?oc=5",
+      "quelle": "SWR"
+     },
+     {
+      "titel": "3. Liga: VfB Stuttgart II stolpert gegen Großaspach - sportschau.de",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZ3JHbDJTT25KMmQxRS05QlBFRHVaa3EyR0Y3YW1rOTh6cGZiOHdGcDNLTklNM0lCdmplanBoWVVDZlE2UUdPMDlUdEJIeGdkaHNsWGwyQkNOLWdiMUhVNGEtQmZxX21CN04tQ195UzY2VUpTWUtEX2UzNW81Z1JSSHlUR0xNTEk2UmRLYWQ0ajVHaWx6T2MtU0F0TQ?oc=5",
+      "quelle": "sportschau.de"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   2,
+   1
+  ],
+  "p": [
+   0.53,
+   0.23,
+   0.24
+  ],
+  "vorschau": "Wehen Wiesbaden hat trotz des verlorenen Flows den Heimvorteil, während Stuttgart II mit einer hohen Niederlage aus der letzten Runde kommt. Das Modell sieht den Heimvorteil als ausreichenden Faktor für einen knappen Sieg der Hausherren.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T17:16+00:00"
+ },
+ "84909": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "trainer",
+    "text": "SV Waldhof Mannheim hat Trainer Rui Mota entlassen, nachdem das Team zuletzt dreimal sieglos geblieben war.",
+    "quellen": [
+     {
+      "titel": "SV Waldhof Mannheim stellt Rui Mota frei - SV Waldhof Mannheim 07",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8tRktfUkJLN3VZUzhyUXpNM0J2bGEwTWZnT3NiYlVJbXI3UDNIRjFWWFMzN085RElOQnVHcW44R3FQQlM3emtqempyZ2w5MlNlQmhwUW1aSXpYSTdnRmFVb2VLdWRIRW0wTGc?oc=5",
+      "quelle": "SV Waldhof Mannheim 07"
+     },
+     {
+      "titel": "Reißleine gezogen: SV Waldhof stellt Trainer Rui Mota frei - SWR",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZXdoMVRmdDFhbW5WZUplYkF6cjdKWDh6bjlneXBoNUg1VHBqQlZOREU2Tmk3ZGNhRWt5eU5yX0ZqSGZDUjVack15SU55X24wUXRNLW1TOC02OVIxZURvWVhNazBGcHVFaVBhbF90Yy1yUVZTN2pXaGQySDMtV2FpcFlzMFQ?oc=5",
+      "quelle": "SWR"
+     },
+     {
+      "titel": "Baden-Württemberg: Reißleine gezogen: SV Waldhof stellt Trainer Rui Mota frei - tagesschau.de",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZjhqU1VoUThOSElrZ3J4WUZoSHZkdGVWVThGSjBRZGQzMUx2RFI3WGlRYVp3WWhTOEZDbHltZHEtWkJPX3FYb3hFS0F3aHhSdFI3cU9NTkE1NERGUHZlcXpXakZqcVlNY3I0bjc2UjItczVCSVpIYlpEWTJ2bm00Nl9neTdmaENhUlJPUHp0QnF3SFVhQkU4Z3kyNDdPT3JiVVdkNGhZQVp5RURhc3JCSURKaFAwZ29tQ0ljYzJkYkdGcVpIQk53UVFqZw?oc=5",
+      "quelle": "tagesschau.de"
+     },
+     {
+      "titel": "SV Waldhof Mannheim entlässt Trainer Mota - Joyn",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTHIxRG03TG45ZXNpWTFPVFJYTUZUUU85X1REZDI2WlFxVnAwTFMzZkNLSzI0WnJaTVRjQmp1UlZkQ3J5Y0c2eW9jNlRVRFhHOWR2YUFBZno5TW5xWnc3Vk9jZHdPMGVHSkQyZ0VtTlhmQmRHSnhVWGx0Y1FSdzJ5bEhXQ0w0Ynd3REZ3aWp4UU44YzZDZC1Z?oc=5",
+      "quelle": "Joyn"
+     },
+     {
+      "titel": "Zuletzt dreimal sieglos: Mannheim trennt sich von Trainer Rui Mota - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNVzdlVURSbG1FRFRKY0R6VDE5eXNJYmJHYnRqcVA0cFlhT1NobHdJZkpRckJiV1RUOGxOckUwR1FjVy1ZYzZPZk5RbjFvRjFDaWtTcENwb1ZTR0Z3eXY2blFka3FfUHVaX0RTWWVhemdKZ0Rzak5TQ29jblJteGlPdllZOGF6M1o3X2RvbTVrT1Z1S1NBakhwUzZqSTdHal9pMV94UUFR?oc=5",
+      "quelle": "Kicker"
+     },
+     {
+      "titel": "Waldhof Mannheim zieht Reißleine - SPORT1",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSjdYWlBKNllUTWExLXVsdWJOLVN2eEpQWEJTRlNUWFJpUjZKcUtucTlvZ0h4Qy0zenlQSTNzTHdZakkwU3NBdTd0SGFEX2dfWUVYMnNzb1VDVU8zOWlyMmZfdTBWVW96Mk1LSEFzMXc1QmE5RGhCc2NmSVR0UThiMFVlUm1KWERUaG1FcV9rTDhIckRaT0RFdg?oc=5",
+      "quelle": "SPORT1"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "trainer",
+    "text": "Beim SSV Jahn Regensburg gab es ein Trainerdebüt im letzten Spiel, das mit einem Remis endete.",
+    "quellen": [
+     {
+      "titel": "Jahn Regensburg gegen Preußen Münster: Trainerdebüt - NullSechs",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWlV0d080S1ZCMXNSYmZ4WGFON1NKaFdVTWJrOXM0ZW9YY1dtQVVwWjFDS3Q2Z01ONUFFZ2hyUE9PM084ZU9VLTZFekdPU19MTUx0LUhUSU1Cc2JFYVlKZFZHZk1vMGJ2MzlIX1ZUaU9YMHh1NU5zcUoya2I3ZG5HaXlQMGRmYS1yekxkLXRUVm4zODFzNzg2eA?oc=5",
+      "quelle": "NullSechs"
+     },
+     {
+      "titel": "Die Preußen in Bayern: Ein Debüt beim SSV Jahn Regensburg - Onetz",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaDVBa09ZNWFPTnlvRm1iY0xLUldIamstbFZKeGpxZmt3SFktM1Z4cjF5YnZOOGZ5N1JLcmFiMVExcTZiNDRMd0pZb3RIT3VQWlUtWk9hOG5wVWFvNTgta25Oc3hYelF5VnMzcHQ1ZDY2RTJ5MElnYzVIdkRzVnJDVFNURXozR2VRWmFoVTdRRXRkWndocUhtcmtxLWZvdFZMZnc?oc=5",
+      "quelle": "Onetz"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   1
+  ],
+  "p": [
+   0.35,
+   0.3,
+   0.35
+  ],
+  "vorschau": "Der Trainerwechsel bei Mannheim bringt Unruhe in den Kader, während Regensburg unter neuem Trainer stabil agiert. Das Modell sieht ein enges Spiel, wobei die Heimniederlage des Gastgebers aufgrund der personellen Umbrüche wahrscheinlicher ist als ein klarer Sieg.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T17:16+00:00"
+ },
+ "84912": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "sonstiges",
+    "text": "Beim 1. FC Saarbrücken gab es eine überraschende Suspendierung und ein 'Personalknall', zudem fehlt Sontheimer wegen Fehlverhaltens.",
+    "quellen": [
+     {
+      "titel": "Sontheimer fehlt wegen Fehlverhaltens: 1. FC Saarbrücken zu Gast bei Hoffenheim II - sportschau.de",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZ19oUnp2UEVHam1QWXp6VWdBOE1kU25ubVY3cWlzYW1acHM3dEFXN0ExYVJIUWRwSnRYQWRaYjZoUFVKaUxPMlZmRWJQVGlDMjhEdEJmY1VrbTltZVVjaVhKRDI1a3otaV9MZnVqUDZnMHBXOHBuY0IwMWhnaDBjQVFzdmdZdGFkdVhzRWJqbXhMTUZ3Sk1feA?oc=5",
+      "quelle": "sportschau.de"
+     },
+     {
+      "titel": "Überraschende Suspendierung: Wie geht es nach dem Personalknall beim 1. FC Saarbrücken weiter? - Saarbrücker Zeitung",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQek1iQnFuUFVVa0dZaWU1Rk5RN0lUd29mMXFVMnJqMENFMEpMcFlFZzFUNHI2cGREaU9NTkk3OVdmX3Z5UzJaM0tRWUVaQ3FBMk5SR1N3T2gyeXctYlIteE5RUGhqWGxGVWpiTUNEdFJWX3pvVU9lYTUwMHFNTDA0LV90TGdmTTBGSF9aMmluYTM4ZzU2ZnoyYTV3ZHhoblRIaUI4ZllWMlFfZ294OXhrM0dFUmNYMnljeEZyR25RcG12d2RBSlJqOVRXYWRwQ2V0R0JINWh1QnY2S0Vod3ZWVUFZWQ?oc=5",
+      "quelle": "Saarbrücker Zeitung"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "Die Würzburger Kickers erlebten einen 'Totalausfall' mit einer 1:4-Niederlage gegen Viktoria Köln, die auch der Trainer nicht erklären kann.",
+    "quellen": [
+     {
+      "titel": "iktoria Köln überrennt auch Würzburg - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQSUFUV3dpZzE4eU03WktGZWMtRnNkbEl1Tmd1MU1SRUxWQ2VHeFVxTmgtX3JRTjZtRWRtc2dZVEo2V2FxV1JZWDk2cHl3VzZaSzJOb0JuV3drSW9UdWNsNVoteC1lOW9nT0gwQXNqeVhIX1ZVOXIxald2WEZmZWx0V2ItaXk?oc=5",
+      "quelle": "Kicker"
+     },
+     {
+      "titel": "Fußball: 3. Liga: Auch Michael Schiele kann den Totalausfall der Würzburger Kickers nicht erklären - Main-Post",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOYVVRektyWmVtaUc1Tm84aUd5bUV5WTNwd2FmN2c1Nnc3amRMb2xMUGI1d1hxRTRoTExHOFhzcHVyYXpYNGxiM1NpMkJwRjZDUk9DTkRqVVhwTTk3QVp0ZDlrRy11RDVYY0JuT1lCVE5BSERyemZqZC1VU2VTaE03TzBGTWtFdFN1NlhWLThwNnBITVZGU3Ywb2J0YVQ4b1ZlMDljbHpmM2NkcVVmQzVPRWtoOGVnek11UzJRdUpTSVdXMXI2ZG9EQzd4Sk9BSkhpbHhOeGRLY3VFUGthZ2JOd0RB?oc=5",
+      "quelle": "Main-Post"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   2,
+   1
+  ],
+  "p": [
+   0.6,
+   0.2,
+   0.2
+  ],
+  "vorschau": "Saarbrücken kämpft mit internen Problemen und Personalmangel, während Würzburg in einer tiefen Krise steckt und zuletzt schwer verloren hat. Das Modell sieht einen klaren Heimsieg, da der Gast aktuell kaum Widerstand leisten kann.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T17:16+00:00"
+ },
+ "84913": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "stimmung",
+    "text": "Der TSV Havelse ist das angeschlagene Schlusslicht und verlor zuletzt deutlich gegen Alemannia Aachen.",
+    "quellen": [
+     {
+      "titel": "Dreierpack Schroers: Alemannia Aachen besiegt den TSV Havelse - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9SR3lJSjhFdy05QWlqYTl5UWRmbGNTWHVJSWFHLXZ3bWNMQlRiVDMzUzNMVGpRUExnRnNxMjZHMTl4eGNKbkpvS2xNOVhxeHJpZjBzS2pQUnBjdU05MWxSY0NCbkNCN3lZcXNfN3ZYVzVmQkNiSWdQTTFOcF8?oc=5",
+      "quelle": "Kicker"
+     },
+     {
+      "titel": "Angeschlagenes Schlusslicht am Tivoli: Woran es bei Havelse hapert - Aachener Zeitung",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNRUNXZXhvMjZuczJMQ05PMjZUWGw3S3BSWmIzcUljQzA3Zjk4TndmektJaG5CQW9HeDZBZTUwZ2VSQXU0QS1pN3BHY1NsTUVTUmcxTDBfaGlfTmQtMmN3emxyYmF3dlAzZEpiQkRfeEd4c1N2NkxCQ2k3bGg3cFh0YlJTc2dyRzY3REJnNTdYWlU0Znduc243QkJuVEIyNXhiQ0ZQZjVNdUFtUmFsNzJBN3FlQTgyWnlCNFJaTzJZYkw2UkhuVDdld3l4cldQeEs5YVpBSGVnWEw?oc=5",
+      "quelle": "Aachener Zeitung"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "TSG Hoffenheim II gewann zuletzt knapp gegen Saarbrücken und zeigt eine stabile Leistung.",
+    "quellen": [
+     {
+      "titel": "Aufstellung TSG 1899 Hoffenheim II - 1. FC Saarbrücken 2:1 | 16. Spieltag, 3. Liga 2026/2027 - sport.de",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQUjREMnNUVnVDdExSR0o1MlRIV1QzZW9TTnBwUWpfYWlDNjdXOUlUdmZ6ZU9NRWhlRnExQkJPTnZfMzdpT1d6b3hZdTBldE5TVDZwWVVUY1lMZk4tcHQ4M0RjbEw3SkdqeW9oZDJHN2JmemRreDNmSUdDaWluNFk4ZUpSTk42alhPM2dhQnlYVmU3aXVhUXNFZXBnU2RFaDBTOTBYM3JRNTRVcUU4ckROSEpucw?oc=5",
+      "quelle": "sport.de"
+     },
+     {
+      "titel": "Mit Video: Gjasulas spätes Tor: Hoffenheim II überholt Saarbrücken im dichten Nebel - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQejdDRndKSTM0azNZS3ZZbEFuTHJWSVowUENLQ1pFMnAtN2FHbUhmRVhvYzdLT2Z0MFF6bUVIcjdIMUZnSHJud1BOTmNmUHJzNVpXSVFhY2pEYzZjNUxzeG5UU0RWcE1OMGxZUjhRMWNSZUtzcW40dWZzellkaVRDZ0cySndCMXc?oc=5",
+      "quelle": "Kicker"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   2
+  ],
+  "p": [
+   0.27,
+   0.21,
+   0.52
+  ],
+  "vorschau": "Havelse als Tabellenschlusslicht hat wenig zu bieten, während Hoffenheim II mit einem Sieg im Rücken selbstbewusst auftritt. Das Modell sieht den Gast als Favorit, was die deutliche Formdifferenz zwischen den Teams widerspiegelt.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T17:16+00:00"
+ },
+ "84905": {
+  "infos": [
+   {
+    "team": "heim",
+    "art": "trainer",
+    "text": "Preußen Münster hatte ein Trainerdebüt im letzten Spiel, das mit einem Remis endete.",
+    "quellen": [
+     {
+      "titel": "Jahn Regensburg gegen Preußen Münster: Trainerdebüt - NullSechs",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWlV0d080S1ZCMXNSYmZ4WGFON1NKaFdVTWJrOXM0ZW9YY1dtQVVwWjFDS3Q2Z01ONUFFZ2hyUE9PM084ZU9VLTZFekdPU19MTUx0LUhUSU1Cc2JFYVlKZFZHZk1vMGJ2MzlIX1ZUaU9YMHh1NU5zcUoya2I3ZG5HaXlQMGRmYS1yekxkLXRUVm4zODFzNzg2eA?oc=5",
+      "quelle": "NullSechs"
+     },
+     {
+      "titel": "Die Preußen in Bayern: Ein Debüt beim SSV Jahn Regensburg - Onetz",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaDVBa09ZNWFPTnlvRm1iY0xLUldIamstbFZKeGpxZmt3SFktM1Z4cjF5YnZOOGZ5N1JLcmFiMVExcTZiNDRMd0pZb3RIT3VQWlUtWk9hOG5wVWFvNTgta25Oc3hYelF5VnMzcHQ1ZDY2RTJ5MElnYzVIdkRzVnJDVFNURXozR2VRWmFoVTdRRXRkWndocUhtcmtxLWZvdFZMZnc?oc=5",
+      "quelle": "Onetz"
+     }
+    ]
+   },
+   {
+    "team": "gast",
+    "art": "stimmung",
+    "text": "SV Meppen verlor zuletzt gegen Rot-Weiss Essen und steht unter Druck, da sie gegen starke Gegner wie Viktoria und MSV nicht gewinnen konnten.",
+    "quellen": [
+     {
+      "titel": "Janssen trifft gegen Ex-Klub Meppen: Essen feiert sechsten Sieg in Serie - Kicker",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE45ejdhQ1phY3F1M2hkcGtfN1g0bDRmVWIyMkZhMG81NUVtYi0tN1JGVEJfVnR4Yk1SWGtiV3BhODBzeUJfUzM4a0xsdFZ2amRqTDBZc1RGekljT3g4SlMwekNreWUzX3lIUDFHWUttOGdfd3gxTUVISHVn?oc=5",
+      "quelle": "Kicker"
+     },
+     {
+      "titel": "SV Meppen: Viktoria, MSV und RWE nicht zu schlagen? SVM-Trainer hat eine klare Antwort - RevierSport online",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPbVlOaTZtUUdWU2hhZV9sNlE2OGlFbHdnUFA0cmZOeXllREprZTN6Z21xYVNtQlRESUloeGZEeHptazliV2kyMGNaNnJKdVFQWC1MTDV4c0F4Q0VmbTNyaHlLTGtldDNTUXlGeWZyUWlHMUxIYUR6SWNHSDVUYVpOclJ1NE1hN1JHYkF2NzNBMVRudWlYRHZEcGR1NUNxdmpOTWtUb2pEZkg0UzZfeVl0c1JlQzVBYzd4TzQ4NlNSaw?oc=5",
+      "quelle": "RevierSport online"
+     },
+     {
+      "titel": "Aufstellung SV Meppen - Rot-Weiss Essen 0:1 | 16. Spieltag, 3. Liga 2026/2027 - sport.de",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPdF9WWE40RGFDdlF6ZWNKbDN4dktIc09BVHlXZzdBTXF3T2hxM2EwVHBGV1lFeGJTcXdycUVqbjFweXZMNDM5ejdEVG9xNF9GRUE3SDlhTVdBT3BWV19LRjRuZWgtejJ0N3N2WFM1aG0yRlg1ZnBtTHJBc25BTTN4RUhsWmFyQzZOMTJocllIN1hWYm9CMW1yb2MzOXQ1MGc?oc=5",
+      "quelle": "sport.de"
+     }
+    ]
+   }
+  ],
+  "tipp": [
+   1,
+   0
+  ],
+  "p": [
+   0.42,
+   0.28,
+   0.3
+  ],
+  "vorschau": "Münster profitiert vom Heimvorteil und der neuen Trainerstruktur, während Meppen mit einer Negativserie gegen Top-Teams kämpft. Das Modell sieht einen knappen Heimsieg, da der Gast aktuell an der Defensive der Hausherren scheitern dürfte.",
+  "anbieter": "Ollama",
+  "stand": "2026-12-08T17:16+00:00"
  }
 }
