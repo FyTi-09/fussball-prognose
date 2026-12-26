@@ -6,7 +6,7 @@ on:
     - cron: "17 * * * *"       # stündlich zu Minute 17: zur vollen Stunde verschiebt oder streicht GitHub Läufe oft (Stau)
   push:                       # neue Version von Seite oder Programm sofort veröffentlichen
     branches: [main]
-    paths: ["site/**", "prognose/**", "run.py", "requirements.txt", ".github/workflows/**", "data/ki/**"]  # data/ki: neue KI-Tipps vom PC sofort zeigen
+    paths: ["site/**", "prognose/**", "run.py", "requirements.txt", "requirements-lock.txt", "tests/**", ".github/workflows/**", "data/ki/**"]  # data/ki: neue KI-Tipps vom PC sofort zeigen
   workflow_dispatch:
     inputs:
       backtest:
@@ -26,7 +26,7 @@ concurrency:
 jobs:
   rechnen:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -34,14 +34,15 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: requirements-lock.txt
 
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements-lock.txt
 
       # Rechenlogik prüfen (Kicktipp-Regel, Wahrscheinlichkeiten, Seite = Python).
       # Schlägt ein Test fehl, wird nichts berechnet und nichts veröffentlicht.
       - name: Tests
         run: |
-          pip install pytest
+          pip install pytest==9.2.0
           python -m pytest tests -q
 
       - name: Prognosen berechnen
