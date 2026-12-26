@@ -171,7 +171,10 @@ def _parse_json(text: str) -> dict | None:
 def _pruefe(antwort: dict, eintraege: list[dict], anbieter: str) -> dict[int, dict]:
     nach_id = {e["id"]: e for e in eintraege}
     erg = {}
-    for sp in antwort.get("spiele", []) if isinstance(antwort, dict) else []:
+    spiele = antwort.get("spiele", []) if isinstance(antwort, dict) else []
+    for sp in spiele if isinstance(spiele, list) else []:
+        if not isinstance(sp, dict):
+            continue
         try:
             sid = int(sp.get("id"))
         except (TypeError, ValueError):
@@ -180,8 +183,10 @@ def _pruefe(antwort: dict, eintraege: list[dict], anbieter: str) -> dict[int, di
         if not e:
             continue
         infos = []
-        for info in sp.get("infos") or []:
-            nummern = [n for n in (info.get("quellen") or []) if isinstance(n, int)
+        for info in sp.get("infos", []) if isinstance(sp.get("infos"), list) else []:
+            if not isinstance(info, dict):
+                continue
+            nummern = [n for n in (info.get("quellen") if isinstance(info.get("quellen"), list) else []) if type(n) is int
                        and 1 <= n <= len(e["artikel"])]
             if not nummern or not info.get("text"):
                 continue      # ohne echte Quelle -> verwerfen
@@ -198,7 +203,7 @@ def _pruefe(antwort: dict, eintraege: list[dict], anbieter: str) -> dict[int, di
         if m:
             tipp = [int(m.group(1)), int(m.group(2))]
         p = sp.get("wahrscheinlichkeiten")
-        if isinstance(p, list) and len(p) == 3 and all(isinstance(x, (int, float)) for x in p) and sum(p) > 0:
+        if isinstance(p, list) and len(p) == 3 and all(type(x) in (int, float) and 0 <= x <= 100 for x in p) and sum(p) > 0:
             p = [round(x / sum(p), 4) for x in p]
         else:
             p = None
