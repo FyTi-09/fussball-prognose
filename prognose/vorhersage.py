@@ -154,11 +154,16 @@ def zerlege(modell: Modell, s: Spiel, xh=None, xg=None) -> dict:
 
 def prognose(modell: Modell, s: Spiel, einfl: Einfluesse,
              markt: tuple | None = None, quoten_gewicht: float = 0.0,
-             mit_begruendung: bool = True) -> dict:
+             mit_begruendung: bool = True, alternativ: tuple | None = None,
+             ensemble_gewicht: float = 0.0) -> dict:
     xh, xg = einfl.vektoren(s) if einfl.aktiv else (None, None)
     lam, mu = modell.erwartete_tore(s.heim_id, s.gast_id, s.liga, xh, xg)
     m = ergebnis_matrix(lam, mu, modell.rho)
+    p_dc = tendenz(m)
+    if alternativ and ensemble_gewicht > 0:
+        m = passe_matrix_an(m, mische(p_dc, alternativ, ensemble_gewicht))
     p_basis = tendenz(m)
+    tipp_modell = list(waehle_tipp(m))
     tipp_markt = list(waehle_tipp(passe_matrix_an(m, markt))) if markt else None
     # Tab Tipprunde (Kicktipp-Regel): Buchmacher voll nutzen, sonst wie Kicktipp-Tipp
     tipp_tipprunde = list(waehle_kicktipp(passe_matrix_an(m, markt))[0]) if markt else None
@@ -176,7 +181,10 @@ def prognose(modell: Modell, s: Spiel, einfl: Einfluesse,
         "p_modell": [round(x, 4) for x in p_basis],
         "p_markt": [round(x, 4) for x in markt] if markt else None,
         "tipp": list(tipp),
-        "tipp_modell": list(waehle_tipp(ergebnis_matrix(lam, mu, modell.rho))),
+        "tipp_modell": tipp_modell,
+        "p_dixon_coles": [round(x, 4) for x in p_dc],
+        "p_alternativ": [round(x, 4) for x in alternativ] if alternativ else None,
+        "ensemble_gewicht": ensemble_gewicht if alternativ else 0.0,
         "tipp_markt": tipp_markt,
         "top": [{"e": f"{i}:{j}", "p": round(float(w), 4)} for w, i, j in flach[:6]],
         "tipp_kicktipp": list(kt_tipp),
