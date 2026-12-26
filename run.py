@@ -16,7 +16,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-from prognose import archiv, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen, xg
+from prognose import archiv, aufstellungen, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen, xg
 from prognose.alternativ import Dynamisch
 from prognose.namen import reserve
 from prognose.einfluesse import MERKMALE, Einfluesse
@@ -105,6 +105,7 @@ def main() -> int:
 
     print("5) Verletzungen (API-Football, optional) …")
     ausfaelle = verletzungen.lade(bestand)
+    aufstellung_daten = aufstellungen.lade(bestand, nun)
 
     print("6) KI-Teil …")
     if args.ohne_ki:
@@ -159,6 +160,11 @@ def main() -> int:
                        "heim": s.heim_id, "gast": s.gast_id, "beendet": s.beendet,
                        "erg": [s.tore_heim, s.tore_gast] if s.tore_heim is not None else None,
                        "tore": s.tore}
+            auf = aufstellung_daten.get(str(s.id), {})
+            if auf.get("aufstellung"):
+                eintrag["aufstellung"] = auf["aufstellung"]
+            if auf.get("live") and not s.gespielt:
+                eintrag["live_beobachtet"] = auf["live"]
             if s.id in prognosen:
                 eintrag["prognose"] = prognosen[s.id]
                 eintrag["info"] = einfl.beschreibung(s)
