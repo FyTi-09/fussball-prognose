@@ -2,5 +2,17 @@
   "merkmale": [],
   "quoten_gewicht": 1.0,
   "halbwertszeit": 240,
-  "stand": "2026-12-22T01:30+00:00"
+  "stand": "2026-12-26T20:21+00:00",
+  "validierung_version": 3,
+  "quoten_gewicht_liga": {
+    "bl1": 1.0,
+    "bl2": 1.0,
+    "bl3": 1.0
+  },
+  "ensemble_liga": {
+    "bl3": {
+      "modell": "dynamisch90",
+      "gewicht": 0.5
+    }
+  }
 }
