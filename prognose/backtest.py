@@ -20,7 +20,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
 
-from . import config
+from . import config, ml
 from .alternativ import Dynamisch
 from .bewertung import grundregel, kennzahlen
 from .daten import Datenbestand
@@ -228,6 +228,9 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
             score, name, w = min(kandidaten)
             if basis_score["logloss"] - score >= MINDEST_VERBESSERUNG:
                 ensembles[liga] = {"modell": name, "gewicht": w}
+
+    for liga, score in ml.vergleiche(datensaetze, beste, optimierung, test).items():
+        modellvergleich[liga]['lightgbm'] = score
 
     # Gewichte nach Halbwertszeitwahl auf Optimierungsdaten neu bewerten.
     erlaubt = [w for w in GEWICHTE if w <= config.MAX_QUOTEN_GEWICHT]
