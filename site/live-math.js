@@ -66,6 +66,11 @@ function liveMatrix(p, erg, minute) {
 }
 
 function liveMinute(sp) {
+  const beob = sp.live_beobachtet;
+  const alter = beob ? (Date.now() - new Date(beob.stand).getTime()) / 60000 : Infinity;
+  if (beob && alter >= 0 && alter <= 2 && Number.isFinite(beob.minute)) {
+    return beob.minute;
+  }
   const letzte = Math.max(0, ...(sp.tore || []).map(g => Number(g.minute) || 0));
   return Math.max(geschaetzteMinute(sp.anstoss), letzte);
 }
