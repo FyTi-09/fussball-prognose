@@ -93,17 +93,17 @@ def main() -> int:
         m = ergebnis_matrix(p["lam"], p["mu"], p["rho"])
         matrizen[s.id] = passe_matrix_an(m, tuple(p["p"]))
 
-    print("5) KI-Teil …")
+    print("5) Verletzungen (API-Football, optional) …")
+    ausfaelle = verletzungen.lade(bestand)
+
+    print("6) KI-Teil …")
     if args.ohne_ki:
         ki_daten = ki.lade_gespeichert()
     else:
-        ki_daten = ki.lauf(bestand, prognosen)
+        ki_daten = ki.lauf(bestand, prognosen, ausfaelle=ausfaelle)
     if args.nur_ki:
         print(f"Fertig (nur KI) in {time.time() - t0:.0f} s")
         return 0
-
-    print("6) Verletzungen (API-Football, optional) …")
-    ausfaelle = verletzungen.lade(bestand)
 
     print("7) Archiv und Trefferquote …")
     arch = archiv.aktualisiere(bestand, prognosen, ki_daten)
