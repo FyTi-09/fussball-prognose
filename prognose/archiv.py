@@ -17,6 +17,8 @@ Varianten, die gegeneinander antreten:
 from __future__ import annotations
 
 import json
+import os
+import hashlib
 
 from . import config
 from .bewertung import grundregel, kennzahlen
@@ -40,6 +42,7 @@ def speichere(archiv: dict):
 def aktualisiere(bestand: Datenbestand, prognosen: dict[int, dict], ki: dict[str, dict]) -> dict:
     archiv = lade()
     nun = jetzt()
+    version = os.environ.get('GITHUB_SHA') or hashlib.sha256(b''.join(p.read_bytes() for p in sorted(config.WURZEL.joinpath('prognose').glob('*.py')))).hexdigest()[:16]
     for s in bestand.spiele:
         if s.saison != config.AKTUELLE_SAISON or s.id not in prognosen or s.anstoss <= nun:
             continue
@@ -60,10 +63,15 @@ def aktualisiere(bestand: Datenbestand, prognosen: dict[int, dict], ki: dict[str
             varianten["ki"] = {"p": k.get("p"), "tipp": k["tipp"]}
         elif alt.get("varianten", {}).get("ki"):
             varianten["ki"] = alt["varianten"]["ki"]
+        stunden = (s.anstoss - nun).total_seconds() / 3600
+        horizont = 'unter_1h' if stunden <= 1 else '1_bis_6h' if stunden <= 6 else '6_bis_24h' if stunden <= 24 else 'ueber_24h'
+        snapshots = dict(alt.get('snapshots', {}))
+        snapshots[horizont] = {'zeit': nun.isoformat(), 'version': version, 'varianten': varianten}
         archiv[str(s.id)] = {
             "liga": s.liga, "saison": s.saison, "spieltag": s.spieltag,
             "anstoss": s.anstoss.isoformat(), "heim": s.heim_id, "gast": s.gast_id,
             "gespeichert": nun.isoformat(timespec="minutes"), "varianten": varianten,
+            "modell_version": version, "snapshots": snapshots,
         }
     speichere(archiv)
     return archiv

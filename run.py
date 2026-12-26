@@ -16,7 +16,9 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-from prognose import archiv, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen
+from prognose import archiv, aufstellungen, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen, xg
+from prognose.alternativ import Dynamisch
+from prognose.namen import reserve
 from prognose.einfluesse import MERKMALE, Einfluesse
 from prognose.modell import ergebnis_matrix
 from prognose.vorhersage import passe_matrix_an, prognose, trainiere
@@ -63,14 +65,15 @@ def main() -> int:
     markt = quoten.historisch(bestand)
     aktuell = quoten.aktuell_odds_api(bestand)
     markt.update(aktuell)   # The Odds API hat Vorrang (aktueller, auch 3. Liga)
+    markt.update(quoten.archiv_vor_anpfiff(bestand, markt, nun))
     print(f"   {len(markt)} Spiele mit Quoten ({len(aktuell)} aktuell über The Odds API)")
 
     einst = lade_einstellungen()
-    veraltet = (einst is None or datetime.fromisoformat(einst["stand"])
+    veraltet = (einst is None or einst.get("validierung_version") != 3 or datetime.fromisoformat(einst["stand"])
                 < nun - timedelta(days=7))
     if (args.backtest or veraltet) and not args.nur_ki:
         print("3) Rückwärtstest (entscheidet, welche Einflüsse helfen) …")
-        backtest.lauf(bestand, markt)
+        backtest.lauf(bestand, markt, xg_daten=xg.lade(bestand, erneuern=True))
         einst = lade_einstellungen()
     print(f"   Aktive Einflüsse: {einst['merkmale'] or 'keine'}, Quoten-Gewicht: {einst['quoten_gewicht']}, "
           f"Halbwertszeit: {einst.get('halbwertszeit', config.HALBWERTSZEIT_TAGE)} Tage")
@@ -81,29 +84,37 @@ def main() -> int:
     einfl = Einfluesse(bestand.spiele, bestand.pokal, MERKMALE).mit(einst["merkmale"])
     modell, _ = trainiere(bestand, einfl, nun)
 
+    ensemble_liga = einst.get("ensemble_liga", {})
+    alternative = {name: Dynamisch(bestand.spiele, nun, hwz)
+                   for name, hwz in (("dynamisch90", 90), ("dynamisch180", 180))
+                   if any(e.get("modell") == name for e in ensemble_liga.values())}
     saison_spiele = [s for s in bestand.spiele if s.saison == config.AKTUELLE_SAISON]
     prognosen = {}
     matrizen = {}
     for s in saison_spiele:
         if s.gespielt:
             continue
-        p = prognose(modell, s, einfl, markt.get(s.id), einst["quoten_gewicht"])
+        ensemble = ensemble_liga.get(s.liga, {})
+        alt = alternative.get(ensemble.get("modell"))
+        p = prognose(modell, s, einfl, markt.get(s.id), einst.get("quoten_gewicht_liga", {}).get(s.liga, einst["quoten_gewicht"]),
+                      alternativ=alt.prognose(s) if alt else None, ensemble_gewicht=ensemble.get("gewicht", 0.0))
         prognosen[s.id] = p
         # für die Simulation: Matrix passend zu den (ggf. gemischten) Prozenten
         m = ergebnis_matrix(p["lam"], p["mu"], p["rho"])
         matrizen[s.id] = passe_matrix_an(m, tuple(p["p"]))
 
-    print("5) KI-Teil …")
+    print("5) Verletzungen (API-Football, optional) …")
+    ausfaelle = verletzungen.lade(bestand)
+    aufstellung_daten = aufstellungen.lade(bestand, nun)
+
+    print("6) KI-Teil …")
     if args.ohne_ki:
         ki_daten = ki.lade_gespeichert()
     else:
-        ki_daten = ki.lauf(bestand, prognosen)
+        ki_daten = ki.lauf(bestand, prognosen, ausfaelle=ausfaelle)
     if args.nur_ki:
         print(f"Fertig (nur KI) in {time.time() - t0:.0f} s")
         return 0
-
-    print("6) Verletzungen (API-Football, optional) …")
-    ausfaelle = verletzungen.lade(bestand)
 
     print("7) Archiv und Trefferquote …")
     arch = archiv.aktualisiere(bestand, prognosen, ki_daten)
@@ -118,13 +129,15 @@ def main() -> int:
                          "api_football": bool(config.API_FOOTBALL_KEY)},
              # ändert sich mit jeder neuen Programmversion der Seite -> App lädt sich neu
              "version": hashlib.sha1(b"".join((config.SEITE / f).read_bytes()
-                                              for f in ("index.html", "app.js", "style.css"))).hexdigest()[:12]}
+                                              for f in ("index.html", "app.js", "style.css", "live-math.js", "live-worker.js", "sw.js"))).hexdigest()[:12]}
     for liga, info in config.LIGEN.items():
         spiele = [s for s in saison_spiele if s.liga == liga]
         if not spiele:
             continue
-        sim = simulation.simuliere(liga, spiele, matrizen)
         team_ids = sorted({t for s in spiele for t in (s.heim_id, s.gast_id)})
+        nicht_aufstieg = [t for t in team_ids if liga == "bl3" and reserve(bestand.teams[t]["name"])]
+        sim = simulation.simuliere(liga, spiele, matrizen, nicht_aufstieg=nicht_aufstieg)
+        sensitiv = simulation.simuliere(liga, spiele, matrizen, n=20_000, seed=43, nicht_aufstieg=nicht_aufstieg, unsicherheit_sigma=0.12)
         tab = simulation.tabelle(spiele, team_ids)
         offen = [s for s in spiele if not s.gespielt]
         akt_spieltag = min((s.spieltag for s in offen), default=max(s.spieltag for s in spiele))
@@ -147,6 +160,11 @@ def main() -> int:
                        "heim": s.heim_id, "gast": s.gast_id, "beendet": s.beendet,
                        "erg": [s.tore_heim, s.tore_gast] if s.tore_heim is not None else None,
                        "tore": s.tore}
+            auf = aufstellung_daten.get(str(s.id), {})
+            if auf.get("aufstellung"):
+                eintrag["aufstellung"] = auf["aufstellung"]
+            if auf.get("live") and not s.gespielt:
+                eintrag["live_beobachtet"] = auf["live"]
             if s.id in prognosen:
                 eintrag["prognose"] = prognosen[s.id]
                 eintrag["info"] = einfl.beschreibung(s)
@@ -162,6 +180,8 @@ def main() -> int:
             "zonen": info["zonen"], "aktueller_spieltag": akt_spieltag,
             "spieltage": max(s.spieltag for s in spiele),
             "teams": teams, "spiele": spiele_aus, "tabelle": tab, "simulation": sim, "simulationen": config.SIMULATIONEN,
+            "nicht_aufstieg": nicht_aufstieg, "simulation_sensitivitaet": sensitiv,
+            "sensitivitaet_sigma": 0.12, "sensitivitaet_n": 20_000,
             "statistik_vorjahre": statistik.vorjahre(bestand.spiele, liga, config.AKTUELLE_SAISON),
             "liga_staerke": {"angriff": round(float(modell.liga_angriff[list(config.LIGEN).index(liga)]), 3),
                              "abwehr": round(float(modell.liga_abwehr[list(config.LIGEN).index(liga)]), 3)},

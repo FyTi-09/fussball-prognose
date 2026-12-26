@@ -151,6 +151,8 @@ def anpassen(daten: Trainingsdaten, team_ids: list[int], team_liga: np.ndarray,
         start[0] = np.log(max((xh * w).sum() + (xg * w).sum(), 1e-6) / (2 * w.sum()))
         start[o_h:o_h + L] = 0.25
     erg = minimize(ziel, start, jac=True, method="L-BFGS-B", options={"maxiter": 500})
+    if not erg.success or not np.isfinite(erg.fun) or not np.all(np.isfinite(erg.x)):
+        raise RuntimeError(f"Modelloptimierung fehlgeschlagen: {erg.message}")
     p = erg.x
     b, hv, a, d, A, D, beta = entpacke(p)
 
@@ -162,7 +164,10 @@ def anpassen(daten: Trainingsdaten, team_ids: list[int], team_liga: np.ndarray,
     def neg_rho(r):
         return -(w[low] * np.log(tau(xh[low], xg[low], lam[low], mu[low], r))).sum()
 
-    rho = minimize_scalar(neg_rho, bounds=(-0.2, 0.2), method="bounded").x
+    rho_fit = minimize_scalar(neg_rho, bounds=(-0.2, 0.2), method="bounded")
+    if not rho_fit.success or not np.isfinite(rho_fit.x) or not np.isfinite(rho_fit.fun):
+        raise RuntimeError("Dixon-Coles-Optimierung fehlgeschlagen")
+    rho = rho_fit.x
 
     modell = Modell(
         team_index={tid: i for i, tid in enumerate(team_ids)},

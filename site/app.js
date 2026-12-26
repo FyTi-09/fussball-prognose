@@ -9,8 +9,9 @@
 
 const API = "https://api.openligadb.de";
 const LIVE_INTERVALL = 60_000;
-const LIVE_SIMULATIONEN = 10000;
+
 const QUELLE = "https://github.com/FyTi-09/fussball-prognose";   // für „Selbst nachprüfen“   // im Browser, jede Minute während der Spiele
+let liveGeneration = 0;
 const ZUSTAND = {
   index: null, daten: {}, treffer: null, backtest: null,
   liga: null, ansicht: "spieltag", spieltag: {}, team: null,
@@ -30,7 +31,7 @@ function datum(iso) {
   return `${TAGE[d.getDay()]} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}. ` +
     `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
-const tendenz = (h, g) => (h > g ? 0 : h === g ? 1 : 2);
+
 const daten = () => ZUSTAND.daten[ZUSTAND.liga];
 const team = (id) => daten().teams[id] || { name: "?", kurz: "?", logo: "" };
 const logo = (t) => (t.logo ? `<img src="${esc(t.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "");
@@ -42,51 +43,22 @@ async function ladeJson(pfad) {
 }
 
 /* ---------- Mathe: Ergebnis-Matrix wie in Python ---------- */
-function poissonPmf(k, l) {
-  let p = Math.exp(-l);
-  for (let i = 1; i <= k; i++) p *= l / i;
-  return p;
-}
-function matrix(lam, mu, rho = 0, n = 10) {
-  const m = [];
-  let s = 0;
-  for (let i = 0; i <= n; i++) {
-    m.push([]);
-    for (let j = 0; j <= n; j++) {
-      let v = poissonPmf(i, lam) * poissonPmf(j, mu);
-      if (i === 0 && j === 0) v *= Math.max(1 - lam * mu * rho, 1e-9);
-      if (i === 0 && j === 1) v *= Math.max(1 + lam * rho, 1e-9);
-      if (i === 1 && j === 0) v *= Math.max(1 + mu * rho, 1e-9);
-      if (i === 1 && j === 1) v *= Math.max(1 - rho, 1e-9);
-      m[i].push(v); s += v;
-    }
-  }
-  return m.map((z) => z.map((v) => v / s));
-}
-function tendenzAus(m) {
-  const t = [0, 0, 0];
-  m.forEach((z, i) => z.forEach((v, j) => { t[tendenz(i, j)] += v; }));
-  return t;
-}
-function passeAn(m, ziel) {
-  const alt = tendenzAus(m);
-  return m.map((z, i) => z.map((v, j) => { const k = tendenz(i, j); return alt[k] > 0 ? v * ziel[k] / alt[k] : v; }));
-}
+
+
+
+
 
 /* ---------- Live ---------- */
-function geschaetzteMinute(anstoss) {
-  const min = (Date.now() - new Date(anstoss).getTime()) / 60000;
-  if (min < 0) return 0;
-  if (min <= 47) return min;
-  if (min <= 62) return 45;               // Halbzeitpause
-  return Math.min(min - 17, 93);
-}
+
+// Bedingte Endergebnisverteilung: beobachtete Tore als Binomial-Ausdünnung
+// der vor Anpfiff marktangepassten Endergebnismatrix. Bei Minute 0 = Vorhersage.
+
+
 function liveWahrscheinlichkeit(sp) {
   const p = sp.prognose;
   if (!p || !sp.erg) return null;
-  const minute = geschaetzteMinute(sp.anstoss);
-  const rest = Math.max(0, 90 - minute) / 90;
-  const m = matrix(p.lam * rest, p.mu * rest, 0, 8);
+  const minute = liveMinute(sp);
+  const m = liveMatrix(p, sp.erg, minute);
   const t = [0, 0, 0];
   m.forEach((z, i) => z.forEach((v, j) => { t[tendenz(sp.erg[0] + i, sp.erg[1] + j)] += v; }));
   return { p: t, minute };
@@ -106,7 +78,21 @@ function standAus(m) {
   return Date.now() >= new Date(m.matchDateTimeUTC || m.matchDateTime).getTime() ? [0, 0] : null;
 }
 
+function simuliereAsynchron(d) {
+  if (typeof Worker === "undefined") return Promise.resolve(simuliere(d));
+  return new Promise((resolve, reject) => {
+    let worker;
+    try { worker = new Worker("live-worker.js"); } catch (e) { reject(e); return; }
+    const timer = setTimeout(() => { worker.terminate(); reject(new Error("Live-Simulation: Zeitlimit")); }, 30000);
+    function fertig() { clearTimeout(timer); worker.terminate(); }
+    worker.onmessage = ({data}) => { fertig(); data.error ? reject(new Error(data.error)) : resolve(data.simulation); };
+    worker.onerror = (e) => { fertig(); reject(e); };
+    worker.postMessage(d);
+  }).catch(() => simuliere(d));
+}
+
 async function liveAktualisieren() {
+  const generation = ++liveGeneration;
   const d = daten();
   if (!d) return;
   const spieltage = new Set([d.aktueller_spieltag]);
@@ -115,6 +101,7 @@ async function liveAktualisieren() {
   for (const st of spieltage) {
     let liste;
     try { liste = await ladeJson(`${API}/getmatchdata/${d.liga}/${d.saison}/${st}`); } catch { continue; }
+    if (generation !== liveGeneration || daten() !== d) return;
     for (const m of liste) {
       const sp = d.spiele.find((s) => s.id === m.matchID);
       if (!sp) continue;
@@ -123,7 +110,7 @@ async function liveAktualisieren() {
       const neueTore = (m.goals || []).map((g) => ({ minute: g.matchMinute, name: g.goalGetterName, heim: g.scoreTeam1, gast: g.scoreTeam2, elfmeter: g.isPenalty, eigentor: g.isOwnGoal }));
       if (JSON.stringify(erg) !== JSON.stringify(sp.erg) || beendet !== sp.beendet) geaendert = true;
       sp.erg = erg; sp.beendet = beendet; sp.tore = neueTore;
-      sp.live = !beendet && erg != null && Date.now() >= new Date(sp.anstoss).getTime();
+      sp.live = !beendet && erg != null && istLiveFenster(sp);
       if (sp.live) {
         const lw = liveWahrscheinlichkeit(sp);
         if (lw) (ZUSTAND.liveVerlauf[sp.id] ||= []).push({ min: lw.minute, p: lw.p });
@@ -132,9 +119,14 @@ async function liveAktualisieren() {
   }
   const nochLive = d.spiele.some((s) => s.live || istLiveFenster(s));
   if (geaendert || nochLive) {
-    ZUSTAND.liveSim[d.liga] = simuliere(d);
-    ZUSTAND.liveStand = new Date();
+    try {
+      const simulation = await simuliereAsynchron(d);
+      if (generation !== liveGeneration || daten() !== d) return;
+      ZUSTAND.liveSim[d.liga] = simulation;
+      ZUSTAND.liveStand = new Date();
+    } catch (e) { console.warn('Live-Simulation vorübergehend nicht verfügbar', e); }
   }
+  if (generation !== liveGeneration || daten() !== d) return;
   zeichne();
   clearTimeout(ZUSTAND.liveTimer);
   if (nochLive) ZUSTAND.liveTimer = setTimeout(liveAktualisieren, LIVE_INTERVALL);
@@ -160,76 +152,19 @@ function tabelleJetzt(d) {
     if (s.live) { h.live = g.live = true; }
     if (a > b) { h.s++; g.n++; h.pkt += 3; } else if (a < b) { g.s++; h.n++; g.pkt += 3; } else { h.u++; g.u++; h.pkt++; g.pkt++; }
   }
-  const liste = Object.values(t).sort((x, y) => y.pkt - x.pkt || (y.tore - y.gegentore) - (x.tore - x.gegentore) || y.tore - x.tore);
+  const werte = Object.values(t), T = werte.length;
+  const idx = Object.fromEntries(werte.map((z,i)=>[z.id,i]));
+  const ht = new Int16Array(T*T), gt = new Int16Array(T*T), paar = new Int16Array(T*T);
+  for(const s of d.spiele) if(s.beendet && s.erg && idx[s.heim] != null && idx[s.gast] != null) {
+    const k=idx[s.heim]*T+idx[s.gast]; ht[k]+=s.erg[0]; gt[k]+=s.erg[1]; paar[k]++;
+  }
+  const liste = rangfolge(werte.map((_,i)=>i), werte.map(z=>z.pkt), werte.map(z=>z.tore), werte.map(z=>z.gegentore), ht,gt,paar,false).map(i=>werte[i]);
   liste.forEach((z, i) => { z.platz = i + 1; });
   return liste;
 }
 
 /* Live-Tabellenprognose: Restsaison im Browser simulieren */
-function simuliere(d) {
-  const ids = Object.keys(d.teams).map(Number);
-  const idx = Object.fromEntries(ids.map((id, i) => [id, i]));
-  const T = ids.length, N = LIVE_SIMULATIONEN;
-  const pkt0 = new Float64Array(T), tor0 = new Float64Array(T), geg0 = new Float64Array(T);
-  // laufende Spiele NICHT als fertig zählen: Basis nur aus beendeten
-  for (const s of d.spiele) {
-    if (!s.beendet || !s.erg) continue;
-    const h = idx[s.heim], g = idx[s.gast], [a, b] = s.erg;
-    tor0[h] += a; geg0[h] += b; tor0[g] += b; geg0[g] += a;
-    if (a > b) pkt0[h] += 3; else if (a < b) pkt0[g] += 3; else { pkt0[h]++; pkt0[g]++; }
-  }
-  // Verteilungen der offenen Spiele vorbereiten (kumulativ)
-  const offen = [];
-  for (const s of d.spiele) {
-    if (s.beendet || !s.prognose) continue;
-    const p = s.prognose;
-    let m, plusH = 0, plusG = 0;
-    if (s.live && s.erg) {
-      const rest = Math.max(0, 90 - geschaetzteMinute(s.anstoss)) / 90;
-      m = matrix(p.lam * rest, p.mu * rest, 0, 8);
-      [plusH, plusG] = s.erg;
-    } else {
-      m = passeAn(matrix(p.lam, p.mu, p.rho, 8), p.p);
-    }
-    const k = m.length, kum = new Float64Array(k * k);
-    let acc = 0;
-    for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) { acc += m[i][j]; kum[i * k + j] = acc; }
-    offen.push({ h: idx[s.heim], g: idx[s.gast], k, kum, plusH, plusG });
-  }
-  const platzZaehler = ids.map(() => new Float64Array(T));
-  const pktSumme = new Float64Array(T);
-  const pkt = new Float64Array(T), tor = new Float64Array(T), geg = new Float64Array(T);
-  const ordnung = ids.map((_, i) => i);
-  const schluessel = new Float64Array(T);
-  for (let n = 0; n < N; n++) {
-    pkt.set(pkt0); tor.set(tor0); geg.set(geg0);
-    for (const o of offen) {
-      const r = Math.random() * o.kum[o.kum.length - 1];
-      let lo = 0, hi = o.kum.length - 1;
-      while (lo < hi) { const mid = (lo + hi) >> 1; if (o.kum[mid] < r) lo = mid + 1; else hi = mid; }
-      const a = Math.floor(lo / o.k) + o.plusH, b = (lo % o.k) + o.plusG;
-      tor[o.h] += a; geg[o.h] += b; tor[o.g] += b; geg[o.g] += a;
-      if (a > b) pkt[o.h] += 3; else if (a < b) pkt[o.g] += 3; else { pkt[o.h]++; pkt[o.g]++; }
-    }
-    for (let i = 0; i < T; i++) schluessel[i] = pkt[i] * 1e7 + (tor[i] - geg[i] + 500) * 1e4 + tor[i] * 10 + Math.random();
-    ordnung.sort((x, y) => schluessel[y] - schluessel[x]);
-    for (let r = 0; r < T; r++) platzZaehler[ordnung[r]][r]++;
-    for (let i = 0; i < T; i++) pktSumme[i] += pkt[i];
-  }
-  const erg = {};
-  ids.forEach((id, i) => {
-    const plaetze = Array.from(platzZaehler[i], (c) => c / N);
-    const zonen = {};
-    for (const [name, pl] of Object.entries(d.zonen)) zonen[name] = pl.reduce((s, p) => s + plaetze[p - 1], 0);
-    erg[id] = {
-      punkte_schnitt: pktSumme[i] / N,
-      platz_schnitt: plaetze.reduce((s, p, r) => s + p * (r + 1), 0),
-      plaetze, zonen,
-      punkte_p10: null, punkte_p90: null,
-    };
-  });
-  return erg;
-}
+
 
 /* ---------- Zeichnen ---------- */
 function balken(p) {
@@ -430,7 +365,7 @@ function spielKarte(sp) {
   const vorher = sp.prognose_vorher;
   const live = sp.live ? liveWahrscheinlichkeit(sp) : null;
   let badges = "";
-  if (sp.live) badges += `<span class="badge live">Live ~${Math.round(live?.minute ?? 0)}'</span>`;
+  if (sp.live) badges += `<span class="badge live">Live ${sp.live_beobachtet && Math.abs(Date.now()-new Date(sp.live_beobachtet.stand).getTime()) <= 120000 ? "" : "~"}${Math.round(live?.minute ?? 0)}'</span>`;
   else if (sp.beendet) badges += `<span class="badge">Beendet</span>`;
   if (sp.ki) badges += ` <span class="badge">KI</span>`;
   let mitte;
@@ -461,6 +396,10 @@ function spielKarte(sp) {
 
   // Details
   const teile = [];
+  if (sp.aufstellung?.teams) {
+    const a=sp.aufstellung;
+    teile.push(`<div><h4>Aufstellung (API-Football)</h4><div class="small muted">Abgerufen ${esc(datum(a.stand))}; noch kein Einfluss auf die Modellprozente.</div><div class="zwei-spalten">${[ ['heim',h], ['gast',g] ].map(([rolle,t])=>{const x=a.teams[rolle];return x?`<div><b>${esc(t.kurz)} · ${esc(x.formation || '–')}</b><ol>${x.spieler.map(p=>`<li>${esc(p.name || '–')} · ${esc(p.position || '–')}</li>`).join('')}</ol></div>`:'';}).join('')}</div></div>`);
+  }
   if (live && ZUSTAND.liveVerlauf[sp.id]?.length > 1) {
     teile.push(`<div><h4>Verlauf der Siegchancen (seit Öffnen der Seite)</h4>${sparkline(ZUSTAND.liveVerlauf[sp.id])}</div>`);
   }
@@ -662,6 +601,7 @@ function zeichneTabelle() {
     <div class="card tabelle-wrap"><table class="t">
       <thead><tr><th>#</th><th class="l">Team</th><th>Ø Pkt.</th>${zonen.map((z) => `<th>${esc(z)}</th>`).join("")}<th data-tip="Durchschnittliche Stärke (Elo) der restlichen Gegner – höher = schwereres Restprogramm">Restprogramm</th><th class="l">Plätze 1–${T}</th></tr></thead>
       <tbody>${zeilenProg}</tbody></table></div>
+    ${d.simulation_sensitivitaet && !simLive ? `<details class="mehr card"><summary>Wie empfindlich ist die Tabellenprognose?</summary><div class="mehr-inhalt"><p class="small">Zusätzliche ${(d.sensitivitaet_n || 20000).toLocaleString("de")} Simulationen mit gemeinsamem Stärke-Schock je Team (Sigma ${zahl(d.sensitivitaet_sigma,2)}). Szenarioanalyse, kein kalibriertes Konfidenzintervall.</p><div class="tabelle-wrap"><table class="t"><thead><tr><th class="l">Team</th><th>Ø Punkte Basis</th><th>Ø Punkte Szenario</th>${zonen.map(z=>`<th>${esc(z)} Δ</th>`).join("")}</tr></thead><tbody>${sortiert.filter(id=>d.simulation_sensitivitaet[id]).map(id=>{const a=sim[id],b=d.simulation_sensitivitaet[id];return `<tr><td class="l">${esc(team(id).kurz)}</td><td>${zahl(a.punkte_schnitt,1)}</td><td>${zahl(b.punkte_schnitt,1)}</td>${zonen.map(z=>`<td>${zahl(100*(b.zonen[z]-a.zonen[z]),1)} PP</td>`).join("")}</tr>`}).join("")}</tbody></table></div></div></details>` : ""}
     <p class="hinweis small" style="margin-top:6px">Restprogramm: durchschnittlicher Elo-Wert der verbleibenden Gegner. „schwer“ / „leicht“ = oberstes / unterstes Viertel der Liga.</p>
     <div class="abschnitt"><h3>Aktuelle Tabelle ${liveAktiv ? '<span class="badge live">Live</span>' : ""}</h3>
       <span class="small muted">${liveAktiv ? "laufende Spiele mit aktuellem Stand" : ""}</span></div>
@@ -830,12 +770,29 @@ function zeichneTreffer() {
         ${kennzahlTabelle([["Dein Tipp", deinTipp(bl)], ["Häufigstes Ergebnis statt Punkte-Tipp", bl?.modell], ["Modell ohne Einflüsse/Quoten", bl?.nur_modell_ohne_einfluesse], ["Nur Buchmacher", bl?.nur_markt], ["Immer 2:1", bl?.grundregel]])}
         <div class="small muted">Tordiff. = Tendenz und Tordifferenz richtig. Brier = Güte der Prozentangaben, 0 = perfekt, kleiner = besser.</div></div></details>
       <details class="mehr card technik"><summary>Wie sich das Modell selbst einstellt</summary><div class="mehr-inhalt">
-        <div class="small">Jede Woche prüft der Rückwärtstest, welche Zusatz-Einflüsse und wie viel Buchmacher-Anteil die Prognosen verbessern. Die Einflüsse werden Schritt für Schritt dazugenommen: immer der, der am meisten bringt, solange er den Log-Loss um mindestens 0,001 senkt (kleiner = besser). ✓ = aktiv. Stand ${esc(datum(bt.stand))}.</div>
+        <div class="small">Die Optimierung erfolgt auf älteren Spielzeiten; die ausgewiesene Testspielzeit wird nicht zur Auswahl verwendet. Jede Woche prüft der Rückwärtstest, welche Zusatz-Einflüsse und wie viel Buchmacher-Anteil die Prognosen verbessern. Die Einflüsse werden Schritt für Schritt dazugenommen: immer der, der am meisten bringt, solange er den Log-Loss um mindestens 0,001 senkt (kleiner = besser). ✓ = aktiv. Stand ${esc(datum(bt.stand))}.</div>
         <div><h4>Einflüsse einzeln getestet (Log-Loss gegenüber ohne)</h4>${getestet}<div class="small" style="margin-top:4px">Aktiv: <b>${e.aktiv.length ? e.aktiv.map((x) => NAMEN_E[x] || x).join(", ") : "keine"}</b></div></div>
-        <div><h4>Anteil Buchmacherquoten (${e.spiele_mit_quoten} Spiele, 1./2. BL)</h4>${gew}<div class="small" style="margin-top:4px">Gewählt: <b>${Math.round(e.quoten_gewicht * 100)} %</b></div></div>
+        <div><h4>Anteil Buchmacherquoten (${e.spiele_mit_quoten} Spiele mit historischen Quoten)</h4>${gew}<div class="small" style="margin-top:4px">Gewählt: <b>${Math.round(e.quoten_gewicht * 100)} %</b></div></div>
       </div></details>`;
   }
-  // Einmalige Versuche (Rückwärtstest 2023–2025, 1./2. BL, Kicktipp-Punkte pro Spiel).
+  if (bt?.modellvergleich?.[d.liga]) {
+    const modelle = bt.modellvergleich[d.liga];
+    const aktiv = bt.einfluesse?.ensemble_liga?.[d.liga];
+    const gewicht = bt.einfluesse?.quoten_gewicht_liga?.[d.liga];
+    const rows = Object.entries(modelle).filter(([,v]) => v.n).sort((a,b) => a[1].logloss - b[1].logloss);
+    const kal = bl?.modell?.kalibrierung;
+    const plot = (bins, name) => {
+      const x = p => 26 + p*160, y = p => 174 - p*160;
+      return `<div><h4 class="mini">${esc(name)}</h4><svg viewBox="0 0 202 201" role="img" aria-label="Kalibrierung ${esc(name)}: Prognose horizontal, beobachtete Häufigkeit vertikal" style="width:100%;max-width:230px"><path d="M26 14V174H186 M26 174L186 14" stroke="currentColor" fill="none" opacity=".4"/><g fill="currentColor" font-size="9"><text x="26" y="188">0 %</text><text x="160" y="188">100 %</text><text x="0" y="19">100 %</text></g>${bins.filter(b => b.n > 0).map(b => `<circle cx="${x(b.prognose)}" cy="${y(b.real)}" r="${Math.min(7, 2+Math.sqrt(b.n)/4)}" fill="#4387c7"><title>Prognose ${pct(b.prognose)}, real ${pct(b.real)}, n=${b.n}</title></circle>`).join("")}</svg></div>`;
+    };
+    technik += `<details class="mehr card technik"><summary>Unabhängiger Modellvergleich und Kalibrierung</summary><div class="mehr-inhalt">
+      <p class="small">Testjahr: ${esc(String(bt.saisons?.join(", ") || "–"))}. Optimierung: ${esc(String(bt.optimierungs_saisons?.join(", ") || "–"))}. Log-Loss und Brier: kleiner ist besser. xG und LightGBM sind Vergleichsmodelle, nicht automatisch aktiv.</p>
+      <p class="small">Aktives Ensemble: ${aktiv ? esc(aktiv.modell) + " · " + pct(aktiv.gewicht) : "Dixon-Coles allein"}. Quotenanteil dieser Liga: ${gewicht == null ? "–" : pct(gewicht)}. Verfügbare xG-Spiele (alle Ligen): ${bt.xg_spiele || 0}.</p>
+      <div class="tabelle-wrap"><table class="t"><thead><tr><th class="l">Modell</th><th>Spiele</th><th>Log-Loss</th><th>Brier</th><th>Ø Punkte</th></tr></thead><tbody>${rows.map(([name,v]) => `<tr><td class="l">${esc(name)}</td><td>${v.n}</td><td>${zahl(v.logloss,4)}</td><td>${zahl(v.brier,4)}</td><td>${zahl(v.punkte_schnitt,3)}</td></tr>`).join("")}</tbody></table></div>
+      ${kal ? `<p class="small">Kalibrierung der Endprognose: nahe der Diagonalen = verlässlich; Punktgröße = Stichprobe.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px">${kal.map((b,i) => plot(b,["Heimsieg","Remis","Auswärtssieg"][i])).join("")}</div>` : ""}
+      </div></details>`;
+  }
+  // Einmalige historische Versuche (nicht aktuelle Testwerte).
   // Eingebaut wird nur, was mehr Punkte bringt.
   const versuche = [
     ["Buchmacherquoten statt nur Rechenmodell", "1,28 → 1,34", true],
@@ -844,8 +801,8 @@ function zeichneTreffer() {
     ["Schüsse aufs Tor für die Teamstärke (Idee hinter Kickform)", "1,342 → 1,336 bis 1,345", false],
   ];
   technik += `
-      <details class="mehr card technik"><summary>Getestet: was eingebaut ist und was nicht</summary><div class="mehr-inhalt">
-        <div class="small">Jede Idee wird am Rückwärtstest gemessen (1./2. Bundesliga, 1.836 Spiele, nur mit dem Wissen vor jedem Spiel). Eingebaut wird nur, was mehr Kicktipp-Punkte bringt – Unterschiede unter etwa 0,03 Punkten pro Spiel sind bei dieser Spielzahl Zufall.</div>
+      <details class="mehr card technik"><summary>Historische Modellversuche (ältere Testdaten)</summary><div class="mehr-inhalt">
+        <div class="small">Ältere Vergleichswerte aus 1.836 Spielen der 1./2. Bundesliga; nicht mit dem neuen getrennten Testjahr gleichsetzen. Die aktuelle Bewertung steht im Modellvergleich.</div>
         ${versuche.map(([was, wert, drin]) => `<div class="grund small"><span>${drin ? "✓" : "✗"} ${esc(was)}</span><span class="wert">${esc(wert)}</span></div>`).join("")}
         <div class="small muted">✓ eingebaut · ✗ verworfen. Die Zusatz-Einflüsse (Form, Elo, Ruhetage …) prüft der Rückwärtstest jede Woche neu, siehe oben.</div>
         <div class="small muted">Tabellenprognose: ${(d.simulationen || 10000).toLocaleString("de")} simulierte Restsaisons (Zufallsschwankung etwa ±${d.simulationen >= 100000 ? "0,3" : "1"} Prozentpunkte). Einzelne Spiele werden nicht simuliert, sondern exakt berechnet.</div>
@@ -1266,7 +1223,9 @@ async function wechsleLiga(liga) {
 const PRUEF_INTERVALL = 5 * 60_000;
 let pruefLaeuft = false;
 function setzeStand() {
-  $("#stand").textContent = `Stand ${datum(ZUSTAND.index.stand)} · Saison ${ZUSTAND.index.saison}/${String((ZUSTAND.index.saison + 1) % 100).padStart(2, "0")}`;
+  const alter = (Date.now()-new Date(ZUSTAND.index.stand).getTime())/3600000;
+  const status = !navigator.onLine ? "Offline · " : alter > 3 ? "Daten älter als 3 h · " : "";
+  $("#stand").textContent = `${status}Stand ${datum(ZUSTAND.index.stand)} · Saison ${ZUSTAND.index.saison}/${String((ZUSTAND.index.saison + 1) % 100).padStart(2, "0")}`;
 }
 function meldung(text) {
   const m = $("#meldung");

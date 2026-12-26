@@ -88,7 +88,7 @@ REGULARISIERUNG = 6.0         # zieht Teams mit wenig Daten Richtung Liga-Schnit
 # Keine Grenze (Entscheidung vom 23.11.2026: Genauigkeit geht vor). Der
 # Rückwärtstest wählt das Gewicht selbst; bisher war 100 % Quoten am genauesten.
 # Das eigene Modell bleibt für Spiele ohne Quoten (meist 3. Liga) und als Vergleich.
-MAX_QUOTEN_GEWICHT = float(os.environ.get("MAX_QUOTEN_GEWICHT", "1.0"))
+MAX_QUOTEN_GEWICHT = max(0.0, min(1.0, float(os.environ.get("MAX_QUOTEN_GEWICHT", "1.0"))))
 SIMULATIONEN = 100_000        # Durchläufe der Restsaison (±0,3 Prozentpunkte Zufallsschwankung)
 MAX_TORE = 10                 # Obergrenze der Ergebnis-Matrix
 

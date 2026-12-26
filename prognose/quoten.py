@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import csv
 import io
+import math
 import time
 from datetime import datetime, timezone
 
@@ -44,7 +45,7 @@ def _wahrscheinlichkeiten(h, d, a) -> tuple[float, float, float] | None:
         q = [float(h), float(d), float(a)]
     except (TypeError, ValueError):
         return None
-    if min(q) <= 1.0:
+    if not all(math.isfinite(x) and x > 1.0 for x in q):
         return None
     inv = [1 / x for x in q]
     s = sum(inv)
@@ -119,6 +120,37 @@ ODDS_API_SPEICHER = config.DATEN / "quoten_aktuell.json"
 ODDS_API_ABSTAND_H = 8   # höchstens alle 8 Stunden abfragen: ~3 × 3 × 30 = 270 der 500 Freiabfragen/Monat
 
 
+ARCHIV_DATEI = config.DATEN / "quoten_vor_anpfiff.json"
+
+
+def archiv_vor_anpfiff(bestand: Datenbestand, quoten: dict, jetzt=None) -> dict:
+    """Letzter tatsächlich beobachteter Vor-Anpfiff-Stand je Spiel; nie nachträglich überschreiben."""
+    import json
+    nun = jetzt or datetime.now(timezone.utc)
+    try:
+        bisher = json.loads(ARCHIV_DATEI.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        bisher = {}
+    spiele = {s.id: s for s in bestand.spiele}
+    for sid, p in quoten.items():
+        s = spiele.get(sid)
+        if s and not s.gespielt and nun < s.anstoss and len(p) == 3 and all(math.isfinite(x) and 0 <= x <= 1 for x in p) and abs(sum(p) - 1) < 0.002:
+            bisher[str(sid)] = {"p": list(p), "stand": nun.isoformat(), "anstoss": s.anstoss.isoformat(), "liga": s.liga}
+    ARCHIV_DATEI.parent.mkdir(parents=True, exist_ok=True)
+    tmp = ARCHIV_DATEI.with_suffix(".tmp")
+    tmp.write_text(json.dumps(bisher, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(ARCHIV_DATEI)
+    erg = {}
+    for sid, eintrag in bisher.items():
+        try:
+            s = spiele.get(int(sid))
+            if s and s.gespielt and datetime.fromisoformat(eintrag["stand"]) < s.anstoss:
+                erg[s.id] = tuple(eintrag["p"])
+        except (ValueError, KeyError, TypeError):
+            continue
+    return erg
+
+
 def aktuell_odds_api(bestand: Datenbestand) -> dict[int, tuple[float, float, float]]:
     """Aktuelle Quoten aller drei Ligen über The Odds API (nur mit Schlüssel).
 
@@ -156,7 +188,7 @@ def _odds_api_abfragen(bestand: Datenbestand) -> dict[int, tuple[float, float, f
             r.raise_for_status()
             daten = r.json()
         except (requests.RequestException, ValueError) as e:
-            print(f"  The Odds API ({liga}) nicht erreichbar: {e}")
+            print(f"  The Odds API ({liga}) nicht erreichbar: {type(e).__name__}")
             continue
         nach_liga = [s for s in bestand.spiele if s.liga == liga and not s.gespielt]
         for ev in daten:
@@ -181,7 +213,7 @@ def _odds_api_abfragen(bestand: Datenbestand) -> dict[int, tuple[float, float, f
             except (KeyError, ValueError):
                 continue
             s = ordne_spiel_zu(heim, gast, _kandidaten(nach_liga, liga, tag), bestand.teams)
-            if s and p:
+            if s and p and s.anstoss > datetime.now(timezone.utc):
                 erg[s.id] = p
     return erg
 

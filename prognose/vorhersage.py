@@ -21,7 +21,7 @@ from .quoten import mische
 def trainiere(bestand: Datenbestand, einfl: Einfluesse, stichtag: datetime,
               start: np.ndarray | None = None) -> tuple[Modell, np.ndarray]:
     grenze = stichtag - timedelta(days=365 * (config.TRAININGS_VORJAHRE + 1))
-    spiele = [s for s in bestand.spiele if s.gespielt and grenze <= s.anstoss < stichtag]
+    spiele = [s for s in bestand.spiele if s.gespielt and grenze <= s.anstoss and s.anstoss + timedelta(hours=3) <= stichtag]
     team_ids: list[int] = []
     index: dict[int, int] = {}
     letzte_liga: dict[int, int] = {}
@@ -154,11 +154,16 @@ def zerlege(modell: Modell, s: Spiel, xh=None, xg=None) -> dict:
 
 def prognose(modell: Modell, s: Spiel, einfl: Einfluesse,
              markt: tuple | None = None, quoten_gewicht: float = 0.0,
-             mit_begruendung: bool = True) -> dict:
+             mit_begruendung: bool = True, alternativ: tuple | None = None,
+             ensemble_gewicht: float = 0.0) -> dict:
     xh, xg = einfl.vektoren(s) if einfl.aktiv else (None, None)
     lam, mu = modell.erwartete_tore(s.heim_id, s.gast_id, s.liga, xh, xg)
     m = ergebnis_matrix(lam, mu, modell.rho)
+    p_dc = tendenz(m)
+    if alternativ and ensemble_gewicht > 0:
+        m = passe_matrix_an(m, mische(p_dc, alternativ, ensemble_gewicht))
     p_basis = tendenz(m)
+    tipp_modell = list(waehle_tipp(m))
     tipp_markt = list(waehle_tipp(passe_matrix_an(m, markt))) if markt else None
     # Tab Tipprunde (Kicktipp-Regel): Buchmacher voll nutzen, sonst wie Kicktipp-Tipp
     tipp_tipprunde = list(waehle_kicktipp(passe_matrix_an(m, markt))[0]) if markt else None
@@ -168,7 +173,7 @@ def prognose(modell: Modell, s: Spiel, einfl: Einfluesse,
     p = tendenz(m)
     tipp = waehle_tipp(m)
     kt_tipp, kt_erw = waehle_kicktipp(m)
-    flach = [(m[i, j], i, j) for i in range(6) for j in range(6)]
+    flach = [(m[i, j], i, j) for i in range(m.shape[0]) for j in range(m.shape[1])]
     flach.sort(reverse=True)
     erg = {
         "lam": round(lam, 3), "mu": round(mu, 3), "rho": round(modell.rho, 4),
@@ -176,7 +181,10 @@ def prognose(modell: Modell, s: Spiel, einfl: Einfluesse,
         "p_modell": [round(x, 4) for x in p_basis],
         "p_markt": [round(x, 4) for x in markt] if markt else None,
         "tipp": list(tipp),
-        "tipp_modell": list(waehle_tipp(ergebnis_matrix(lam, mu, modell.rho))),
+        "tipp_modell": tipp_modell,
+        "p_dixon_coles": [round(x, 4) for x in p_dc],
+        "p_alternativ": [round(x, 4) for x in alternativ] if alternativ else None,
+        "ensemble_gewicht": ensemble_gewicht if alternativ else 0.0,
         "tipp_markt": tipp_markt,
         "top": [{"e": f"{i}:{j}", "p": round(float(w), 4)} for w, i, j in flach[:6]],
         "tipp_kicktipp": list(kt_tipp),

@@ -1,0 +1,104 @@
+"""Optionale Aufstellungen und beobachtete Spielminute von API-Football.
+
+Anbieter-IDs werden nach eindeutiger Zuordnung gespeichert. Maximal 12
+Aufstellungsabrufe pro UTC-Tag (zusätzlich zu den Verletzungsabrufen).
+Keine automatische Veränderung der Siegchancen ohne historischen Nachweis.
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timedelta, timezone
+
+import requests
+
+from . import config
+from .namen import ordne_spiel_zu
+
+DATEI = config.DATEN / "aufstellungen.json"
+API = "https://v3.football.api-sports.io"
+
+
+def lade(bestand, nun=None):
+    nun = nun or datetime.now(timezone.utc)
+    try:
+        speicher = json.loads(DATEI.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        speicher = {}
+    spiele = speicher.setdefault("spiele", {})
+    if not config.API_FOOTBALL_KEY:
+        return spiele
+    tag = nun.date().isoformat()
+    budget = speicher.get("budget", {})
+    if budget.get("tag") != tag:
+        budget = {"tag": tag, "abrufe": 0}
+    speicher["budget"] = budget
+    kopf = {"x-apisports-key": config.API_FOOTBALL_KEY}
+    relevant = [s for s in bestand.spiele if s.saison == config.AKTUELLE_SAISON
+                and not s.gespielt and -timedelta(hours=3) <= s.anstoss - nun <= timedelta(hours=2)]
+    def hole(params):
+        if budget["abrufe"] >= 12:
+            return []
+        budget["abrufe"] += 1
+        try:
+            r = requests.get(API + "/fixtures", params=params, headers=kopf, timeout=20)
+            r.raise_for_status()
+            daten = r.json()
+            rest = r.headers.get("x-ratelimit-requests-remaining")
+            if rest is not None and int(rest) <= 8:
+                budget["abrufe"] = 12
+            return daten.get("response", []) if not daten.get("errors") else []
+        except (requests.RequestException, ValueError, TypeError):
+            return []
+    def erfasse(s, f):
+        fixture = f.get("fixture") or {}
+        teams = f.get("teams") or {}
+        sid = str(s.id)
+        alt = spiele.get(sid, {})
+        if alt.get("anbieter_id") not in (None, fixture.get("id")):
+            return
+        eintrag = dict(alt, anbieter_id=fixture.get("id"),
+                       heim_anbieter_id=(teams.get("home") or {}).get("id"),
+                       gast_anbieter_id=(teams.get("away") or {}).get("id"))
+        status = fixture.get("status") or {}
+        if status.get("short") in ("1H", "HT", "2H", "ET", "BT", "P") and isinstance(status.get("elapsed"), int):
+            eintrag["live"] = {"minute": status["elapsed"], "status": status["short"], "stand": nun.isoformat()}
+        auf = {}
+        for l in f.get("lineups") or []:
+            tid = (l.get("team") or {}).get("id")
+            rolle = "heim" if tid == eintrag["heim_anbieter_id"] else "gast" if tid == eintrag["gast_anbieter_id"] else None
+            if not rolle:
+                continue
+            start = [{"id": p.get("id"), "name": p.get("name"), "position": p.get("pos")}
+                     for x in l.get("startXI") or [] if (p := x.get("player") or {}).get("id") is not None]
+            if len(start) == 11 and len({p["id"] for p in start}) == 11:
+                auf[rolle] = {"formation": l.get("formation"), "spieler": start}
+        if len(auf) == 2:
+            if nun < s.anstoss:
+                eintrag["vor_anpfiff"] = {"stand": nun.isoformat(), "teams": auf}
+            eintrag["aufstellung"] = {"stand": nun.isoformat(), "teams": auf}
+        spiele[sid] = eintrag
+    # Feste IDs bevorzugen; bei erstmaligem Abruf Liga und Datum einschränken.
+    for liga in config.LIGEN:
+        kandidaten = [s for s in relevant if s.liga == liga]
+        for datum in sorted({s.anstoss.date().isoformat() for s in kandidaten if not spiele.get(str(s.id), {}).get("anbieter_id")}):
+            for f in hole({"league": config.LIGEN[liga]["api_football"], "season": config.AKTUELLE_SAISON, "date": datum}):
+                try:
+                    zeit = datetime.fromisoformat(f["fixture"]["date"].replace("Z", "+00:00"))
+                    h, g = f["teams"]["home"]["name"], f["teams"]["away"]["name"]
+                except (KeyError, ValueError, TypeError, AttributeError):
+                    continue
+                s = ordne_spiel_zu(h, g, [s for s in kandidaten if abs((s.anstoss - zeit).total_seconds()) < 3600], bestand.teams, schwelle=0.8)
+                if s:
+                    erfasse(s, f)
+    ids = {str(spiele[str(s.id)]["anbieter_id"]): s for s in relevant if spiele.get(str(s.id), {}).get("anbieter_id")}
+    keys = list(ids)
+    for i in range(0, len(keys), 20):
+        for f in hole({"ids": "-".join(keys[i:i+20])}):
+            s = ids.get(str((f.get("fixture") or {}).get("id")))
+            if s:
+                erfasse(s, f)
+    DATEI.parent.mkdir(parents=True, exist_ok=True)
+    tmp = DATEI.with_suffix(".tmp")
+    tmp.write_text(json.dumps(speicher, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(DATEI)
+    return spiele

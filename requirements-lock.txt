@@ -1,0 +1,9 @@
+# GitHub Actions / Python 3.12; Kernversionen aus dem erfolgreichen CI-Lauf.
+numpy==2.5.5
+scipy==1.18.1
+requests==2.34.2
+certifi==2026.11.20
+charset_normalizer==3.5.3
+idna==3.22
+urllib3==2.8.1
+lightgbm==4.6.0
