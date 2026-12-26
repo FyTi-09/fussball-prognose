@@ -42,7 +42,7 @@ def speichere(archiv: dict):
 def aktualisiere(bestand: Datenbestand, prognosen: dict[int, dict], ki: dict[str, dict]) -> dict:
     archiv = lade()
     nun = jetzt()
-    version = os.environ.get('GITHUB_SHA') or hashlib.sha256(b''.join(p.read_bytes() for p in sorted(config.ROOT.joinpath('prognose').glob('*.py')))).hexdigest()[:16]
+    version = os.environ.get('GITHUB_SHA') or hashlib.sha256(b''.join(p.read_bytes() for p in sorted(config.WURZEL.joinpath('prognose').glob('*.py')))).hexdigest()[:16]
     for s in bestand.spiele:
         if s.saison != config.AKTUELLE_SAISON or s.id not in prognosen or s.anstoss <= nun:
             continue
