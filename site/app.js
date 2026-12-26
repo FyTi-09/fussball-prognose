@@ -150,7 +150,13 @@ function tabelleJetzt(d) {
     if (s.live) { h.live = g.live = true; }
     if (a > b) { h.s++; g.n++; h.pkt += 3; } else if (a < b) { g.s++; h.n++; g.pkt += 3; } else { h.u++; g.u++; h.pkt++; g.pkt++; }
   }
-  const liste = Object.values(t).sort((x, y) => y.pkt - x.pkt || (y.tore - y.gegentore) - (x.tore - x.gegentore) || y.tore - x.tore);
+  const werte = Object.values(t), T = werte.length;
+  const idx = Object.fromEntries(werte.map((z,i)=>[z.id,i]));
+  const ht = new Int16Array(T*T), gt = new Int16Array(T*T), paar = new Int16Array(T*T);
+  for(const s of d.spiele) if(s.beendet && s.erg && idx[s.heim] != null && idx[s.gast] != null) {
+    const k=idx[s.heim]*T+idx[s.gast]; ht[k]+=s.erg[0]; gt[k]+=s.erg[1]; paar[k]++;
+  }
+  const liste = rangfolge(werte.map((_,i)=>i), werte.map(z=>z.pkt), werte.map(z=>z.tore), werte.map(z=>z.gegentore), ht,gt,paar,false).map(i=>werte[i]);
   liste.forEach((z, i) => { z.platz = i + 1; });
   return liste;
 }
@@ -1193,7 +1199,9 @@ async function wechsleLiga(liga) {
 const PRUEF_INTERVALL = 5 * 60_000;
 let pruefLaeuft = false;
 function setzeStand() {
-  $("#stand").textContent = `Stand ${datum(ZUSTAND.index.stand)} · Saison ${ZUSTAND.index.saison}/${String((ZUSTAND.index.saison + 1) % 100).padStart(2, "0")}`;
+  const alter = (Date.now()-new Date(ZUSTAND.index.stand).getTime())/3600000;
+  const status = !navigator.onLine ? "Offline · " : alter > 3 ? "Daten älter als 3 h · " : "";
+  $("#stand").textContent = `${status}Stand ${datum(ZUSTAND.index.stand)} · Saison ${ZUSTAND.index.saison}/${String((ZUSTAND.index.saison + 1) % 100).padStart(2, "0")}`;
 }
 function meldung(text) {
   const m = $("#meldung");
