@@ -81,12 +81,37 @@ function geschaetzteMinute(anstoss) {
   if (min <= 62) return 45;               // Halbzeitpause
   return Math.min(min - 17, 93);
 }
+// Bedingte Endergebnisverteilung: beobachtete Tore als Binomial-Ausdünnung
+// der vor Anpfiff marktangepassten Endergebnismatrix. Bei Minute 0 = Vorhersage.
+function liveMatrix(p, erg, minute) {
+  const [h, g] = erg;
+  const zeit = Math.max(0, Math.min(1, minute / 90));
+  const n = Math.max(10, h + 8, g + 8);
+  const basis = matrix(p.lam, p.mu, p.rho, n);
+  const m = p.p ? passeAn(basis, p.p) : basis;
+  const beobachtet = (total, k) => {
+    if (total < k) return 0;
+    let komb = 1;
+    for (let j = 1; j <= k; j++) komb *= (total - j + 1) / j;
+    return komb * Math.pow(zeit, k) * Math.pow(1 - zeit, total - k);
+  };
+  const rest = Array.from({length: n + 1}, (_, i) =>
+    Array.from({length: n + 1}, (_, j) =>
+      i + h <= n && j + g <= n
+        ? m[i+h][j+g] * beobachtet(i+h, h) * beobachtet(j+g, g) : 0));
+  const sum = rest.flat().reduce((a,b) => a+b, 0);
+  return sum > 0 && Number.isFinite(sum) ? rest.map(row => row.map(v => v / sum))
+    : matrix(p.lam * (1-zeit), p.mu * (1-zeit), 0, n);
+}
+function liveMinute(sp) {
+  const letzte = Math.max(0, ...(sp.tore || []).map(g => Number(g.minute) || 0));
+  return Math.max(geschaetzteMinute(sp.anstoss), letzte);
+}
 function liveWahrscheinlichkeit(sp) {
   const p = sp.prognose;
   if (!p || !sp.erg) return null;
-  const minute = geschaetzteMinute(sp.anstoss);
-  const rest = Math.max(0, 90 - minute) / 90;
-  const m = matrix(p.lam * rest, p.mu * rest, 0, 8);
+  const minute = liveMinute(sp);
+  const m = liveMatrix(p, sp.erg, minute);
   const t = [0, 0, 0];
   m.forEach((z, i) => z.forEach((v, j) => { t[tendenz(sp.erg[0] + i, sp.erg[1] + j)] += v; }));
   return { p: t, minute };
@@ -123,7 +148,7 @@ async function liveAktualisieren() {
       const neueTore = (m.goals || []).map((g) => ({ minute: g.matchMinute, name: g.goalGetterName, heim: g.scoreTeam1, gast: g.scoreTeam2, elfmeter: g.isPenalty, eigentor: g.isOwnGoal }));
       if (JSON.stringify(erg) !== JSON.stringify(sp.erg) || beendet !== sp.beendet) geaendert = true;
       sp.erg = erg; sp.beendet = beendet; sp.tore = neueTore;
-      sp.live = !beendet && erg != null && Date.now() >= new Date(sp.anstoss).getTime();
+      sp.live = !beendet && erg != null && istLiveFenster(sp);
       if (sp.live) {
         const lw = liveWahrscheinlichkeit(sp);
         if (lw) (ZUSTAND.liveVerlauf[sp.id] ||= []).push({ min: lw.minute, p: lw.p });
@@ -185,11 +210,10 @@ function simuliere(d) {
     const p = s.prognose;
     let m, plusH = 0, plusG = 0;
     if (s.live && s.erg) {
-      const rest = Math.max(0, 90 - geschaetzteMinute(s.anstoss)) / 90;
-      m = matrix(p.lam * rest, p.mu * rest, 0, 8);
+      m = liveMatrix(p, s.erg, liveMinute(s));
       [plusH, plusG] = s.erg;
     } else {
-      m = passeAn(matrix(p.lam, p.mu, p.rho, 8), p.p);
+      m = passeAn(matrix(p.lam, p.mu, p.rho, 10), p.p);
     }
     const k = m.length, kum = new Float64Array(k * k);
     let acc = 0;
@@ -832,7 +856,7 @@ function zeichneTreffer() {
       <details class="mehr card technik"><summary>Wie sich das Modell selbst einstellt</summary><div class="mehr-inhalt">
         <div class="small">Jede Woche prüft der Rückwärtstest, welche Zusatz-Einflüsse und wie viel Buchmacher-Anteil die Prognosen verbessern. Die Einflüsse werden Schritt für Schritt dazugenommen: immer der, der am meisten bringt, solange er den Log-Loss um mindestens 0,001 senkt (kleiner = besser). ✓ = aktiv. Stand ${esc(datum(bt.stand))}.</div>
         <div><h4>Einflüsse einzeln getestet (Log-Loss gegenüber ohne)</h4>${getestet}<div class="small" style="margin-top:4px">Aktiv: <b>${e.aktiv.length ? e.aktiv.map((x) => NAMEN_E[x] || x).join(", ") : "keine"}</b></div></div>
-        <div><h4>Anteil Buchmacherquoten (${e.spiele_mit_quoten} Spiele, 1./2. BL)</h4>${gew}<div class="small" style="margin-top:4px">Gewählt: <b>${Math.round(e.quoten_gewicht * 100)} %</b></div></div>
+        <div><h4>Anteil Buchmacherquoten (${e.spiele_mit_quoten} Spiele mit historischen Quoten)</h4>${gew}<div class="small" style="margin-top:4px">Gewählt: <b>${Math.round(e.quoten_gewicht * 100)} %</b></div></div>
       </div></details>`;
   }
   // Einmalige Versuche (Rückwärtstest 2023–2025, 1./2. BL, Kicktipp-Punkte pro Spiel).
