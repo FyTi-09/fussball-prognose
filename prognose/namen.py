@@ -15,7 +15,7 @@ FUELLWOERTER = {
     "fc", "sc", "sv", "vfl", "vfb", "tsg", "tsv", "fsv", "ssv", "sg", "ev", "e", "v",
     "1", "04", "05", "09", "1846", "1860", "1899", "1900", "1903", "1910", "07",
     "borussia", "eintracht", "spvgg", "rasenballsport", "rb", "bc", "sk", "ac",
-    "munich", "am", "main", "of", "der", "ii", "kickers",
+    "munich", "am", "main", "of", "der", "kickers",
 }
 ALIAS = {
     "gladbach": "monchengladbach", "mgladbach": "monchengladbach",
@@ -33,7 +33,13 @@ def vereinfache(name: str) -> str:
     return " ".join(teile)
 
 
+def reserve(name: str) -> bool:
+    return bool(re.search(r"(?:\b(?:ii|u\s*2[13]|amateur(?:e)?)\b|\s2\s*$)", name or "", re.I))
+
+
 def aehnlichkeit(a: str, b: str) -> float:
+    if reserve(a) != reserve(b):
+        return 0.0
     va, vb = vereinfache(a), vereinfache(b)
     if not va or not vb:
         return 0.0
@@ -49,13 +55,18 @@ def aehnlichkeit(a: str, b: str) -> float:
 def ordne_spiel_zu(heim: str, gast: str, kandidaten, teams: dict[int, dict],
                    schwelle: float = 0.62):
     """Findet unter den Kandidaten-Spielen (gleiche Liga, ähnliches Datum) das passende."""
-    bestes, wert = None, schwelle
+    bestes, wert, zweitwert = None, schwelle, 0.0
     for s in kandidaten:
         nh = teams.get(s.heim_id, {})
         ng = teams.get(s.gast_id, {})
+        if reserve(heim) != reserve(nh.get("name", "")) or reserve(gast) != reserve(ng.get("name", "")):
+            continue
         sh = max(aehnlichkeit(heim, nh.get("name", "")), aehnlichkeit(heim, nh.get("kurz", "")))
         sg = max(aehnlichkeit(gast, ng.get("name", "")), aehnlichkeit(gast, ng.get("kurz", "")))
         w = min(sh, sg)
         if w > wert:
+            zweitwert = wert if bestes is not None else zweitwert
             bestes, wert = s, w
-    return bestes
+        else:
+            zweitwert = max(zweitwert, w)
+    return bestes if wert - zweitwert >= 0.05 else None
