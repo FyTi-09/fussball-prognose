@@ -595,6 +595,7 @@ function zeichneTabelle() {
     <div class="card tabelle-wrap"><table class="t">
       <thead><tr><th>#</th><th class="l">Team</th><th>Ø Pkt.</th>${zonen.map((z) => `<th>${esc(z)}</th>`).join("")}<th data-tip="Durchschnittliche Stärke (Elo) der restlichen Gegner – höher = schwereres Restprogramm">Restprogramm</th><th class="l">Plätze 1–${T}</th></tr></thead>
       <tbody>${zeilenProg}</tbody></table></div>
+    ${d.simulation_sensitivitaet && !simLive ? `<details class="mehr card"><summary>Wie empfindlich ist die Tabellenprognose?</summary><div class="mehr-inhalt"><p class="small">Zusätzliche ${(d.sensitivitaet_n || 20000).toLocaleString("de")} Simulationen mit gemeinsamem Stärke-Schock je Team (Sigma ${zahl(d.sensitivitaet_sigma,2)}). Szenarioanalyse, kein kalibriertes Konfidenzintervall.</p><div class="tabelle-wrap"><table class="t"><thead><tr><th class="l">Team</th><th>Ø Punkte Basis</th><th>Ø Punkte Szenario</th>${zonen.map(z=>`<th>${esc(z)} Δ</th>`).join("")}</tr></thead><tbody>${sortiert.filter(id=>d.simulation_sensitivitaet[id]).map(id=>{const a=sim[id],b=d.simulation_sensitivitaet[id];return `<tr><td class="l">${esc(team(id).kurz)}</td><td>${zahl(a.punkte_schnitt,1)}</td><td>${zahl(b.punkte_schnitt,1)}</td>${zonen.map(z=>`<td>${zahl(100*(b.zonen[z]-a.zonen[z]),1)} PP</td>`).join("")}</tr>`}).join("")}</tbody></table></div></div></details>` : ""}
     <p class="hinweis small" style="margin-top:6px">Restprogramm: durchschnittlicher Elo-Wert der verbleibenden Gegner. „schwer“ / „leicht“ = oberstes / unterstes Viertel der Liga.</p>
     <div class="abschnitt"><h3>Aktuelle Tabelle ${liveAktiv ? '<span class="badge live">Live</span>' : ""}</h3>
       <span class="small muted">${liveAktiv ? "laufende Spiele mit aktuellem Stand" : ""}</span></div>
@@ -768,7 +769,24 @@ function zeichneTreffer() {
         <div><h4>Anteil Buchmacherquoten (${e.spiele_mit_quoten} Spiele mit historischen Quoten)</h4>${gew}<div class="small" style="margin-top:4px">Gewählt: <b>${Math.round(e.quoten_gewicht * 100)} %</b></div></div>
       </div></details>`;
   }
-  // Einmalige Versuche (Rückwärtstest 2023–2025, 1./2. BL, Kicktipp-Punkte pro Spiel).
+  if (bt?.modellvergleich?.[d.liga]) {
+    const modelle = bt.modellvergleich[d.liga];
+    const aktiv = bt.einfluesse?.ensemble_liga?.[d.liga];
+    const gewicht = bt.einfluesse?.quoten_gewicht_liga?.[d.liga];
+    const rows = Object.entries(modelle).filter(([,v]) => v.n).sort((a,b) => a[1].logloss - b[1].logloss);
+    const kal = bl?.modell?.kalibrierung;
+    const plot = (bins, name) => {
+      const x = p => 26 + p*160, y = p => 174 - p*160;
+      return `<div><h4 class="mini">${esc(name)}</h4><svg viewBox="0 0 202 201" role="img" aria-label="Kalibrierung ${esc(name)}: Prognose horizontal, beobachtete Häufigkeit vertikal" style="width:100%;max-width:230px"><path d="M26 14V174H186 M26 174L186 14" stroke="currentColor" fill="none" opacity=".4"/><g fill="currentColor" font-size="9"><text x="26" y="188">0 %</text><text x="160" y="188">100 %</text><text x="0" y="19">100 %</text></g>${bins.filter(b => b.n > 0).map(b => `<circle cx="${x(b.prognose)}" cy="${y(b.real)}" r="${Math.min(7, 2+Math.sqrt(b.n)/4)}" fill="#4387c7"><title>Prognose ${pct(b.prognose)}, real ${pct(b.real)}, n=${b.n}</title></circle>`).join("")}</svg></div>`;
+    };
+    technik += `<details class="mehr card technik"><summary>Unabhängiger Modellvergleich und Kalibrierung</summary><div class="mehr-inhalt">
+      <p class="small">Testjahr: ${esc(String(bt.saisons?.join(", ") || "–"))}. Optimierung: ${esc(String(bt.optimierungs_saisons?.join(", ") || "–"))}. Log-Loss und Brier: kleiner ist besser. xG und LightGBM sind Vergleichsmodelle, nicht automatisch aktiv.</p>
+      <p class="small">Aktives Ensemble: ${aktiv ? esc(aktiv.modell) + " · " + pct(aktiv.gewicht) : "Dixon-Coles allein"}. Quotenanteil dieser Liga: ${gewicht == null ? "–" : pct(gewicht)}. Verfügbare xG-Spiele (alle Ligen): ${bt.xg_spiele || 0}.</p>
+      <div class="tabelle-wrap"><table class="t"><thead><tr><th class="l">Modell</th><th>Spiele</th><th>Log-Loss</th><th>Brier</th><th>Ø Punkte</th></tr></thead><tbody>${rows.map(([name,v]) => `<tr><td class="l">${esc(name)}</td><td>${v.n}</td><td>${zahl(v.logloss,4)}</td><td>${zahl(v.brier,4)}</td><td>${zahl(v.punkte_schnitt,3)}</td></tr>`).join("")}</tbody></table></div>
+      ${kal ? `<p class="small">Kalibrierung der Endprognose: nahe der Diagonalen = verlässlich; Punktgröße = Stichprobe.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px">${kal.map((b,i) => plot(b,["Heimsieg","Remis","Auswärtssieg"][i])).join("")}</div>` : ""}
+      </div></details>`;
+  }
+  // Einmalige historische Versuche (nicht aktuelle Testwerte).
   // Eingebaut wird nur, was mehr Punkte bringt.
   const versuche = [
     ["Buchmacherquoten statt nur Rechenmodell", "1,28 → 1,34", true],
@@ -777,8 +795,8 @@ function zeichneTreffer() {
     ["Schüsse aufs Tor für die Teamstärke (Idee hinter Kickform)", "1,342 → 1,336 bis 1,345", false],
   ];
   technik += `
-      <details class="mehr card technik"><summary>Getestet: was eingebaut ist und was nicht</summary><div class="mehr-inhalt">
-        <div class="small">Jede Idee wird am Rückwärtstest gemessen (1./2. Bundesliga, 1.836 Spiele, nur mit dem Wissen vor jedem Spiel). Eingebaut wird nur, was mehr Kicktipp-Punkte bringt – Unterschiede unter etwa 0,03 Punkten pro Spiel sind bei dieser Spielzahl Zufall.</div>
+      <details class="mehr card technik"><summary>Historische Modellversuche (ältere Testdaten)</summary><div class="mehr-inhalt">
+        <div class="small">Ältere Vergleichswerte aus 1.836 Spielen der 1./2. Bundesliga; nicht mit dem neuen getrennten Testjahr gleichsetzen. Die aktuelle Bewertung steht im Modellvergleich.</div>
         ${versuche.map(([was, wert, drin]) => `<div class="grund small"><span>${drin ? "✓" : "✗"} ${esc(was)}</span><span class="wert">${esc(wert)}</span></div>`).join("")}
         <div class="small muted">✓ eingebaut · ✗ verworfen. Die Zusatz-Einflüsse (Form, Elo, Ruhetage …) prüft der Rückwärtstest jede Woche neu, siehe oben.</div>
         <div class="small muted">Tabellenprognose: ${(d.simulationen || 10000).toLocaleString("de")} simulierte Restsaisons (Zufallsschwankung etwa ±${d.simulationen >= 100000 ? "0,3" : "1"} Prozentpunkte). Einzelne Spiele werden nicht simuliert, sondern exakt berechnet.</div>
