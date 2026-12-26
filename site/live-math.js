@@ -70,22 +70,55 @@ function liveMinute(sp) {
   return Math.max(geschaetzteMinute(sp.anstoss), letzte);
 }
 
+function rangfolge(ordnung, pkt, tor, geg, ht, gt, paar, zufall) {
+  const T = ordnung.length;
+  const gleich = (a,b) => pkt[a] === pkt[b] && tor[a]-geg[a] === tor[b]-geg[b] && tor[a] === tor[b];
+  ordnung.sort((a,b) => pkt[b]-pkt[a] || (tor[b]-geg[b])-(tor[a]-geg[a]) || tor[b]-tor[a]);
+  for (let i=0; i<T;) {
+    let j=i+1;
+    while(j<T && gleich(ordnung[i], ordnung[j])) j++;
+    if(j-i>1) {
+      const gruppe=ordnung.slice(i,j);
+      const komplett=gruppe.every(a=>gruppe.every(b=>a===b || paar[a*T+b]>0));
+      const werte=new Map(gruppe.map(a=>{
+        let diff=0, aus=0, gesamt=0;
+        for(let b=0;b<T;b++) gesamt+=gt[b*T+a];
+        for(const b of gruppe) if(a!==b) {
+          diff+=ht[a*T+b]+gt[b*T+a]-gt[a*T+b]-ht[b*T+a];
+          aus+=gt[b*T+a];
+        }
+        return [a,[komplett?diff:0, komplett?aus:0, komplett?gesamt:0, zufall?Math.random():-a]];
+      }));
+      gruppe.sort((a,b)=>{
+        const x=werte.get(a),y=werte.get(b);
+        return y[0]-x[0] || y[1]-x[1] || y[2]-x[2] || y[3]-x[3];
+      });
+      ordnung.splice(i,j-i,...gruppe);
+    }
+    i=j;
+  }
+  return ordnung;
+}
+
 function simuliere(d) {
   const ids = Object.keys(d.teams).map(Number);
   const idx = Object.fromEntries(ids.map((id, i) => [id, i]));
   const T = ids.length, N = LIVE_SIMULATIONEN;
   const pkt0 = new Float64Array(T), tor0 = new Float64Array(T), geg0 = new Float64Array(T);
+  const ht0 = new Int16Array(T*T), gt0 = new Int16Array(T*T), paar = new Int16Array(T*T);
   // laufende Spiele NICHT als fertig zählen: Basis nur aus beendeten
   for (const s of d.spiele) {
     if (!s.beendet || !s.erg) continue;
     const h = idx[s.heim], g = idx[s.gast], [a, b] = s.erg;
+    ht0[h*T+g] += a; gt0[h*T+g] += b; paar[h*T+g]++;
     tor0[h] += a; geg0[h] += b; tor0[g] += b; geg0[g] += a;
     if (a > b) pkt0[h] += 3; else if (a < b) pkt0[g] += 3; else { pkt0[h]++; pkt0[g]++; }
   }
   // Verteilungen der offenen Spiele vorbereiten (kumulativ)
   const offen = [];
   for (const s of d.spiele) {
-    if (s.beendet || !s.prognose) continue;
+    if (s.beendet) continue;
+    if (!s.prognose) throw new Error("Fehlende Prognose für Spiel " + s.id);
     const p = s.prognose;
     let m, plusH = 0, plusG = 0;
     if (s.live && s.erg) {
@@ -97,38 +130,48 @@ function simuliere(d) {
     const k = m.length, kum = new Float64Array(k * k);
     let acc = 0;
     for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) { acc += m[i][j]; kum[i * k + j] = acc; }
+    paar[idx[s.heim]*T+idx[s.gast]]++;
     offen.push({ h: idx[s.heim], g: idx[s.gast], k, kum, plusH, plusG });
   }
   const platzZaehler = ids.map(() => new Float64Array(T));
   const pktSumme = new Float64Array(T);
   const pkt = new Float64Array(T), tor = new Float64Array(T), geg = new Float64Array(T);
   const ordnung = ids.map((_, i) => i);
-  const schluessel = new Float64Array(T);
+  const ht = new Int16Array(T*T), gt = new Int16Array(T*T);
+  const aufZaehler = ids.map(() => new Float64Array(T));
+  const gesperrt = new Set(d.nicht_aufstieg || []);
+  const punkteVerteilung = ids.map(() => new Int32Array(3*d.spiele.length+1));
   for (let n = 0; n < N; n++) {
-    pkt.set(pkt0); tor.set(tor0); geg.set(geg0);
+    pkt.set(pkt0); tor.set(tor0); geg.set(geg0); ht.set(ht0); gt.set(gt0);
     for (const o of offen) {
       const r = Math.random() * o.kum[o.kum.length - 1];
       let lo = 0, hi = o.kum.length - 1;
       while (lo < hi) { const mid = (lo + hi) >> 1; if (o.kum[mid] < r) lo = mid + 1; else hi = mid; }
       const a = Math.floor(lo / o.k) + o.plusH, b = (lo % o.k) + o.plusG;
+      ht[o.h*T+o.g] += a; gt[o.h*T+o.g] += b;
       tor[o.h] += a; geg[o.h] += b; tor[o.g] += b; geg[o.g] += a;
       if (a > b) pkt[o.h] += 3; else if (a < b) pkt[o.g] += 3; else { pkt[o.h]++; pkt[o.g]++; }
     }
-    for (let i = 0; i < T; i++) schluessel[i] = pkt[i] * 1e7 + (tor[i] - geg[i] + 500) * 1e4 + tor[i] * 10 + Math.random();
-    ordnung.sort((x, y) => schluessel[y] - schluessel[x]);
-    for (let r = 0; r < T; r++) platzZaehler[ordnung[r]][r]++;
-    for (let i = 0; i < T; i++) pktSumme[i] += pkt[i];
+    rangfolge(ordnung,pkt,tor,geg,ht,gt,paar,true);
+    let auf = 0;
+    for (let r = 0; r < T; r++) {
+      const i=ordnung[r];
+      platzZaehler[i][r]++;
+      if (!gesperrt.has(ids[i])) aufZaehler[i][auf++]++;
+    }
+    for (let i = 0; i < T; i++) { pktSumme[i] += pkt[i]; punkteVerteilung[i][pkt[i]]++; }
   }
   const erg = {};
   ids.forEach((id, i) => {
     const plaetze = Array.from(platzZaehler[i], (c) => c / N);
     const zonen = {};
-    for (const [name, pl] of Object.entries(d.zonen)) zonen[name] = pl.reduce((s, p) => s + plaetze[p - 1], 0);
+    for (const [name, pl] of Object.entries(d.zonen)) zonen[name] = pl.reduce((s, p) => s + (d.liga === "bl3" && ["Aufstieg","Relegation"].includes(name) ? (aufZaehler[i][p-1] || 0)/N : (plaetze[p-1] || 0)), 0);
+    function quantil(q) { let a=0; for(let j=0;j<punkteVerteilung[i].length;j++) { a+=punkteVerteilung[i][j]; if(a>=q*N) return j; } return null; }
     erg[id] = {
       punkte_schnitt: pktSumme[i] / N,
       platz_schnitt: plaetze.reduce((s, p, r) => s + p * (r + 1), 0),
       plaetze, zonen,
-      punkte_p10: null, punkte_p90: null,
+      punkte_p10: quantil(.1), punkte_p90: quantil(.9),
     };
   });
   return erg;
