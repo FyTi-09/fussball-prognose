@@ -365,7 +365,7 @@ function spielKarte(sp) {
   const vorher = sp.prognose_vorher;
   const live = sp.live ? liveWahrscheinlichkeit(sp) : null;
   let badges = "";
-  if (sp.live) badges += `<span class="badge live">Live ~${Math.round(live?.minute ?? 0)}'</span>`;
+  if (sp.live) badges += `<span class="badge live">Live ${sp.live_beobachtet && Math.abs(Date.now()-new Date(sp.live_beobachtet.stand).getTime()) <= 120000 ? "" : "~"}${Math.round(live?.minute ?? 0)}'</span>`;
   else if (sp.beendet) badges += `<span class="badge">Beendet</span>`;
   if (sp.ki) badges += ` <span class="badge">KI</span>`;
   let mitte;
@@ -396,6 +396,10 @@ function spielKarte(sp) {
 
   // Details
   const teile = [];
+  if (sp.aufstellung?.teams) {
+    const a=sp.aufstellung;
+    teile.push(`<div><h4>Aufstellung (API-Football)</h4><div class="small muted">Abgerufen ${esc(datum(a.stand))}; noch kein Einfluss auf die Modellprozente.</div><div class="zwei-spalten">${[ ['heim',h], ['gast',g] ].map(([rolle,t])=>{const x=a.teams[rolle];return x?`<div><b>${esc(t.kurz)} · ${esc(x.formation || '–')}</b><ol>${x.spieler.map(p=>`<li>${esc(p.name || '–')} · ${esc(p.position || '–')}</li>`).join('')}</ol></div>`:'';}).join('')}</div></div>`);
+  }
   if (live && ZUSTAND.liveVerlauf[sp.id]?.length > 1) {
     teile.push(`<div><h4>Verlauf der Siegchancen (seit Öffnen der Seite)</h4>${sparkline(ZUSTAND.liveVerlauf[sp.id])}</div>`);
   }
