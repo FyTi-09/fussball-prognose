@@ -127,7 +127,7 @@ def main() -> int:
                          "api_football": bool(config.API_FOOTBALL_KEY)},
              # ändert sich mit jeder neuen Programmversion der Seite -> App lädt sich neu
              "version": hashlib.sha1(b"".join((config.SEITE / f).read_bytes()
-                                              for f in ("index.html", "app.js", "style.css"))).hexdigest()[:12]}
+                                              for f in ("index.html", "app.js", "style.css", "live-math.js", "live-worker.js", "sw.js"))).hexdigest()[:12]}
     for liga, info in config.LIGEN.items():
         spiele = [s for s in saison_spiele if s.liga == liga]
         if not spiele:
