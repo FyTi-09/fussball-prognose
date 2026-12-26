@@ -83,6 +83,9 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True) -> dict:
     datensaetze = [{"liga": s.liga, "saison": s.saison, "h": s.tore_heim, "g": s.tore_gast,
                     "markt": markt.get(s.id), "var": {}} for _, b in wochen for s in b]
 
+    if not any(test(d) for d in datensaetze) or not any(optimierung(d) for d in datensaetze):
+        raise ValueError("Keine ausreichenden Test- und Optimierungsdaten")
+
     def rechne(merkmale: tuple) -> str:
         """Rückwärtstest einer Auswahl von Einflüssen; Ergebnis landet in datensaetze."""
         name = "+".join(merkmale) or "ohne"
@@ -105,8 +108,9 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True) -> dict:
                 continue
             lam, mu, rho = d["var"][name]
             m = ergebnis_matrix(lam, mu, rho)
-            if gewicht and d["markt"]:
-                m = passe_matrix_an(m, mische(tendenz(m), d["markt"], gewicht))
+            w = gewicht.get(d["liga"], 0.0) if isinstance(gewicht, dict) else gewicht
+            if w and d["markt"]:
+                m = passe_matrix_an(m, mische(tendenz(m), d["markt"], w))
             tipp = waehle_kicktipp(m)[0] if kicktipp else waehle_tipp(m)
             aus.append({"p": list(tendenz(m)), "tipp": list(tipp),
                         "h": d["h"], "g": d["g"]})
@@ -183,23 +187,44 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True) -> dict:
         finally:
             config.HALBWERTSZEIT_TAGE = alt
 
+    # Gewichte nach Halbwertszeitwahl auf Optimierungsdaten neu bewerten.
+    erlaubt = [w for w in GEWICHTE if w <= config.MAX_QUOTEN_GEWICHT]
+    gewicht_bewertung = {str(w): kennzahlen(eintraege(beste, w, mit_markt)) for w in GEWICHTE}
+    if sum(mit_markt(d) for d in datensaetze) >= 300:
+        bestes_gewicht = min(erlaubt, key=lambda w: gewicht_bewertung[str(w)]["logloss"])
+        if gewicht_bewertung["0.0"]["logloss"] - gewicht_bewertung[str(bestes_gewicht)]["logloss"] < MINDEST_VERBESSERUNG:
+            bestes_gewicht = 0.0
+    gewichte_liga = {}
+    kicktipp_gewichte = {}
+    for liga in config.LIGEN:
+        f_opt = lambda d, l=liga: mit_markt(d) and d["liga"] == l
+        if sum(f_opt(d) for d in datensaetze) < 300:
+            gewichte_liga[liga] = bestes_gewicht
+            continue
+        scores = {w: kennzahlen(eintraege(beste, w, f_opt))["logloss"] for w in erlaubt}
+        punkte = {w: kennzahlen(eintraege(beste, w, f_opt, kicktipp=True))["punkte_schnitt"] for w in erlaubt}
+        kandidat = min(scores, key=scores.get)
+        gewichte_liga[liga] = kandidat if scores.get(bestes_gewicht, float("inf")) - scores[kandidat] >= MINDEST_VERBESSERUNG else bestes_gewicht
+        kicktipp_gewichte[liga] = max(punkte, key=punkte.get)
+
     # 3) Endauswertung nur auf der nicht zur Auswahl verwendeten Saison
     je_liga = {}
     for liga in config.LIGEN:
         f = lambda d, l=liga: test(d) and d["liga"] == l  # noqa: E731
-        final = eintraege(beste, bestes_gewicht, f)
+        final = eintraege(beste, gewichte_liga, f)
         je_liga[liga] = {
             "modell": kennzahlen(final),
-            "kicktipp": kennzahlen(eintraege(beste, bestes_gewicht, f, kicktipp=True)),
+            "kicktipp": kennzahlen(eintraege(beste, gewichte_liga, f, kicktipp=True)),
             # Tab Tipprunde: Buchmacher voll (wo vorhanden), Kicktipp-optimaler Tipp
             "tipprunde": kennzahlen(eintraege(beste, 1.0, f, kicktipp=True)),
             "nur_modell_ohne_einfluesse": kennzahlen(eintraege("ohne", 0.0, f)),
             "grundregel": grundregel(final),
+            "kicktipp_experiment": kennzahlen(eintraege(beste, kicktipp_gewichte.get(liga, bestes_gewicht), f, kicktipp=True)),
         }
-        if config.LIGEN[liga].get("football_data"):
+        if any(test(d) and d["liga"] == liga and d["markt"] is not None for d in datensaetze):
             je_liga[liga]["nur_markt"] = kennzahlen(
                 eintraege(beste, 1.0, lambda d, l=liga: test(d) and d["liga"] == l and d["markt"] is not None))
-    gesamt = eintraege(beste, bestes_gewicht, test)
+    gesamt = eintraege(beste, gewichte_liga, test)
     ergebnis = {
         "stand": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "saisons": [test_saison],
@@ -212,13 +237,15 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True) -> dict:
             "aktiv": aktiv,
             "quoten_gewichte": {k: v.get("logloss") for k, v in gewicht_bewertung.items()},
             "quoten_gewicht": bestes_gewicht,
-            "spiele_mit_quoten": sum(1 for d in datensaetze if d["markt"]),
+            "spiele_mit_quoten": sum(1 for d in datensaetze if mit_markt(d)),
+            "quoten_gewicht_liga": gewichte_liga,
+            "kicktipp_gewicht_experiment": kicktipp_gewichte,
             "halbwertszeiten": {str(h): v.get("logloss") for h, v in hwz_bewertung.items()},
             "halbwertszeit": beste_hwz,
         },
     }
     einstellungen = {"merkmale": aktiv, "quoten_gewicht": bestes_gewicht, "halbwertszeit": beste_hwz,
-                     "stand": ergebnis["stand"]}
+                     "stand": ergebnis["stand"], "validierung_version": 2, "quoten_gewicht_liga": gewichte_liga}
     config.DATEN.mkdir(parents=True, exist_ok=True)
     (config.DATEN / "einstellungen.json").write_text(
         json.dumps(einstellungen, indent=2, ensure_ascii=False), encoding="utf-8")
