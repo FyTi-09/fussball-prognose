@@ -31,6 +31,7 @@ def kennzahlen(eintraege: list[dict]) -> dict:
     tendenz = exakt = differenz = punkte = 0
     brier = logloss = 0.0
     n_p = 0
+    bins = [[{"n": 0, "summe": 0.0, "treffer": 0} for _ in range(10)] for _ in range(3)]
     for e in eintraege:
         h, g, tipp = e["h"], e["g"], e["tipp"]
         wahr = tendenz_von(h, g)
@@ -42,8 +43,13 @@ def kennzahlen(eintraege: list[dict]) -> dict:
             exakt += 1
         punkte += kicktipp_punkte(tipp, h, g)
         p = e.get("p")
-        if p:
+        if p and len(p) == 3 and all(isinstance(x, (int, float)) and math.isfinite(x) and 0 <= x <= 1 for x in p) and abs(sum(p) - 1) < 0.002:
             n_p += 1
+            for k, x in enumerate(p):
+                b = bins[k][min(9, int(x * 10))]
+                b["n"] += 1
+                b["summe"] += x
+                b["treffer"] += int(k == wahr)
             brier += sum((p[k] - (1 if k == wahr else 0)) ** 2 for k in range(3))
             logloss += -math.log(max(p[wahr], 1e-9))
     erg = {
@@ -56,6 +62,7 @@ def kennzahlen(eintraege: list[dict]) -> dict:
     if n_p:
         erg["brier"] = round(brier / n_p, 4)
         erg["logloss"] = round(logloss / n_p, 4)
+        erg["kalibrierung"] = [[{"n": b["n"], "prognose": round(b["summe"] / b["n"], 4), "real": round(b["treffer"] / b["n"], 4)} for b in reihe if b["n"]] for reihe in bins]
     return erg
 
 
