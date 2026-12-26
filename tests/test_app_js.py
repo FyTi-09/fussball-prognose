@@ -18,7 +18,7 @@ pytestmark = pytest.mark.skipif(not shutil.which("node"), reason="node nicht ins
 
 def _js_funktionen() -> str:
     """Schneidet die reinen Rechenfunktionen aus app.js heraus."""
-    src = APP.read_text(encoding="utf-8")
+    src = (APP.parent / "live-math.js").read_text(encoding="utf-8") + "\n" + APP.read_text(encoding="utf-8")
     teile = []
     for name in ("poissonPmf", "matrix", "tendenzAus", "passeAn", "punkteFuer"):
         m = re.search(rf"^function {name}\(.*?^}}", src, re.S | re.M)
@@ -88,7 +88,7 @@ def test_gespeicherter_tipprunde_tipp_gleich_seite(markt):
 
 
 def test_live_matrix_vor_anpfiff_und_spielende():
-    src = APP.read_text(encoding="utf-8")
+    src = (APP.parent / "live-math.js").read_text(encoding="utf-8") + "\n" + APP.read_text(encoding="utf-8")
     live = re.search(r"^function liveMatrix\(.*?^}", src, re.S | re.M).group(0)
     js = _js_funktionen() + "\n" + live + """
       const p = {lam: 1.6, mu: 1.1, rho: -0.05, p: [0.6, 0.25, 0.15]};
