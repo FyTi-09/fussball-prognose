@@ -33,13 +33,13 @@ MINDEST_VERBESSERUNG = 0.001   # Log-Loss; kleinere Unterschiede gelten als Raus
 HALBWERTSZEITEN = [90, 120, 180, 240, 365]   # Tage; Standard steht in config
 
 
-def _teste_halbwertszeit(bestand, einfl, hwz: int) -> dict:
+def _teste_halbwertszeit(bestand, einfl, hwz: int, saisons) -> dict:
     """Rückwärtstest nur des Modells (ohne Quoten) mit einer bestimmten Halbwertszeit."""
     alt = config.HALBWERTSZEIT_TAGE
     config.HALBWERTSZEIT_TAGE = hwz
     try:
         start, eintraege = None, []
-        for saison in config.BACKTEST_SAISONS:
+        for saison in saisons:
             spiele = [s for s in bestand.spiele if s.saison == saison and s.gespielt]
             for block in _bloecke(spiele):
                 stichtag = min(s.anstoss for s in block) - timedelta(hours=1)
@@ -65,6 +65,13 @@ def _bloecke(spiele):
 
 
 def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True) -> dict:
+    saisons = sorted(set(config.BACKTEST_SAISONS))
+    if len(saisons) < 2:
+        raise ValueError("Mindestens zwei Backtest-Saisons erforderlich")
+    test_saison = saisons[-1]
+    optimierungs_saisons = saisons[:-1]
+    optimierung = lambda d: d["saison"] in optimierungs_saisons
+    test = lambda d: d["saison"] == test_saison
     basis = Einfluesse(bestand.spiele, bestand.pokal, MERKMALE)
     wochen = []   # je Woche: (Stichtag, Spiele)
     for saison in config.BACKTEST_SAISONS:
@@ -111,7 +118,7 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True) -> dict:
     def bewerte(merkmale):
         name = rechne(tuple(m for m in MERKMALE if m in merkmale))
         if name not in bewertung_var:
-            bewertung_var[name] = kennzahlen(eintraege(name))
+            bewertung_var[name] = kennzahlen(eintraege(name, filter_fn=optimierung))
             if ausgabe:
                 print(f"    {name}: Log-Loss {bewertung_var[name]['logloss']:.4f}")
         return name
@@ -138,11 +145,11 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True) -> dict:
     varianten = {beste: basis.mit(aktiv)}
 
     # 2) bestes Quoten-Gewicht (nur Spiele, für die es Quoten gibt)
-    mit_markt = lambda d: d["markt"] is not None  # noqa: E731
+    mit_markt = lambda d: optimierung(d) and d["markt"] is not None  # noqa: E731
     gewicht_bewertung = {
         str(w): kennzahlen(eintraege(beste, w, mit_markt)) for w in GEWICHTE
     }
-    if sum(1 for d in datensaetze if d["markt"]) >= 300:
+    if sum(1 for d in datensaetze if mit_markt(d)) >= 300:
         erlaubt = [w for w in GEWICHTE if w <= config.MAX_QUOTEN_GEWICHT]
         bestes_gewicht = min(erlaubt, key=lambda w: gewicht_bewertung[str(w)]["logloss"])
         if gewicht_bewertung["0.0"]["logloss"] - gewicht_bewertung[str(bestes_gewicht)]["logloss"] \
@@ -159,16 +166,27 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True) -> dict:
         if hwz == config.HALBWERTSZEIT_TAGE:
             hwz_bewertung[hwz] = bewertung_var[beste]
         else:
-            hwz_bewertung[hwz] = _teste_halbwertszeit(bestand, varianten[beste], hwz)
+            hwz_bewertung[hwz] = _teste_halbwertszeit(bestand, varianten[beste], hwz, optimierungs_saisons)
     beste_hwz = min(hwz_bewertung, key=lambda h: hwz_bewertung[h]["logloss"])
     standard = hwz_bewertung.get(config.HALBWERTSZEIT_TAGE)
     if standard and standard["logloss"] - hwz_bewertung[beste_hwz]["logloss"] < MINDEST_VERBESSERUNG:
         beste_hwz = config.HALBWERTSZEIT_TAGE
 
-    # 3) Endauswertung je Liga mit der gewählten Einstellung
+    # Gewählte Halbwertszeit tatsächlich für die Endauswertung verwenden.
+    if beste_hwz != config.HALBWERTSZEIT_TAGE:
+        alt = config.HALBWERTSZEIT_TAGE
+        try:
+            config.HALBWERTSZEIT_TAGE = beste_hwz
+            for d in datensaetze:
+                d["var"].pop(beste, None)
+            rechne(tuple(aktiv))
+        finally:
+            config.HALBWERTSZEIT_TAGE = alt
+
+    # 3) Endauswertung nur auf der nicht zur Auswahl verwendeten Saison
     je_liga = {}
     for liga in config.LIGEN:
-        f = lambda d, l=liga: d["liga"] == l  # noqa: E731
+        f = lambda d, l=liga: test(d) and d["liga"] == l  # noqa: E731
         final = eintraege(beste, bestes_gewicht, f)
         je_liga[liga] = {
             "modell": kennzahlen(final),
@@ -180,11 +198,12 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True) -> dict:
         }
         if config.LIGEN[liga].get("football_data"):
             je_liga[liga]["nur_markt"] = kennzahlen(
-                eintraege(beste, 1.0, lambda d, l=liga: d["liga"] == l and d["markt"] is not None))
-    gesamt = eintraege(beste, bestes_gewicht)
+                eintraege(beste, 1.0, lambda d, l=liga: test(d) and d["liga"] == l and d["markt"] is not None))
+    gesamt = eintraege(beste, bestes_gewicht, test)
     ergebnis = {
         "stand": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-        "saisons": config.BACKTEST_SAISONS,
+        "saisons": [test_saison],
+        "optimierungs_saisons": optimierungs_saisons,
         "gesamt": {"modell": kennzahlen(gesamt), "grundregel": grundregel(gesamt)},
         "je_liga": je_liga,
         "einfluesse": {
