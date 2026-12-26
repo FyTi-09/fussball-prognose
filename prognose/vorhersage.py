@@ -168,7 +168,7 @@ def prognose(modell: Modell, s: Spiel, einfl: Einfluesse,
     p = tendenz(m)
     tipp = waehle_tipp(m)
     kt_tipp, kt_erw = waehle_kicktipp(m)
-    flach = [(m[i, j], i, j) for i in range(6) for j in range(6)]
+    flach = [(m[i, j], i, j) for i in range(m.shape[0]) for j in range(m.shape[1])]
     flach.sort(reverse=True)
     erg = {
         "lam": round(lam, 3), "mu": round(mu, 3), "rho": round(modell.rho, 4),
