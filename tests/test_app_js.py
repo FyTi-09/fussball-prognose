@@ -85,3 +85,19 @@ def test_gespeicherter_tipprunde_tipp_gleich_seite(markt):
       const r = {{...REGEL_VORLAGEN.kicktipp, modus: "punkte"}};
       console.log(JSON.stringify(besterTipp({{prognose: {json.dumps(p)}}}, r)));"""
     assert _node(js)["tipp"] == p["tipp_tipprunde"]
+
+
+def test_live_matrix_vor_anpfiff_und_spielende():
+    src = APP.read_text(encoding="utf-8")
+    live = re.search(r"^function liveMatrix\(.*?^}", src, re.S | re.M).group(0)
+    js = _js_funktionen() + "\n" + live + """
+      const p = {lam: 1.6, mu: 1.1, rho: -0.05, p: [0.6, 0.25, 0.15]};
+      const a = liveMatrix(p, [0,0], 0);
+      const b = liveMatrix(p, [2,1], 60);
+      const c = liveMatrix(p, [2,1], 90);
+      console.log(JSON.stringify({start: tendenzAus(a), sum: b.flat().reduce((a,b)=>a+b,0), ende: c[0][0]}));
+    """
+    erg = _node(js)
+    assert erg["start"] == pytest.approx([0.6, 0.25, 0.15], abs=1e-9)
+    assert erg["sum"] == pytest.approx(1.0)
+    assert erg["ende"] == pytest.approx(1.0)
