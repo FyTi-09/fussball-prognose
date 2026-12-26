@@ -21,7 +21,7 @@ from .quoten import mische
 def trainiere(bestand: Datenbestand, einfl: Einfluesse, stichtag: datetime,
               start: np.ndarray | None = None) -> tuple[Modell, np.ndarray]:
     grenze = stichtag - timedelta(days=365 * (config.TRAININGS_VORJAHRE + 1))
-    spiele = [s for s in bestand.spiele if s.gespielt and grenze <= s.anstoss < stichtag]
+    spiele = [s for s in bestand.spiele if s.gespielt and grenze <= s.anstoss and s.anstoss + timedelta(hours=3) <= stichtag]
     team_ids: list[int] = []
     index: dict[int, int] = {}
     letzte_liga: dict[int, int] = {}
