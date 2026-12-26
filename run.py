@@ -16,7 +16,8 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-from prognose import archiv, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen
+from prognose import archiv, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen, xg
+from prognose.alternativ import Dynamisch
 from prognose.einfluesse import MERKMALE, Einfluesse
 from prognose.modell import ergebnis_matrix
 from prognose.vorhersage import passe_matrix_an, prognose, trainiere
@@ -67,11 +68,11 @@ def main() -> int:
     print(f"   {len(markt)} Spiele mit Quoten ({len(aktuell)} aktuell über The Odds API)")
 
     einst = lade_einstellungen()
-    veraltet = (einst is None or einst.get("validierung_version") != 2 or datetime.fromisoformat(einst["stand"])
+    veraltet = (einst is None or einst.get("validierung_version") != 3 or datetime.fromisoformat(einst["stand"])
                 < nun - timedelta(days=7))
     if (args.backtest or veraltet) and not args.nur_ki:
         print("3) Rückwärtstest (entscheidet, welche Einflüsse helfen) …")
-        backtest.lauf(bestand, markt)
+        backtest.lauf(bestand, markt, xg_daten=xg.lade(bestand, erneuern=True))
         einst = lade_einstellungen()
     print(f"   Aktive Einflüsse: {einst['merkmale'] or 'keine'}, Quoten-Gewicht: {einst['quoten_gewicht']}, "
           f"Halbwertszeit: {einst.get('halbwertszeit', config.HALBWERTSZEIT_TAGE)} Tage")
@@ -82,13 +83,20 @@ def main() -> int:
     einfl = Einfluesse(bestand.spiele, bestand.pokal, MERKMALE).mit(einst["merkmale"])
     modell, _ = trainiere(bestand, einfl, nun)
 
+    ensemble_liga = einst.get("ensemble_liga", {})
+    alternative = {name: Dynamisch(bestand.spiele, nun, hwz)
+                   for name, hwz in (("dynamisch90", 90), ("dynamisch180", 180))
+                   if any(e.get("modell") == name for e in ensemble_liga.values())}
     saison_spiele = [s for s in bestand.spiele if s.saison == config.AKTUELLE_SAISON]
     prognosen = {}
     matrizen = {}
     for s in saison_spiele:
         if s.gespielt:
             continue
-        p = prognose(modell, s, einfl, markt.get(s.id), einst.get("quoten_gewicht_liga", {}).get(s.liga, einst["quoten_gewicht"]))
+        ensemble = ensemble_liga.get(s.liga, {})
+        alt = alternative.get(ensemble.get("modell"))
+        p = prognose(modell, s, einfl, markt.get(s.id), einst.get("quoten_gewicht_liga", {}).get(s.liga, einst["quoten_gewicht"]),
+                      alternativ=alt.prognose(s) if alt else None, ensemble_gewicht=ensemble.get("gewicht", 0.0))
         prognosen[s.id] = p
         # für die Simulation: Matrix passend zu den (ggf. gemischten) Prozenten
         m = ergebnis_matrix(p["lam"], p["mu"], p["rho"])
