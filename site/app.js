@@ -119,10 +119,12 @@ async function liveAktualisieren() {
   }
   const nochLive = d.spiele.some((s) => s.live || istLiveFenster(s));
   if (geaendert || nochLive) {
-    const simulation = await simuliereAsynchron(d);
-    if (generation !== liveGeneration || daten() !== d) return;
-    ZUSTAND.liveSim[d.liga] = simulation;
-    ZUSTAND.liveStand = new Date();
+    try {
+      const simulation = await simuliereAsynchron(d);
+      if (generation !== liveGeneration || daten() !== d) return;
+      ZUSTAND.liveSim[d.liga] = simulation;
+      ZUSTAND.liveStand = new Date();
+    } catch (e) { console.warn('Live-Simulation vorübergehend nicht verfügbar', e); }
   }
   if (generation !== liveGeneration || daten() !== d) return;
   zeichne();
