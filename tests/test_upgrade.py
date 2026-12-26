@@ -46,3 +46,24 @@ def test_kalibrierung():
     erg = bewertung.kennzahlen([{"p": [0.6, 0.3, 0.1], "tipp": [1, 0], "h": 1, "g": 0}])
     assert erg["kalibrierung"][0] == [{"n": 1, "prognose": 0.6, "real": 1.0}]
     assert erg["kalibrierung"][1][0]["real"] == 0.0
+
+
+def test_dynamisches_modell_keine_zukunft():
+    from prognose.alternativ import Dynamisch
+    t = datetime(2026, 8, 1, 18, tzinfo=timezone.utc)
+    vergangen = Spiel(1, "bl3", 2026, 1, t-timedelta(days=7), 1, 2, 1, 2, True)
+    laufend = Spiel(2, "bl3", 2026, 2, t-timedelta(minutes=40), 1, 2, 5, 0, True)
+    zukunft = Spiel(3, "bl3", 2026, 3, t+timedelta(days=7), 1, 2, 0, 9, True)
+    a = Dynamisch([vergangen], t)
+    b = Dynamisch([vergangen, laufend, zukunft], t)
+    assert b.n == 1
+    assert np.allclose(a.matrix(zukunft), b.matrix(zukunft))
+    assert np.isclose(b.matrix(zukunft).sum(), 1)
+    assert np.all(b.matrix(zukunft) >= 0)
+
+
+def test_dynamisch_fehlende_xg_nicht_null():
+    from prognose.alternativ import Dynamisch
+    t = datetime(2026, 8, 1, 18, tzinfo=timezone.utc)
+    vergangen = Spiel(1, "bl3", 2026, 1, t-timedelta(days=7), 1, 2, 3, 0, True)
+    assert np.allclose(Dynamisch([vergangen], t).matrix(vergangen), Dynamisch([vergangen], t, xg={99:(0,0)}).matrix(vergangen))
