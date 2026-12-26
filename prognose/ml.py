@@ -8,7 +8,7 @@ import numpy as np
 from . import config
 from .bewertung import kennzahlen, tendenz_von
 from .modell import ergebnis_matrix, tendenz
-from .vorhersage import passe_matrix_an, waehle_kicktipp
+from .vorhersage import passe_matrix_an, waehle_tipp
 
 
 def _merkmale(d, name):
@@ -45,6 +45,6 @@ def vergleiche(datensaetze, name, optimierung, test):
             continue
         p = p / p.sum()
         m = passe_matrix_an(ergebnis_matrix(*d["var"][name]), tuple(p))
-        zeilen[d["liga"]].append({"p": list(p), "tipp": list(waehle_kicktipp(m)[0]),
+        zeilen[d["liga"]].append({"p": list(p), "tipp": list(waehle_tipp(m)),
                                   "h": d["h"], "g": d["g"]})
     return {liga: kennzahlen(z) for liga, z in zeilen.items() if z}
