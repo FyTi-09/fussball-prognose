@@ -18,6 +18,7 @@ from datetime import datetime, timedelta, timezone
 
 from prognose import archiv, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen, xg
 from prognose.alternativ import Dynamisch
+from prognose.namen import reserve
 from prognose.einfluesse import MERKMALE, Einfluesse
 from prognose.modell import ergebnis_matrix
 from prognose.vorhersage import passe_matrix_an, prognose, trainiere
@@ -132,8 +133,10 @@ def main() -> int:
         spiele = [s for s in saison_spiele if s.liga == liga]
         if not spiele:
             continue
-        sim = simulation.simuliere(liga, spiele, matrizen)
         team_ids = sorted({t for s in spiele for t in (s.heim_id, s.gast_id)})
+        nicht_aufstieg = [t for t in team_ids if liga == "bl3" and reserve(bestand.teams[t]["name"])]
+        sim = simulation.simuliere(liga, spiele, matrizen, nicht_aufstieg=nicht_aufstieg)
+        sensitiv = simulation.simuliere(liga, spiele, matrizen, n=20_000, seed=43, nicht_aufstieg=nicht_aufstieg, unsicherheit_sigma=0.12)
         tab = simulation.tabelle(spiele, team_ids)
         offen = [s for s in spiele if not s.gespielt]
         akt_spieltag = min((s.spieltag for s in offen), default=max(s.spieltag for s in spiele))
@@ -171,6 +174,8 @@ def main() -> int:
             "zonen": info["zonen"], "aktueller_spieltag": akt_spieltag,
             "spieltage": max(s.spieltag for s in spiele),
             "teams": teams, "spiele": spiele_aus, "tabelle": tab, "simulation": sim, "simulationen": config.SIMULATIONEN,
+            "nicht_aufstieg": nicht_aufstieg, "simulation_sensitivitaet": sensitiv,
+            "sensitivitaet_sigma": 0.12, "sensitivitaet_n": 20_000,
             "statistik_vorjahre": statistik.vorjahre(bestand.spiele, liga, config.AKTUELLE_SAISON),
             "liga_staerke": {"angriff": round(float(modell.liga_angriff[list(config.LIGEN).index(liga)]), 3),
                              "abwehr": round(float(modell.liga_abwehr[list(config.LIGEN).index(liga)]), 3)},
