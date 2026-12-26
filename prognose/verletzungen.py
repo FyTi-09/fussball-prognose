@@ -23,9 +23,9 @@ def lade(bestand: Datenbestand) -> dict[int, list[dict]]:
         return {}
     erg: dict[int, list[dict]] = {}
     kopf = {"x-apisports-key": config.API_FOOTBALL_KEY}
-    teams_saison = {t for s in bestand.spiele if s.saison == config.AKTUELLE_SAISON
-                    for t in (s.heim_id, s.gast_id)}
     for liga, info in config.LIGEN.items():
+        teams_saison = {t for s in bestand.spiele if s.saison == config.AKTUELLE_SAISON and s.liga == liga
+                        for t in (s.heim_id, s.gast_id)}
         try:
             r = requests.get(f"{API}/injuries", headers=kopf, timeout=30,
                              params={"league": info["api_football"], "season": config.AKTUELLE_SAISON})
@@ -57,8 +57,8 @@ def lade(bestand: Datenbestand) -> dict[int, list[dict]]:
                 datum = datetime.fromisoformat((eintrag.get("fixture") or {}).get("date", ""))
                 if datum < jetzt:
                     continue
-            except ValueError:
-                pass
+            except (ValueError, TypeError):
+                continue
             spieler = eintrag.get("player") or {}
             neu = {"name": spieler.get("name"), "art": spieler.get("type"),
                    "grund": spieler.get("reason")}
