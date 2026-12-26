@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import csv
 import io
+import math
 import time
 from datetime import datetime, timezone
 
@@ -44,7 +45,7 @@ def _wahrscheinlichkeiten(h, d, a) -> tuple[float, float, float] | None:
         q = [float(h), float(d), float(a)]
     except (TypeError, ValueError):
         return None
-    if min(q) <= 1.0:
+    if not all(math.isfinite(x) and x > 1.0 for x in q):
         return None
     inv = [1 / x for x in q]
     s = sum(inv)
@@ -156,7 +157,7 @@ def _odds_api_abfragen(bestand: Datenbestand) -> dict[int, tuple[float, float, f
             r.raise_for_status()
             daten = r.json()
         except (requests.RequestException, ValueError) as e:
-            print(f"  The Odds API ({liga}) nicht erreichbar: {e}")
+            print(f"  The Odds API ({liga}) nicht erreichbar: {type(e).__name__}")
             continue
         nach_liga = [s for s in bestand.spiele if s.liga == liga and not s.gespielt]
         for ev in daten:
@@ -181,7 +182,7 @@ def _odds_api_abfragen(bestand: Datenbestand) -> dict[int, tuple[float, float, f
             except (KeyError, ValueError):
                 continue
             s = ordne_spiel_zu(heim, gast, _kandidaten(nach_liga, liga, tag), bestand.teams)
-            if s and p:
+            if s and p and s.anstoss > datetime.now(timezone.utc):
                 erg[s.id] = p
     return erg
 
