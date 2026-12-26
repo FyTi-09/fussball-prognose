@@ -63,10 +63,11 @@ def main() -> int:
     markt = quoten.historisch(bestand)
     aktuell = quoten.aktuell_odds_api(bestand)
     markt.update(aktuell)   # The Odds API hat Vorrang (aktueller, auch 3. Liga)
+    markt.update(quoten.archiv_vor_anpfiff(bestand, markt, nun))
     print(f"   {len(markt)} Spiele mit Quoten ({len(aktuell)} aktuell über The Odds API)")
 
     einst = lade_einstellungen()
-    veraltet = (einst is None or datetime.fromisoformat(einst["stand"])
+    veraltet = (einst is None or einst.get("validierung_version") != 2 or datetime.fromisoformat(einst["stand"])
                 < nun - timedelta(days=7))
     if (args.backtest or veraltet) and not args.nur_ki:
         print("3) Rückwärtstest (entscheidet, welche Einflüsse helfen) …")
@@ -87,7 +88,7 @@ def main() -> int:
     for s in saison_spiele:
         if s.gespielt:
             continue
-        p = prognose(modell, s, einfl, markt.get(s.id), einst["quoten_gewicht"])
+        p = prognose(modell, s, einfl, markt.get(s.id), einst.get("quoten_gewicht_liga", {}).get(s.liga, einst["quoten_gewicht"]))
         prognosen[s.id] = p
         # für die Simulation: Matrix passend zu den (ggf. gemischten) Prozenten
         m = ergebnis_matrix(p["lam"], p["mu"], p["rho"])
