@@ -9,8 +9,9 @@
 
 const API = "https://api.openligadb.de";
 const LIVE_INTERVALL = 60_000;
-const LIVE_SIMULATIONEN = 10000;
+
 const QUELLE = "https://github.com/FyTi-09/fussball-prognose";   // für „Selbst nachprüfen“   // im Browser, jede Minute während der Spiele
+let liveGeneration = 0;
 const ZUSTAND = {
   index: null, daten: {}, treffer: null, backtest: null,
   liga: null, ansicht: "spieltag", spieltag: {}, team: null,
@@ -30,7 +31,7 @@ function datum(iso) {
   return `${TAGE[d.getDay()]} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}. ` +
     `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
-const tendenz = (h, g) => (h > g ? 0 : h === g ? 1 : 2);
+
 const daten = () => ZUSTAND.daten[ZUSTAND.liga];
 const team = (id) => daten().teams[id] || { name: "?", kurz: "?", logo: "" };
 const logo = (t) => (t.logo ? `<img src="${esc(t.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "");
@@ -42,71 +43,17 @@ async function ladeJson(pfad) {
 }
 
 /* ---------- Mathe: Ergebnis-Matrix wie in Python ---------- */
-function poissonPmf(k, l) {
-  let p = Math.exp(-l);
-  for (let i = 1; i <= k; i++) p *= l / i;
-  return p;
-}
-function matrix(lam, mu, rho = 0, n = 10) {
-  const m = [];
-  let s = 0;
-  for (let i = 0; i <= n; i++) {
-    m.push([]);
-    for (let j = 0; j <= n; j++) {
-      let v = poissonPmf(i, lam) * poissonPmf(j, mu);
-      if (i === 0 && j === 0) v *= Math.max(1 - lam * mu * rho, 1e-9);
-      if (i === 0 && j === 1) v *= Math.max(1 + lam * rho, 1e-9);
-      if (i === 1 && j === 0) v *= Math.max(1 + mu * rho, 1e-9);
-      if (i === 1 && j === 1) v *= Math.max(1 - rho, 1e-9);
-      m[i].push(v); s += v;
-    }
-  }
-  return m.map((z) => z.map((v) => v / s));
-}
-function tendenzAus(m) {
-  const t = [0, 0, 0];
-  m.forEach((z, i) => z.forEach((v, j) => { t[tendenz(i, j)] += v; }));
-  return t;
-}
-function passeAn(m, ziel) {
-  const alt = tendenzAus(m);
-  return m.map((z, i) => z.map((v, j) => { const k = tendenz(i, j); return alt[k] > 0 ? v * ziel[k] / alt[k] : v; }));
-}
+
+
+
+
 
 /* ---------- Live ---------- */
-function geschaetzteMinute(anstoss) {
-  const min = (Date.now() - new Date(anstoss).getTime()) / 60000;
-  if (min < 0) return 0;
-  if (min <= 47) return min;
-  if (min <= 62) return 45;               // Halbzeitpause
-  return Math.min(min - 17, 93);
-}
+
 // Bedingte Endergebnisverteilung: beobachtete Tore als Binomial-Ausdünnung
 // der vor Anpfiff marktangepassten Endergebnismatrix. Bei Minute 0 = Vorhersage.
-function liveMatrix(p, erg, minute) {
-  const [h, g] = erg;
-  const zeit = Math.max(0, Math.min(1, minute / 90));
-  const n = Math.max(10, h + 8, g + 8);
-  const basis = matrix(p.lam, p.mu, p.rho, n);
-  const m = p.p ? passeAn(basis, p.p) : basis;
-  const beobachtet = (total, k) => {
-    if (total < k) return 0;
-    let komb = 1;
-    for (let j = 1; j <= k; j++) komb *= (total - j + 1) / j;
-    return komb * Math.pow(zeit, k) * Math.pow(1 - zeit, total - k);
-  };
-  const rest = Array.from({length: n + 1}, (_, i) =>
-    Array.from({length: n + 1}, (_, j) =>
-      i + h <= n && j + g <= n
-        ? m[i+h][j+g] * beobachtet(i+h, h) * beobachtet(j+g, g) : 0));
-  const sum = rest.flat().reduce((a,b) => a+b, 0);
-  return sum > 0 && Number.isFinite(sum) ? rest.map(row => row.map(v => v / sum))
-    : matrix(p.lam * (1-zeit), p.mu * (1-zeit), 0, n);
-}
-function liveMinute(sp) {
-  const letzte = Math.max(0, ...(sp.tore || []).map(g => Number(g.minute) || 0));
-  return Math.max(geschaetzteMinute(sp.anstoss), letzte);
-}
+
+
 function liveWahrscheinlichkeit(sp) {
   const p = sp.prognose;
   if (!p || !sp.erg) return null;
@@ -131,7 +78,21 @@ function standAus(m) {
   return Date.now() >= new Date(m.matchDateTimeUTC || m.matchDateTime).getTime() ? [0, 0] : null;
 }
 
+function simuliereAsynchron(d) {
+  if (typeof Worker === "undefined") return Promise.resolve(simuliere(d));
+  return new Promise((resolve, reject) => {
+    let worker;
+    try { worker = new Worker("live-worker.js"); } catch (e) { reject(e); return; }
+    const timer = setTimeout(() => { worker.terminate(); reject(new Error("Live-Simulation: Zeitlimit")); }, 30000);
+    function fertig() { clearTimeout(timer); worker.terminate(); }
+    worker.onmessage = ({data}) => { fertig(); data.error ? reject(new Error(data.error)) : resolve(data.simulation); };
+    worker.onerror = (e) => { fertig(); reject(e); };
+    worker.postMessage(d);
+  }).catch(() => simuliere(d));
+}
+
 async function liveAktualisieren() {
+  const generation = ++liveGeneration;
   const d = daten();
   if (!d) return;
   const spieltage = new Set([d.aktueller_spieltag]);
@@ -140,6 +101,7 @@ async function liveAktualisieren() {
   for (const st of spieltage) {
     let liste;
     try { liste = await ladeJson(`${API}/getmatchdata/${d.liga}/${d.saison}/${st}`); } catch { continue; }
+    if (generation !== liveGeneration || daten() !== d) return;
     for (const m of liste) {
       const sp = d.spiele.find((s) => s.id === m.matchID);
       if (!sp) continue;
@@ -157,9 +119,12 @@ async function liveAktualisieren() {
   }
   const nochLive = d.spiele.some((s) => s.live || istLiveFenster(s));
   if (geaendert || nochLive) {
-    ZUSTAND.liveSim[d.liga] = simuliere(d);
+    const simulation = await simuliereAsynchron(d);
+    if (generation !== liveGeneration || daten() !== d) return;
+    ZUSTAND.liveSim[d.liga] = simulation;
     ZUSTAND.liveStand = new Date();
   }
+  if (generation !== liveGeneration || daten() !== d) return;
   zeichne();
   clearTimeout(ZUSTAND.liveTimer);
   if (nochLive) ZUSTAND.liveTimer = setTimeout(liveAktualisieren, LIVE_INTERVALL);
@@ -191,69 +156,7 @@ function tabelleJetzt(d) {
 }
 
 /* Live-Tabellenprognose: Restsaison im Browser simulieren */
-function simuliere(d) {
-  const ids = Object.keys(d.teams).map(Number);
-  const idx = Object.fromEntries(ids.map((id, i) => [id, i]));
-  const T = ids.length, N = LIVE_SIMULATIONEN;
-  const pkt0 = new Float64Array(T), tor0 = new Float64Array(T), geg0 = new Float64Array(T);
-  // laufende Spiele NICHT als fertig zählen: Basis nur aus beendeten
-  for (const s of d.spiele) {
-    if (!s.beendet || !s.erg) continue;
-    const h = idx[s.heim], g = idx[s.gast], [a, b] = s.erg;
-    tor0[h] += a; geg0[h] += b; tor0[g] += b; geg0[g] += a;
-    if (a > b) pkt0[h] += 3; else if (a < b) pkt0[g] += 3; else { pkt0[h]++; pkt0[g]++; }
-  }
-  // Verteilungen der offenen Spiele vorbereiten (kumulativ)
-  const offen = [];
-  for (const s of d.spiele) {
-    if (s.beendet || !s.prognose) continue;
-    const p = s.prognose;
-    let m, plusH = 0, plusG = 0;
-    if (s.live && s.erg) {
-      m = liveMatrix(p, s.erg, liveMinute(s));
-      [plusH, plusG] = s.erg;
-    } else {
-      m = passeAn(matrix(p.lam, p.mu, p.rho, 10), p.p);
-    }
-    const k = m.length, kum = new Float64Array(k * k);
-    let acc = 0;
-    for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) { acc += m[i][j]; kum[i * k + j] = acc; }
-    offen.push({ h: idx[s.heim], g: idx[s.gast], k, kum, plusH, plusG });
-  }
-  const platzZaehler = ids.map(() => new Float64Array(T));
-  const pktSumme = new Float64Array(T);
-  const pkt = new Float64Array(T), tor = new Float64Array(T), geg = new Float64Array(T);
-  const ordnung = ids.map((_, i) => i);
-  const schluessel = new Float64Array(T);
-  for (let n = 0; n < N; n++) {
-    pkt.set(pkt0); tor.set(tor0); geg.set(geg0);
-    for (const o of offen) {
-      const r = Math.random() * o.kum[o.kum.length - 1];
-      let lo = 0, hi = o.kum.length - 1;
-      while (lo < hi) { const mid = (lo + hi) >> 1; if (o.kum[mid] < r) lo = mid + 1; else hi = mid; }
-      const a = Math.floor(lo / o.k) + o.plusH, b = (lo % o.k) + o.plusG;
-      tor[o.h] += a; geg[o.h] += b; tor[o.g] += b; geg[o.g] += a;
-      if (a > b) pkt[o.h] += 3; else if (a < b) pkt[o.g] += 3; else { pkt[o.h]++; pkt[o.g]++; }
-    }
-    for (let i = 0; i < T; i++) schluessel[i] = pkt[i] * 1e7 + (tor[i] - geg[i] + 500) * 1e4 + tor[i] * 10 + Math.random();
-    ordnung.sort((x, y) => schluessel[y] - schluessel[x]);
-    for (let r = 0; r < T; r++) platzZaehler[ordnung[r]][r]++;
-    for (let i = 0; i < T; i++) pktSumme[i] += pkt[i];
-  }
-  const erg = {};
-  ids.forEach((id, i) => {
-    const plaetze = Array.from(platzZaehler[i], (c) => c / N);
-    const zonen = {};
-    for (const [name, pl] of Object.entries(d.zonen)) zonen[name] = pl.reduce((s, p) => s + plaetze[p - 1], 0);
-    erg[id] = {
-      punkte_schnitt: pktSumme[i] / N,
-      platz_schnitt: plaetze.reduce((s, p, r) => s + p * (r + 1), 0),
-      plaetze, zonen,
-      punkte_p10: null, punkte_p90: null,
-    };
-  });
-  return erg;
-}
+
 
 /* ---------- Zeichnen ---------- */
 function balken(p) {
@@ -854,7 +757,7 @@ function zeichneTreffer() {
         ${kennzahlTabelle([["Dein Tipp", deinTipp(bl)], ["Häufigstes Ergebnis statt Punkte-Tipp", bl?.modell], ["Modell ohne Einflüsse/Quoten", bl?.nur_modell_ohne_einfluesse], ["Nur Buchmacher", bl?.nur_markt], ["Immer 2:1", bl?.grundregel]])}
         <div class="small muted">Tordiff. = Tendenz und Tordifferenz richtig. Brier = Güte der Prozentangaben, 0 = perfekt, kleiner = besser.</div></div></details>
       <details class="mehr card technik"><summary>Wie sich das Modell selbst einstellt</summary><div class="mehr-inhalt">
-        <div class="small">Jede Woche prüft der Rückwärtstest, welche Zusatz-Einflüsse und wie viel Buchmacher-Anteil die Prognosen verbessern. Die Einflüsse werden Schritt für Schritt dazugenommen: immer der, der am meisten bringt, solange er den Log-Loss um mindestens 0,001 senkt (kleiner = besser). ✓ = aktiv. Stand ${esc(datum(bt.stand))}.</div>
+        <div class="small">Die Optimierung erfolgt auf älteren Spielzeiten; die ausgewiesene Testspielzeit wird nicht zur Auswahl verwendet. Jede Woche prüft der Rückwärtstest, welche Zusatz-Einflüsse und wie viel Buchmacher-Anteil die Prognosen verbessern. Die Einflüsse werden Schritt für Schritt dazugenommen: immer der, der am meisten bringt, solange er den Log-Loss um mindestens 0,001 senkt (kleiner = besser). ✓ = aktiv. Stand ${esc(datum(bt.stand))}.</div>
         <div><h4>Einflüsse einzeln getestet (Log-Loss gegenüber ohne)</h4>${getestet}<div class="small" style="margin-top:4px">Aktiv: <b>${e.aktiv.length ? e.aktiv.map((x) => NAMEN_E[x] || x).join(", ") : "keine"}</b></div></div>
         <div><h4>Anteil Buchmacherquoten (${e.spiele_mit_quoten} Spiele mit historischen Quoten)</h4>${gew}<div class="small" style="margin-top:4px">Gewählt: <b>${Math.round(e.quoten_gewicht * 100)} %</b></div></div>
       </div></details>`;
