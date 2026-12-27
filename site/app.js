@@ -58,10 +58,17 @@ function liveWahrscheinlichkeit(sp) {
   const p = sp.prognose;
   if (!p || !sp.erg) return null;
   const minute = liveMinute(sp);
-  const m = liveMatrix(p, sp.erg, minute);
-  const t = [0, 0, 0];
-  m.forEach((z, i) => z.forEach((v, j) => { t[tendenz(sp.erg[0] + i, sp.erg[1] + j)] += v; }));
-  return { p: t, minute };
+  return { p: szenarioChancen(p, sp.erg, minute), minute };
+}
+
+function szenarioChancen(prognose, stand, minute) {
+  const chancen = [0, 0, 0];
+  liveMatrix(prognose, stand, minute).forEach((reihe, heim) => {
+    reihe.forEach((wert, gast) => {
+      chancen[tendenz(stand[0] + heim, stand[1] + gast)] += wert;
+    });
+  });
+  return chancen;
 }
 function istLiveFenster(sp) {
   const start = new Date(sp.anstoss).getTime();
@@ -396,6 +403,23 @@ function spielKarte(sp) {
 
   // Details
   const teile = [];
+  if (p && !sp.beendet) {
+    teile.push(`<fieldset class="szenario"><legend>Was wäre, wenn?</legend>
+      <p class="small">Wähle einen angenommenen Spielstand und eine Minute für die Modellrechnung.</p>
+      <label>Spielminute <input name="minute" type="number" min="0" max="90" value="45" required></label>
+      <label>Heimtore <input name="heim" type="number" min="0" max="20" value="0" required></label>
+      <label>Gasttore <input name="gast" type="number" min="0" max="20" value="0" required></label>
+      <output aria-live="polite"></output></fieldset>`);
+  }
+  if (sp.prognoseverlauf?.length) {
+    const zeilen = sp.prognoseverlauf.map(({zeit, tipp, p}) =>
+      `<tr><td class="l">${esc(datum(zeit))}</td><td>${esc(tipp.join(":"))}</td>${p.map(w => `<td>${pct(w)}</td>`).join("")}</tr>`
+    ).join("");
+    teile.push(`<div><h4>Prognoseverlauf vor Anpfiff</h4>
+      <p class="small">Letzte gespeicherte Endprognose je Zeitfenster.</p>
+      <div class="tabelle-wrap"><table class="t"><thead><tr><th class="l">Stand</th><th>Tipp</th><th>Heimsieg</th><th>Remis</th><th>Auswärtssieg</th></tr></thead>
+      <tbody>${zeilen}</tbody></table></div></div>`);
+  }
   if (sp.aufstellung?.teams) {
     const a=sp.aufstellung;
     teile.push(`<div><h4>Aufstellung (API-Football)</h4><div class="small muted">Abgerufen ${esc(datum(a.stand))}; noch kein Einfluss auf die Modellprozente.</div><div class="zwei-spalten">${[ ['heim',h], ['gast',g] ].map(([rolle,t])=>{const x=a.teams[rolle];return x?`<div><b>${esc(t.kurz)} · ${esc(x.formation || '–')}</b><ol>${x.spieler.map(p=>`<li>${esc(p.name || '–')} · ${esc(p.position || '–')}</li>`).join('')}</ol></div>`:'';}).join('')}</div></div>`);
@@ -493,6 +517,22 @@ function zeichneSpieltag() {
     <div class="legende"><span><i style="background:var(--heim)"></i>Heimsieg</span><span><i style="background:var(--remis)"></i>Remis</span><span><i style="background:var(--gast)"></i>Gastsieg</span></div>
     ${highlights(spiele)}
     <div class="spiele">${spiele.map(spielKarte).join("") || '<div class="leer card">Keine Spiele.</div>'}</div>`;
+  inhalt.querySelectorAll(".szenario").forEach(feld => {
+    const id = Number(feld.closest(".spiel").dataset.id);
+    const spiel = spiele.find(s => s.id === id);
+    const {minute, heim, gast} = feld.elements;
+    const ausgabe = feld.querySelector("output");
+    function berechne() {
+      if (![minute, heim, gast].every(input => input.validity.valid)) {
+        ausgabe.textContent = "Gib eine ganze Minute von 0 bis 90 und je 0 bis 20 Tore ein.";
+        return;
+      }
+      const chancen = szenarioChancen(spiel.prognose, [heim.valueAsNumber, gast.valueAsNumber], minute.valueAsNumber);
+      ausgabe.textContent = `Heimsieg ${pct(chancen[0])} · Remis ${pct(chancen[1])} · Auswärtssieg ${pct(chancen[2])}`;
+    }
+    feld.addEventListener("input", berechne);
+    berechne();
+  });
   inhalt.querySelectorAll("[data-spring]").forEach((b) => b.addEventListener("click", () => {
     const karte = inhalt.querySelector(`.spiel[data-id="${b.dataset.spring}"]`);
     if (!karte) return;
@@ -792,6 +832,16 @@ function zeichneTreffer() {
       ${kal ? `<p class="small">Kalibrierung der Endprognose: nahe der Diagonalen = verlässlich; Punktgröße = Stichprobe.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px">${kal.map((b,i) => plot(b,["Heimsieg","Remis","Auswärtssieg"][i])).join("")}</div>` : ""}
       </div></details>`;
   }
+  const fair = tq?.fair_je_liga?.[d.liga] || {};
+  const horizon = tq?.horizonte_je_liga?.[d.liga] || {};
+  const fairRows = Object.entries(fair).map(([name,v]) => `<tr><td class="l">${esc(name)}</td><td>${v.basis.n}</td><td>${zahl(v.basis.punkte_schnitt,3)}</td><td>${zahl(v.variante.punkte_schnitt,3)}</td><td>${v.punkte_delta_ci95 ? v.punkte_delta_ci95.map(x=>zahl(x,3)).join(" bis ") : "zu wenig Wochen"}</td></tr>`).join("");
+  const horizonRows = Object.entries(horizon).flatMap(([h,vs]) => Object.entries(vs).map(([name,v]) => `<tr><td class="l">${esc(h)}</td><td>${esc(name)}</td><td>${v.n}</td><td>${zahl(v.punkte_schnitt,3)}</td><td>${v.logloss == null ? "–" : zahl(v.logloss,4)}</td></tr>`)).join("");
+  technik += `<details class="mehr card technik"><summary>Faire Vergleiche und Prognosezeitpunkt</summary><div class="mehr-inhalt">
+    <p class="small">Paarweiser Vergleich auf identischen Spielen. 95%-Intervall der Punktedifferenz per Wochen-Block-Bootstrap (ab acht Wochen); keine Garantie zukünftiger Leistung.</p>
+    ${fairRows ? `<div class="tabelle-wrap"><table class="t"><thead><tr><th>Variante</th><th>n</th><th>Endprognose</th><th>Variante</th><th>95%-Intervall Δ</th></tr></thead><tbody>${fairRows}</tbody></table></div>` : "<p>Keine gepaarten Daten.</p>"}
+    <p class="small">Nur tatsächlich gespeicherte Vor-Anpfiff-Stände; die Stichproben der Zeitfenster können sich unterscheiden.</p>
+    ${horizonRows ? `<div class="tabelle-wrap"><table class="t"><thead><tr><th>Zeitfenster</th><th>Variante</th><th>n</th><th>Ø Punkte</th><th>Log-Loss</th></tr></thead><tbody>${horizonRows}</tbody></table></div>` : "<p>Noch keine zeitbezogenen Daten.</p>"}
+    <p class="small">Historische CSV-Quoten besitzen keinen durchgängigen Abrufzeitnachweis. Rückwärtstest und tatsächlich archivierte Prognosen daher getrennt interpretieren.</p></div></details>`;
   // Einmalige historische Versuche (nicht aktuelle Testwerte).
   // Eingebaut wird nur, was mehr Punkte bringt.
   const versuche = [

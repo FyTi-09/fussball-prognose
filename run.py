@@ -75,6 +75,8 @@ def main() -> int:
         print("3) Rückwärtstest (entscheidet, welche Einflüsse helfen) …")
         backtest.lauf(bestand, markt, xg_daten=xg.lade(bestand, erneuern=True))
         einst = lade_einstellungen()
+    if einst is None:
+        einst = {"merkmale": [], "quoten_gewicht": 0.0, "halbwertszeit": config.HALBWERTSZEIT_TAGE}
     print(f"   Aktive Einflüsse: {einst['merkmale'] or 'keine'}, Quoten-Gewicht: {einst['quoten_gewicht']}, "
           f"Halbwertszeit: {einst.get('halbwertszeit', config.HALBWERTSZEIT_TAGE)} Tage")
 
@@ -160,6 +162,9 @@ def main() -> int:
                        "heim": s.heim_id, "gast": s.gast_id, "beendet": s.beendet,
                        "erg": [s.tore_heim, s.tore_gast] if s.tore_heim is not None else None,
                        "tore": s.tore}
+            verlauf = archiv.prognoseverlauf(arch.get(str(s.id), {}), s.anstoss)
+            if verlauf:
+                eintrag["prognoseverlauf"] = verlauf
             auf = aufstellung_daten.get(str(s.id), {})
             if auf.get("aufstellung"):
                 eintrag["aufstellung"] = auf["aufstellung"]

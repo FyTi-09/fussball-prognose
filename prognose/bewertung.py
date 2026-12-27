@@ -54,6 +54,8 @@ def kennzahlen(eintraege: list[dict]) -> dict:
             logloss += -math.log(max(p[wahr], 1e-9))
     erg = {
         "n": n,
+        "n_wahrscheinlichkeiten": n_p,
+        "tendenz_ci95": wilson(tendenz, n),
         "tendenz": round(tendenz / n, 4),
         "exakt": round(exakt / n, 4),
         "differenz": round(differenz / n, 4),
@@ -73,3 +75,15 @@ def grundregel(eintraege: list[dict]) -> dict:
     return kennzahlen([
         {"p": [0.44, 0.26, 0.30], "tipp": [2, 1], "h": e["h"], "g": e["g"]} for e in eintraege
     ])
+
+
+def wilson(treffer: int, n: int) -> list[float] | None:
+    """95%-Wilson-Intervall für eine Trefferquote; deskriptiv, ohne Zeitkorrektur."""
+    if n <= 0:
+        return None
+    z = 1.959963984540054
+    p = treffer / n
+    nenner = 1 + z*z/n
+    mitte = (p + z*z/(2*n))/nenner
+    rand = z * math.sqrt(p*(1-p)/n + z*z/(4*n*n))/nenner
+    return [round(max(0, mitte-rand), 4), round(min(1, mitte+rand), 4)]
