@@ -423,6 +423,14 @@ function spielKarte(sp) {
       const mi=p.markt_info||{};
       const marktStand=mi.stand ? esc(datum(mi.stand))+" · "+esc(mi.quelle||"Quelle unbekannt")+(mi.cache_fallback?" · letzter gültiger Cache":"") : "Kein nachgewiesener Abrufzeitpunkt";
       teile.unshift(`<div><h4>Tippqualität & Alternativen</h4><p><b>${bt.tipp.join(":")}</b> · ${zahl(bt.erw,3)} erwartete Punkte · ${pct(bt.exaktChance,1)} exakte Trefferchance</p><p class="small muted">Punktedifferenz zur besten anderen Punkte-Alternative: ${zahl(bt.abstand,3)} erwartete Punkte. Keine Garantie.</p><div class="tabelle-wrap"><table class="t"><thead><tr><th>Tipp</th><th>Ø Punkte</th></tr></thead><tbody>${bt.rangliste.map(x=>`<tr><td>${x.tipp.join(":")}</td><td>${zahl(x.erw,3)}</td></tr>`).join("")}</tbody></table></div><p class="small">Quoten: ${marktStand}</p><p class="small muted">Die Prognoselabor-Modelle werden separat geprüft, nicht automatisch als Tipp übernommen.</p></div>`);
+      const lab=Object.entries(p.labor||{}).filter(([n,v])=>v?.tipp&&v?.p);
+      if(lab.length){
+        const gleich=lab.filter(([n,v])=>v.tipp.join(":")===bt.tipp.join(":")).length;
+        const richtung=lab.filter(([n,v])=>tendenz(...v.tipp)===tendenz(...bt.tipp)).length;
+        teile.unshift(`<div><h4>Modellübereinstimmung</h4><div class="audit-grid"><div><span class="small muted">Gleicher Ergebnistipp</span><strong>${gleich} / ${lab.length}</strong></div><div><span class="small muted">Gleiche Tendenz</span><strong>${richtung} / ${lab.length}</strong></div></div><p class="small muted">Verwandte Testvarianten sind nicht unabhängig. Übereinstimmung ist keine Trefferwahrscheinlichkeit und bewertet nicht deine persönliche Punkteregel.</p><div class="tabelle-wrap"><table class="t"><thead><tr><th>Testvariante (4/3/2)</th><th>Tipp</th><th>1 / X / 2</th></tr></thead><tbody>${lab.map(([n,v])=>`<tr><td>${esc(n)}</td><td>${v.tipp.join(":")}</td><td>${v.p.map(x=>pct(x)).join(" / ")}</td></tr>`).join("")}</tbody></table></div></div>`);
+      }
+      const av=p.aufstellungsvergleich||{};
+      if(Object.keys(av).length)teile.push(`<div><h4>Startelf-Kontinuität</h4>${Object.entries(av).map(([rolle,v])=>`<p><b>${esc(rolle==="heim"?h.kurz:g.kurz)}</b>: ${v.gleiche} gleiche Spieler, ${v.wechsel} Wechsel gegenüber der letzten archivierten Startelf (${esc(datum(v.vergleich_anstoss))}).</p>`).join("")}<p class="small muted">Beschreibender Vergleich, kein nachgewiesener Leistungs- oder Prognoseeinfluss.</p></div>`);
       teile.unshift(entstehung(sp, bt), warum || `<div><h4>Begründung</h4><div class="small">Reines Modell aus Angriffs- und Abwehrstärke, Heimvorteil und Liga-Niveau.</div></div>`, einordnung(sp));
     }
   }
@@ -504,6 +512,20 @@ function uebersichtAuswahl(spiele, nun) {
   return {live, offen};
 }
 
+function fehlerHtml(d){
+  const f=ZUSTAND.treffer?.fehleranalyse?.[d.liga];
+  if(!f?.n)return '<p class="small muted">Noch keine auswertbaren Vorabtipps.</p>';
+  const labels={0:"Falsche Tendenz",2:"Nur Tendenz",3:"Tordifferenz",4:"Exakt"};
+  const qlabels={markt_belegt:"Markt mit Abrufzeit",markt_ohne_nachweis:"Markt ohne belegte Abrufzeit",ohne_markt:"Ohne Markt"};
+  const ep=f.erwartete_punkte;
+  return `<div class="card audit-panel"><p class="small muted">${f.n} echte Standardtipps (4/3/2), keine nachträgliche Rekonstruktion.</p><div class="diag-punkte">${[0,2,3,4].map(k=>`<div><span>${labels[k]}</span><b>${f.punkteverteilung[k]}</b><span>${pct(f.punkteverteilung[k]/f.n,1)}</span><i style="width:${100*f.punkteverteilung[k]/f.n}%"></i></div>`).join("")}</div>
+  <h4>Entwicklung</h4><div class="audit-grid">${[["Letzte 30",f.letzte_30],["30 davor",f.davor_30]].map(([n,v])=>`<div><span class="small muted">${n} (${v.n})</span><strong>${zahl(v.punkte_schnitt,3)}</strong><span>Ø Punkte</span></div>`).join("")}</div>
+  <p class="small">${ep?.n?`Auf ${ep.n} Spielen: ${zahl(ep.erwartet,3)} erwartete vs. ${zahl(ep.real,3)} tatsächliche Punkte.`:"Erwartete Punkte sind für ältere Archive nicht gespeichert."}</p>
+  <details><summary>Kalibrierung des empfohlenen Tipps</summary><p class="small muted">Vorhergesagte Tendenzchance gegenüber tatsächlich beobachteter Häufigkeit; kleine Stichproben sind nicht belastbar.</p><div class="tabelle-wrap"><table class="t"><thead><tr><th>Chance</th><th>n</th><th>Prognose</th><th>Real</th></tr></thead><tbody>${f.kalibrierung_tipp.map(v=>`<tr><td>${pct(v.von)}–${pct(v.bis)}</td><td>${v.n}</td><td>${pct(v.prognose,1)}</td><td>${pct(v.real,1)}</td></tr>`).join("")}</tbody></table></div><h4>Exakte Ergebnisse</h4><div class="tabelle-wrap"><table class="t"><thead><tr><th>Chance</th><th>n</th><th>Prognose</th><th>Real</th></tr></thead><tbody>${f.kalibrierung_exakt.map(v=>`<tr><td>${pct(v.von)}–${pct(v.bis)}</td><td>${v.n}</td><td>${pct(v.prognose,1)}</td><td>${pct(v.real,1)}</td></tr>`).join("")||'<tr><td colspan="4">Noch keine Daten</td></tr>'}</tbody></table></div></details>
+  <details><summary>Fehlertypen & Datenquellen</summary><p class="small muted">Unterschiedliche Spielmengen; kein kausaler Nachweis für Quotenwirkung.</p><div class="tabelle-wrap"><table class="t"><thead><tr><th>Tipp → Ergebnis</th><th>1</th><th>X</th><th>2</th></tr></thead><tbody>${f.tendenzmatrix.map((r,i)=>`<tr><td>${["1","X","2"][i]}</td>${r.map(n=>`<td>${n}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${Object.entries(f.quellengruppen).map(([k,v])=>`<p>${esc(qlabels[k]||k)}: ${v.n} Spiele · ${zahl(v.punkte_schnitt,3)} Ø Punkte</p>`).join("")}</details>
+  <details><summary>Größte Überraschungen</summary><p class="small muted">Fehlprognosen nach vorheriger Tendenzchance sortiert; kein Beleg für einzelne Ursachen.</p>${f.ueberraschungen.map(v=>`<p><b>${esc(team(v.heim)?.kurz||String(v.heim))} – ${esc(team(v.gast)?.kurz||String(v.gast))}</b> · Tipp ${v.tipp.join(":")} · Ergebnis ${v.ergebnis.join(":")} · ${pct(v.chance)} Tendenzchance</p>`).join("")||"<p>Keine auswertbaren Überraschungen.</p>"}</details></div>`;
+}
+
 function laborHtml(d) {
   const tq=ZUSTAND.treffer, q=tq?.datenstatus?.[d.liga], l=tq?.labor?.[d.liga]||{}, st=tq?.tipp_stichtage?.[d.liga];
   const phase=ZUSTAND.backtest?.marktphasen?.[d.liga];
@@ -524,6 +546,7 @@ function zeichneAnalyse() {
     <section class="score-summary"><span>ECHTE PROGNOSEN · ${k ? k.n+" Spiele" : "Noch keine Auswertung"}</span><div><strong>${k ? pct(k.tendenz,1):"–"}</strong><span>richtige Tendenz</span></div><p>Vor Anpfiff gespeicherte Tipps, getrennt vom historischen Rückwärtstest.</p></section>
     <section class="score-section"><h2>Auswertung öffnen</h2><div class="score-menu">
       ${[["treffer","01","Prognosequalität","Trefferquote, Modellvergleich und 72-/24-Stunden-Stände"],["teams","02","Mannschaften","Form, Stärke und Elo-Verlauf je Verein"],["statistik","03","Ligastatistik","Tore, Serien und Saisonvergleich"]].map(([a,n,t,z])=>`<button data-ansicht="${a}"><span class="score-menu-num">${n}</span><span><b>${t}</b><small>${z}</small></span><span aria-hidden="true">›</span></button>`).join("")}</div></section>
+    <section class="score-section"><h2>Fehleranalyse</h2>${fehlerHtml(d)}</section>
     <section class="score-section"><h2>Prognoselabor & Datenqualität</h2>${laborHtml(d)}</section>
     <p class="score-note">Alle Berechnungen und Quellen bleiben nachvollziehbar. Historische Testergebnisse sind keine Garantie für künftige Treffer.</p>`;
   inhalt.querySelectorAll("[data-ansicht]").forEach(b=>b.addEventListener("click",()=>zeigeAnsicht(b.dataset.ansicht)));

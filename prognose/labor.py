@@ -85,8 +85,11 @@ def kandidaten(p, spiel, modelle):
         m=kalibriere_tore(basis,markt,totals)
         if m is not None:
             erg["mehrmarkt_1x2_ueber25"]=variante(m)
+    familien=[basis]
     for c in (.1,.2):
         m=bivariates_poisson(p["lam"],p["mu"],c)
+        if c==.1:
+            familien.append(m)
         name=f"bivariat_{int(c*100)}"
         erg[name]=variante(m)
         if markt:
@@ -96,11 +99,18 @@ def kandidaten(p, spiel, modelle):
         if name == "xg120" and spiel.liga not in ("bl1", "bl2"):
             continue
         alt = modell.matrix(spiel)
+        if name=="dynamisch90":
+            familien.append(alt)
         for w in (0.5, 1.0):
             m = (1-w)*basis + w*alt
             erg[f"{name}_matrix_{int(w*100)}"] = variante(m)
             if markt:
                 erg[f"{name}_matrix_{int(w*100)}_markt"] = variante(passe_matrix_an(m, tuple(markt)))
+    # Gleichgewichtete drei Modellfamilien; keine nachträgliche Auswahl.
+    mix=np.mean(familien,axis=0)
+    erg["familien_ensemble"]=variante(mix)
+    if markt:
+        erg["familien_ensemble_markt"]=variante(passe_matrix_an(mix,tuple(markt)))
     return erg
 
 
