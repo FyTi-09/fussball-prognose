@@ -22,6 +22,7 @@ from datetime import datetime, timedelta, timezone
 
 from . import config, ml, labor, tippwahl
 from .alternativ import Dynamisch
+from .hierarchie import Hierarchie
 from .bewertung import grundregel, kennzahlen
 from .daten import Datenbestand
 from .einfluesse import MERKMALE, Einfluesse
@@ -106,6 +107,7 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
         modelle = {
             "dynamisch90": Dynamisch(bestand.spiele, stichtag, 90),
             "dynamisch180": Dynamisch(bestand.spiele, stichtag, 180),
+            "hierarchie150": Hierarchie(bestand.spiele,stichtag,150),
         }
         if xg_daten:
             modelle["xg120"] = Dynamisch(bestand.spiele, stichtag, 120, xg=xg_daten)

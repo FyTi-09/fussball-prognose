@@ -9,6 +9,7 @@ from datetime import datetime
 import numpy as np
 from . import config, mehrmarkt
 from .alternativ import Dynamisch
+from .hierarchie import Hierarchie
 from .bewertung import kennzahlen, kicktipp_punkte
 from .modell import ergebnis_matrix, tendenz
 from .vorhersage import passe_matrix_an, waehle_kicktipp
@@ -113,6 +114,8 @@ def kandidaten(p, spiel, modelle):
         for w in (0.5, 1.0):
             m = (1-w)*basis + w*alt
             erg[f"{name}_matrix_{int(w*100)}"] = variante(m)
+            if name=="hierarchie150":
+                erg[f"{name}_matrix_{int(w*100)}"]["info"]=modell.info(spiel)
             if markt:
                 erg[f"{name}_matrix_{int(w*100)}_markt"] = variante(passe_matrix_an(m, tuple(markt)))
     # Gleichgewichtete drei Modellfamilien; keine nachträgliche Auswahl.
@@ -125,6 +128,7 @@ def kandidaten(p, spiel, modelle):
 
 def modelle(bestand, nun, xg):
     aus = {f"dynamisch{h}": Dynamisch(bestand.spiele, nun, h) for h in (90, 180)}
+    aus["hierarchie150"] = Hierarchie(bestand.spiele,nun,150)
     if xg:
         kandidat = Dynamisch(bestand.spiele, nun, 120, xg=xg)
         if kandidat.xg_n:
