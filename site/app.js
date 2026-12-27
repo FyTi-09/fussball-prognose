@@ -15,7 +15,7 @@ let liveGeneration = 0;
 let ligaGeneration = 0;
 const ZUSTAND = {
   index: null, daten: {}, treffer: null, backtest: null,
-  liga: null, ansicht: "spieltag", spieltag: {}, team: null,
+  liga: null, ansicht: "uebersicht", spielfilter: "alle", spielsuche: "", spieltag: {}, team: null,
   offen: new Set(), liveVerlauf: {}, liveTimer: null, liveSim: {}, liveStand: null,
 };
 const $ = (s, el = document) => el.querySelector(s);
@@ -450,7 +450,7 @@ function spielKarte(sp) {
       <div class="team gast"><span>${esc(g.kurz)}</span>${logo(g)}</div>
     </div>
     ${unten}
-    ${teile.length ? `<details class="mehr"${offen}><summary>Details</summary><div class="mehr-inhalt">${teile.join("")}</div></details>` : ""}
+    ${teile.length ? `<details class="mehr"${offen}><summary>Analyse & Details</summary><div class="mehr-inhalt">${teile.join("")}</div></details>` : ""}
   </article>`;
 }
 
@@ -484,23 +484,114 @@ function highlights(spiele) {
   return `<div class="highlights">${karten.map(([t, n, z, id]) => `<button class="card highlight" data-spring="${id}"><div class="label">${esc(t)}</div><div class="name">${esc(n)}</div><div class="small muted">${esc(z)}</div></button>`).join("")}</div>`;
 }
 
+const ANSICHTEN = {uebersicht:"Übersicht", spieltag:"Spiele & Prognosen", tipprunde:"Mein Tippzettel", tabelle:"Tabelle & Saisonprognose", teams:"Mannschaften", statistik:"Ligastatistik", treffer:"Prognosequalität"};
+function zeigeAnsicht(ansicht, oben = true) {
+  if (!Object.hasOwn(ANSICHTEN, ansicht)) return;
+  ZUSTAND.ansicht = ansicht;
+  $("#ansichten").classList.remove("mehr-offen");
+  $("#nav-more").setAttribute("aria-expanded", "false");
+  speichereWahl(); zeichne();
+  if (oben) scrollTo({top:0});
+}
+
+function uebersichtAuswahl(spiele, nun) {
+  const live = spiele.filter(s => s.live && !s.beendet);
+  const offen = spiele.filter(s => !s.beendet && !s.live && new Date(s.anstoss).getTime() >= nun)
+    .sort((a,b) => a.anstoss.localeCompare(b.anstoss) || a.id-b.id);
+  return {live, offen};
+}
+
+function zeichneUebersicht() {
+  const d = daten();
+  const {live, offen} = uebersichtAuswahl(d.spiele, Date.now());
+  const naechste = [...live, ...offen].slice(0, 5);
+  const st = d.aktueller_spieltag, runde = d.spiele.filter(s => s.st === st);
+  const fertig = runde.filter(s => s.beendet).length;
+  const tab = tabelleJetzt(d).slice(0,5);
+  const q = ZUSTAND.treffer?.je_liga?.[d.liga];
+  const k = q?.tipprunde?.n ? q.tipprunde : q?.kicktipp?.n ? q.kicktipp : null;
+  const prog = offen.filter(s => s.prognose);
+  const mitMarkt = prog.filter(s => s.prognose.p_markt).length;
+  const link = (a,t) => `<button class="text-btn" data-ansicht="${a}">${t} <span aria-hidden="true">→</span></button>`;
+  const zeile = s => {
+    const h = team(s.heim), g = team(s.gast), lw = s.live ? liveWahrscheinlichkeit(s) : null;
+    const bt = !s.live && s.prognose ? besterTipp(s, ladeRegel()) : null;
+    return `<button class="dashboard-match" data-match="${s.id}" data-runde="${s.st}">
+      <span class="match-date">${s.live ? '<span class="badge live">Live</span>' : esc(datum(s.anstoss))}<small>${s.st}. Spieltag</small></span>
+      <span class="match-teams"><span>${logo(h)}${esc(h.kurz)}</span><span>${logo(g)}${esc(g.kurz)}</span></span>
+      <span class="match-value"><small>${s.live ? "Spielstand" : bt ? "Dein Tipp" : "Prognose"}</small><strong>${s.live && s.erg ? s.erg.join(":") : bt ? bt.tipp.join(":") : "–"}</strong></span>
+      ${lw || bt ? `<span class="match-chance">${balken((lw || bt).p)}</span>` : '<span class="match-chance muted">Noch keine Daten</span>'}
+      <span class="match-arrow" aria-hidden="true">›</span></button>`;
+  };
+  inhalt.innerHTML = `
+    <section class="overview-hero">
+      <div><p class="eyebrow">SAISON ${d.saison}/${String((d.saison+1)%100).padStart(2,"0")}</p><h2>${esc(d.name)} auf einen Blick</h2><p>${st}. Spieltag · ${fertig} von ${runde.length} Spielen beendet${live.length ? ` · ${live.length} live` : ""}</p><button class="hero-btn" data-ansicht="spieltag">Spieltag öffnen <span aria-hidden="true">→</span></button></div>
+      <div class="hero-progress"><span>Spieltag-Fortschritt</span><strong>${fertig}<small> / ${runde.length}</small></strong><div class="progress-track"><i style="width:${runde.length ? fertig/runde.length*100 : 0}%"></i></div></div>
+    </section>
+    <div class="overview-kpis">
+      <button class="card overview-kpi" data-ansicht="spieltag"><span>Live-Spiele</span><strong>${live.length}</strong><small>Aktueller Spielstand</small></button>
+      <button class="card overview-kpi" data-ansicht="tipprunde"><span>Nächste Prognosen</span><strong>${prog.length}</strong><small>${mitMarkt} mit Marktquoten · gesamte Restsaison</small></button>
+      <button class="card overview-kpi" data-ansicht="treffer"><span>Tendenz richtig</span><strong>${k ? pct(k.tendenz,1) : "–"}</strong><small>${k ? k.n+" archivierte Tipps" : "Keine ausgewerteten Tipps"}</small></button>
+    </div>
+    <div class="overview-columns">
+      <section class="card overview-panel"><div class="panel-head"><div><p class="eyebrow">SPIELPLAN</p><h3>Live & als Nächstes</h3></div>${link("spieltag","Alle Spiele")}</div>
+      <div class="dashboard-matches">${naechste.length ? naechste.map(zeile).join("") : '<p class="panel-empty">Keine kommenden Spiele verfügbar.</p>'}</div>
+      <div class="panel-foot"><span>1 · Heimsieg</span><span>X · Remis</span><span>2 · Auswärtssieg</span></div></section>
+      <section class="card overview-panel"><div class="panel-head"><div><p class="eyebrow">STAND HEUTE</p><h3>Top 5 der Liga</h3></div>${link("tabelle","Tabelle")}</div>
+        <div class="mini-standings">${tab.map(z=>`<div><span class="muted">${z.platz}</span><span class="mini-team">${logo(team(z.id))}${esc(team(z.id).kurz)}</span><b>${z.pkt}</b><small>Pkt.</small></div>`).join("") || '<p class="panel-empty">Keine Tabelle verfügbar.</p>'}</div></section>
+    </div>
+    <section class="card overview-panel overview-tools"><div class="panel-head"><div><p class="eyebrow">AUSWERTUNG</p><h3>Deine Werkzeuge</h3></div></div>
+      <div class="tool-grid">${[["tipprunde","Tippzettel","Tipps vorbereiten und kopieren"],["teams","Mannschaften","Stärke, Form und Teamvergleich"],["statistik","Statistik","Saisonwerte und Trends"],["treffer","Prognosequalität","Trefferquote und Stichtage"]].map(([a,t,z])=>`<button data-ansicht="${a}"><strong>${t}</strong><small>${z}</small><span aria-hidden="true">→</span></button>`).join("")}</div></section>`;
+  inhalt.querySelectorAll("[data-ansicht]").forEach(b=>b.addEventListener("click",()=>zeigeAnsicht(b.dataset.ansicht)));
+  inhalt.querySelectorAll("[data-match]").forEach(b=>b.addEventListener("click",()=>{
+    ZUSTAND.spieltag[d.liga]=+b.dataset.runde; ZUSTAND.spielfilter="alle"; ZUSTAND.spielsuche="";
+    ZUSTAND.offen.add(+b.dataset.match); zeigeAnsicht("spieltag",false);
+    inhalt.querySelector(`.spiel[data-id="${b.dataset.match}"]`)?.scrollIntoView({block:"start"});
+  }));
+}
+
+function spielStatus(s) { return s.beendet ? "beendet" : s.live ? "live" : "offen"; }
+function passtSpiel(filter, suche, status, namen) {
+  return (filter === "alle" || status === filter) && namen.toLocaleLowerCase("de").includes(suche.trim().toLocaleLowerCase("de"));
+}
+
 function zeichneSpieltag() {
   const d = daten();
   const st = ZUSTAND.spieltag[d.liga] ?? d.aktueller_spieltag;
   const spiele = d.spiele.filter((s) => s.st === st).sort((a, b) => a.anstoss.localeCompare(b.anstoss) || a.id - b.id);
   const live = spiele.some((s) => s.live);
+  const gruppen = new Map();
+  spiele.forEach(s => { const tag = new Date(s.anstoss).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"}); if (!gruppen.has(tag)) gruppen.set(tag,[]); gruppen.get(tag).push(s); });
   inhalt.innerHTML = `
     <div class="spieltag-nav">
       <button class="icon-btn" data-st="${st - 1}" ${st <= 1 ? "disabled" : ""} aria-label="Vorheriger Spieltag">‹ ${st - 1 >= 1 ? st - 1 : ""}</button>
-      <h2>${st}. Spieltag ${live ? '<span class="badge live">Live</span>' : ""}</h2>
+      <div class="round-select"><label for="runde">Spieltag wählen</label><select id="runde">${Array.from({length:d.spieltage},(_,i)=>`<option value="${i+1}" ${i+1===st?"selected":""}>${i+1}. Spieltag${i+1===d.aktueller_spieltag?" · aktuell":""}</option>`).join("")}</select></div>
       <button class="icon-btn" data-st="${st + 1}" ${st >= d.spieltage ? "disabled" : ""} aria-label="Nächster Spieltag">${st + 1 <= d.spieltage ? st + 1 : ""} ›</button>
     </div>
     <div class="legende"><span><i style="background:var(--heim)"></i>Heimsieg</span><span><i style="background:var(--remis)"></i>Remis</span><span><i style="background:var(--gast)"></i>Gastsieg</span></div>
-    ${highlights(spiele)}
-    <div class="spiele">${spiele.map(spielKarte).join("") || '<div class="leer card">Keine Spiele.</div>'}</div>`;
+    <div class="spiel-filter card"><label>Verein suchen<input id="spiel-suche" type="search" placeholder="Vereinsname" value="${esc(ZUSTAND.spielsuche)}"></label><label>Status<select id="spiel-filter">${[["alle","Alle Spiele"],["offen","Ausstehend"],["live","Live"],["beendet","Beendet"]].map(([v,n])=>`<option value="${v}" ${v===ZUSTAND.spielfilter?"selected":""}>${n}</option>`).join("")}</select></label><span id="spiel-anzahl" role="status" class="small muted"></span></div>
+    <details class="card round-highlights"><summary>Highlights dieses Spieltags</summary>${highlights(spiele)||'<p class="small muted">Für diesen Spieltag sind keine Highlights verfügbar.</p>'}</details>
+    <div class="spiele">${[...gruppen].map(([tag,liste])=>`<section class="spiel-gruppe"><h3>${esc(tag)}</h3><div class="spiel-raster">${liste.map(spielKarte).join("")}</div></section>`).join("")}</div><div class="card leer" id="spiel-leer" hidden>Keine passenden Spiele.</div>`;
+  const suche = $("#spiel-suche"), filter = $("#spiel-filter");
+  const anwenden = () => {
+    ZUSTAND.spielsuche = suche.value; ZUSTAND.spielfilter = filter.value;
+    let n=0;
+    inhalt.querySelectorAll(".spiel").forEach(k => {
+      const s=spiele.find(s=>s.id===+k.dataset.id);
+      if(!s)return;
+      const h=team(s.heim),g=team(s.gast);
+      k.hidden=!passtSpiel(filter.value,suche.value,spielStatus(s),[h.name,h.kurz,g.name,g.kurz].join(" "));
+      if(!k.hidden)n++;
+    });
+    inhalt.querySelectorAll(".spiel-gruppe").forEach(g=>g.hidden=!g.querySelector(".spiel:not([hidden])"));
+    $("#spiel-anzahl").textContent=`${n} von ${spiele.length} Spielen`; $("#spiel-leer").hidden=n>0;
+  };
+  suche.addEventListener("input",anwenden);filter.addEventListener("change",anwenden);anwenden();
+  $("#runde").addEventListener("change",e=>{ZUSTAND.spieltag[d.liga]=+e.target.value;zeichne();});
   inhalt.querySelectorAll("[data-spring]").forEach((b) => b.addEventListener("click", () => {
     const karte = inhalt.querySelector(`.spiel[data-id="${b.dataset.spring}"]`);
     if (!karte) return;
+    suche.value=""; filter.value="alle"; anwenden();
     const det = karte.querySelector("details.mehr");
     if (det) det.open = true;
     karte.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -600,6 +691,11 @@ function zeichneTabelle() {
     <td>${z.tore}:${z.gegentore}</td><td><b>${z.pkt}</b></td></tr>`).join("");
 
   inhalt.innerHTML = `
+    <div class="abschnitt"><h3>Aktuelle Tabelle ${liveAktiv ? '<span class="badge live">Live</span>' : ""}</h3>
+      <span class="small muted">${liveAktiv ? "laufende Spiele mit aktuellem Stand" : ""}</span></div>
+    <div class="card tabelle-wrap"><table class="t">
+      <thead><tr><th>#</th><th class="l">Team</th><th>Sp</th><th>S</th><th>U</th><th>N</th><th>Tore</th><th>Diff</th><th>Pkt</th></tr></thead>
+      <tbody>${zeilenJetzt}</tbody></table></div>
     <div class="abschnitt"><h3>Tabellenprognose ${simLive ? '<span class="badge live">Live</span>' : ""}</h3>
       <span class="small muted">${simLive ? `Live neu simuliert (${LIVE_SIMULATIONEN.toLocaleString("de")} Durchläufe), ${ZUSTAND.liveStand.toLocaleTimeString("de")}` : `${(d.simulationen || 10000).toLocaleString("de")} simulierte Restsaisons, Stand ${datum(d.stand)}`}</span></div>
     <p class="hinweis">Wahrscheinlichkeit für jede Zone am Saisonende. Rechts die Verteilung über alle Plätze (links = Platz 1); dunkler = wahrscheinlicher.</p>
@@ -608,11 +704,6 @@ function zeichneTabelle() {
       <tbody>${zeilenProg}</tbody></table></div>
     ${d.simulation_sensitivitaet && !simLive ? `<details class="mehr card"><summary>Wie empfindlich ist die Tabellenprognose?</summary><div class="mehr-inhalt"><p class="small">Zusätzliche ${(d.sensitivitaet_n || 20000).toLocaleString("de")} Simulationen mit gemeinsamem Stärke-Schock je Team (Sigma ${zahl(d.sensitivitaet_sigma,2)}). Szenarioanalyse, kein kalibriertes Konfidenzintervall.</p><div class="tabelle-wrap"><table class="t"><thead><tr><th class="l">Team</th><th>Ø Punkte Basis</th><th>Ø Punkte Szenario</th>${zonen.map(z=>`<th>${esc(z)} Δ</th>`).join("")}</tr></thead><tbody>${sortiert.filter(id=>d.simulation_sensitivitaet[id]).map(id=>{const a=sim[id],b=d.simulation_sensitivitaet[id];return `<tr><td class="l">${esc(team(id).kurz)}</td><td>${zahl(a.punkte_schnitt,1)}</td><td>${zahl(b.punkte_schnitt,1)}</td>${zonen.map(z=>`<td>${zahl(100*(b.zonen[z]-a.zonen[z]),1)} PP</td>`).join("")}</tr>`}).join("")}</tbody></table></div></div></details>` : ""}
     <p class="hinweis small" style="margin-top:6px">Restprogramm: durchschnittlicher Elo-Wert der verbleibenden Gegner. „schwer“ / „leicht“ = oberstes / unterstes Viertel der Liga.</p>
-    <div class="abschnitt"><h3>Aktuelle Tabelle ${liveAktiv ? '<span class="badge live">Live</span>' : ""}</h3>
-      <span class="small muted">${liveAktiv ? "laufende Spiele mit aktuellem Stand" : ""}</span></div>
-    <div class="card tabelle-wrap"><table class="t">
-      <thead><tr><th>#</th><th class="l">Team</th><th>Sp</th><th>S</th><th>U</th><th>N</th><th>Tore</th><th>Diff</th><th>Pkt</th></tr></thead>
-      <tbody>${zeilenJetzt}</tbody></table></div>
     <div class="abschnitt"><h3>Formtabelle</h3><span class="small muted">nur die letzten 5 Spiele</span></div>
     <div class="card tabelle-wrap"><table class="t">
       <thead><tr><th>#</th><th class="l">Team</th><th class="l">Form</th><th>Tore</th><th>Pkt</th></tr></thead>
@@ -1186,9 +1277,12 @@ function zeichneTipprunde() {
 
 function zeichne() {
   if (!daten()) return;
-  document.querySelectorAll("#ligen button").forEach((b) => b.setAttribute("aria-selected", b.dataset.l === ZUSTAND.liga));
-  document.querySelectorAll("#ansichten button").forEach((b) => b.setAttribute("aria-selected", b.dataset.a === ZUSTAND.ansicht));
-  ({ spieltag: zeichneSpieltag, tabelle: zeichneTabelle, teams: zeichneTeams, treffer: zeichneTreffer, tipprunde: zeichneTipprunde, statistik: zeichneStatistik })[ZUSTAND.ansicht]();
+  document.querySelectorAll("#ligen button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.l===ZUSTAND.liga)));
+  document.querySelectorAll("#ansichten button[data-a]").forEach(b=>{if(b.dataset.a===ZUSTAND.ansicht)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+  $("#seiten-titel").textContent=ANSICHTEN[ZUSTAND.ansicht];
+  $("#seiten-liga").textContent=daten().name;
+  $("#nav-more").classList.toggle("aktiv",["teams","statistik","treffer"].includes(ZUSTAND.ansicht));
+  ({ uebersicht: zeichneUebersicht, spieltag: zeichneSpieltag, tabelle: zeichneTabelle, teams: zeichneTeams, treffer: zeichneTreffer, tipprunde: zeichneTipprunde, statistik: zeichneStatistik })[ZUSTAND.ansicht]();
 }
 
 /* Hinweise (data-tip): am PC beim Drüberfahren, am Handy beim Antippen – überall gleich.
@@ -1223,13 +1317,13 @@ function bindeTooltips() {
 
 /* ---------- Start ---------- */
 function speichereWahl() {
-  try { localStorage.setItem("fp-wahl", JSON.stringify({ liga: ZUSTAND.liga, ansicht: ZUSTAND.ansicht })); } catch { /* egal */ }
+  try { localStorage.setItem("fp-wahl", JSON.stringify({ liga: ZUSTAND.liga, ansicht: ZUSTAND.ansicht, layout: 2 })); } catch { /* egal */ }
 }
 async function wechsleLiga(liga) {
   if (!ZUSTAND.index?.ligen.some(l => l.id === liga)) return;
   const generation = ++ligaGeneration;
   ZUSTAND.liga = liga; ZUSTAND.team = null; speichereWahl();
-  document.querySelectorAll("#ligen button").forEach(b => b.setAttribute("aria-selected", b.dataset.l === liga));
+  document.querySelectorAll("#ligen button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === liga)));
   if (!ZUSTAND.daten[liga]) {
     inhalt.innerHTML = '<div class="card leer" role="status">Liga wird geladen …</div>';
     try {
@@ -1338,20 +1432,23 @@ async function start() {
     $("#start-neu").addEventListener("click", () => location.reload());
     return;
   }
-  ladeJson("data/trefferquote.json").then((x) => { ZUSTAND.treffer = x; if (ZUSTAND.ansicht === "treffer") zeichne(); }).catch(() => {});
-  ladeJson("data/backtest.json").then((x) => { ZUSTAND.backtest = x; if (ZUSTAND.ansicht === "treffer") zeichne(); }).catch(() => {});
+  ladeJson("data/trefferquote.json").then((x) => { ZUSTAND.treffer = x; if (["treffer","uebersicht"].includes(ZUSTAND.ansicht)) zeichne(); }).catch(() => {});
+  ladeJson("data/backtest.json").then((x) => { ZUSTAND.backtest = x; if (["treffer","uebersicht"].includes(ZUSTAND.ansicht)) zeichne(); }).catch(() => {});
   setzeStand();
   if (!Array.isArray(ZUSTAND.index.ligen)) { inhalt.textContent = "Ungültige Ligadaten."; return; }
-  $("#ligen").innerHTML = ZUSTAND.index.ligen.map((l) => `<button data-l="${l.id}" role="tab">${esc(l.name)}</button>`).join("");
+  $("#ligen").innerHTML = ZUSTAND.index.ligen.map((l) => `<button data-l="${l.id}" aria-pressed="false">${esc(l.name)}</button>`).join("");
   $("#ligen").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) wechsleLiga(b.dataset.l); });
-  $("#ansichten").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    ZUSTAND.ansicht = b.dataset.a; speichereWahl(); zeichne();
-    if (matchMedia("(max-width: 560px)").matches) scrollTo({ top: 0 });
+  $("#ansichten").addEventListener("click", e=>{
+    const b=e.target.closest("button"); if(!b)return;
+    if(b.id==="nav-more"){const offen=$("#ansichten").classList.toggle("mehr-offen");b.setAttribute("aria-expanded",String(offen));return;}
+    if(b.dataset.a)zeigeAnsicht(b.dataset.a);
   });
+  $(".brand").addEventListener("click",e=>{e.preventDefault();zeigeAnsicht("uebersicht");});
+  document.addEventListener("click",e=>{if(!$("#ansichten").contains(e.target)){$("#ansichten").classList.remove("mehr-offen");$("#nav-more").setAttribute("aria-expanded","false");}});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape" && $("#ansichten").classList.contains("mehr-offen")){$("#ansichten").classList.remove("mehr-offen");$("#nav-more").setAttribute("aria-expanded","false");$("#nav-more").focus();}});
   let wahl = {};
   try { wahl = JSON.parse(localStorage.getItem("fp-wahl") || "{}"); } catch { /* egal */ }
-  if (["spieltag","tabelle","teams","treffer","tipprunde","statistik"].includes(wahl?.ansicht)) ZUSTAND.ansicht = wahl.ansicht;
+  if (wahl?.layout===2 && Object.hasOwn(ANSICHTEN,wahl.ansicht)) ZUSTAND.ansicht=wahl.ansicht;
   if (!ZUSTAND.index.ligen?.length) { inhalt.textContent = "Keine Ligen verfügbar."; return; }
   const liga = ZUSTAND.index.ligen.some((l) => l.id === wahl?.liga) ? wahl.liga : ZUSTAND.index.ligen[0].id;
   await wechsleLiga(liga);

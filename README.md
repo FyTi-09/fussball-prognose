@@ -112,3 +112,8 @@ ki_lokal.ps1           KI-Teil auf dem eigenen PC mit Ollama
 Im Bereich **Treffer → Prognose-Zeitpunkte** sind 72- und 24-Stunden-Stände separat sichtbar. Ein Stichtag wird nur dann gespeichert, wenn tatsächlich zwischen 78 und 72 bzw. 30 und 24 Stunden vor Anpfiff ein Rechenlauf stattgefunden hat. Der jeweils jüngste gültige Stand wird gehalten. Alte Archive werden nicht rückwirkend ergänzt. Die Trefferkennzahlen vergleichen ausschließlich Spiele, für die beide Stichtage vorliegen. Die Abdeckung zeigt auch unvollständige Fälle. Bei weniger als 30 Paaren ist die Stichprobe ausdrücklich vorläufig.
 
 Das Prognosemodell und die vorhandene Punkteregel werden durch diese Änderung nicht modifiziert. Das Archiv wird atomar geschrieben; die Oberfläche behandelt fehlende Daten, schnelle Ligawechsel und Offline-Status explizit. Die Farben, Navigation und Abstände wurden für helle und dunkle Darstellung überarbeitet.
+
+
+## Dashboard 2.0
+
+Die App startet mit einer Ligaübersicht: Spieltag-Fortschritt, Live-Spiele, kommende Prognosen, echte Trefferquote und die ersten fünf Tabellenplätze. Auf dem Desktop gibt es eine feste Seitenleiste, mobil eine kompakte Navigation mit zusätzlichem Analyse-Menü. Spiele können nach Spieltag, Status und Vereinsname gefiltert werden. Der direkte Sprung vom Dashboard öffnet die vollständige Spielanalyse. Das bisherige Modell und sämtliche Detailansichten bleiben erhalten.
