@@ -16,7 +16,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-from prognose import archiv, aufstellungen, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen, xg, labor
+from prognose import archiv, aufstellungen, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen, xg, labor, diagnose
 from prognose.alternativ import Dynamisch
 from prognose.namen import reserve
 from prognose.einfluesse import MERKMALE, Einfluesse
@@ -127,11 +127,13 @@ def main() -> int:
 
     print("7) Archiv und Trefferquote …")
     # Nur bestätigte, vor Anpfiff beobachtete Aufstellungen als Forschungsdaten.
+    bisheriges_archiv=archiv.lade()
     for s in saison_spiele:
         p = prognosen.get(s.id)
         a = aufstellung_daten.get(str(s.id),{}).get("vor_anpfiff",{})
         if p is not None and labor.zeit_vor(a.get("stand"),s.anstoss):
             p["aufstellung_vor_anpfiff"] = a
+            p["aufstellungsvergleich"] = diagnose.aufstellungsvergleich(bestand,bisheriges_archiv,s,a)
     arch = archiv.aktualisiere(bestand, prognosen, ki_daten)
     auswertung = archiv.auswertung(bestand, arch)
     auswertung["datenstatus"] = labor.datenstatus(bestand,prognosen,aufstellung_daten,ki_daten,daten.jetzt())

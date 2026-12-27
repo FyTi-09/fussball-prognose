@@ -59,9 +59,10 @@ def lade(bestand, nun=None):
         eintrag = dict(alt, anbieter_id=fixture.get("id"),
                        heim_anbieter_id=(teams.get("home") or {}).get("id"),
                        gast_anbieter_id=(teams.get("away") or {}).get("id"))
+        abruf = datetime.now(timezone.utc)
         status = fixture.get("status") or {}
         if status.get("short") in ("1H", "HT", "2H", "ET", "BT", "P") and isinstance(status.get("elapsed"), int):
-            eintrag["live"] = {"minute": status["elapsed"], "status": status["short"], "stand": nun.isoformat()}
+            eintrag["live"] = {"minute": status["elapsed"], "status": status["short"], "stand": abruf.isoformat()}
         auf = {}
         for l in f.get("lineups") or []:
             tid = (l.get("team") or {}).get("id")
@@ -73,9 +74,9 @@ def lade(bestand, nun=None):
             if len(start) == 11 and len({p["id"] for p in start}) == 11:
                 auf[rolle] = {"formation": l.get("formation"), "spieler": start}
         if len(auf) == 2:
-            if nun < s.anstoss:
-                eintrag["vor_anpfiff"] = {"stand": nun.isoformat(), "teams": auf}
-            eintrag["aufstellung"] = {"stand": nun.isoformat(), "teams": auf}
+            if abruf < s.anstoss and status.get("short") in ("NS","TBD"):
+                eintrag["vor_anpfiff"] = {"stand": abruf.isoformat(), "teams": auf}
+            eintrag["aufstellung"] = {"stand": abruf.isoformat(), "teams": auf}
         spiele[sid] = eintrag
     # Feste IDs bevorzugen; bei erstmaligem Abruf Liga und Datum einschränken.
     for liga in config.LIGEN:
