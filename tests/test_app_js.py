@@ -101,3 +101,22 @@ def test_live_matrix_vor_anpfiff_und_spielende():
     assert erg["start"] == pytest.approx([0.6, 0.25, 0.15], abs=1e-9)
     assert erg["sum"] == pytest.approx(1.0)
     assert erg["ende"] == pytest.approx(1.0)
+
+
+def test_dashboard_auswahl_und_filter():
+    src = APP.read_text(encoding="utf-8")
+    teile = [re.search(rf"^function {name}\(.*?^}}", src, re.S | re.M).group(0)
+             for name in ("uebersichtAuswahl", "passtSpiel")]
+    # Einzeilige Hilfsfunktion separat, da die anderen mehrzeilig sind.
+    js = "\n".join(teile) + """
+      const spiele=[
+        {id:1,anstoss:"2026-12-27T16:00:00Z",beendet:true},
+        {id:2,anstoss:"2026-12-27T18:00:00Z",live:true},
+        {id:3,anstoss:"2026-12-28T18:00:00Z"},
+        {id:4,anstoss:"2026-12-29T18:00:00Z"},
+        {id:5,anstoss:"2026-12-26T18:00:00Z"}];
+      const x=uebersichtAuswahl(spiele,Date.parse("2026-12-27T18:30:00Z"));
+      console.log(JSON.stringify({live:x.live.map(s=>s.id),offen:x.offen.map(s=>s.id),
+        filter:[passtSpiel("alle"," BAYERN ","offen","FC Bayern"),passtSpiel("live","","offen","FC Bayern"),passtSpiel("offen","Dortmund","offen","FC Bayern")]}));
+    """
+    assert _node(js) == {"live":[2],"offen":[3,4],"filter":[True,False,False]}
