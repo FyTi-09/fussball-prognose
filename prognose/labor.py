@@ -7,7 +7,7 @@ from __future__ import annotations
 import math
 from datetime import datetime
 import numpy as np
-from . import config
+from . import config, mehrmarkt
 from .alternativ import Dynamisch
 from .bewertung import kennzahlen, kicktipp_punkte
 from .modell import ergebnis_matrix, tendenz
@@ -85,6 +85,15 @@ def kandidaten(p, spiel, modelle):
         m=kalibriere_tore(basis,markt,totals)
         if m is not None:
             erg["mehrmarkt_1x2_ueber25"]=variante(m)
+    tor=p.get("tor_markt") or {}
+    if markt and tor.get("handicap") is not None:
+        for n,info in (("handicap",{"handicap":tor["handicap"]}),("mehrmarkt_handicap",tor)):
+            m=mehrmarkt.kalibriere(basis,markt,info)
+            if m is not None:
+                erg[n]=variante(m)
+    for temp in (.85,1.15):
+        m=mehrmarkt.temperatur(basis,temp)
+        erg[f"temperatur_{int(temp*100)}"]=variante(passe_matrix_an(m,tuple(markt) if markt else tuple(tendenz(basis))))
     familien=[basis]
     for c in (.1,.2):
         m=bivariates_poisson(p["lam"],p["mu"],c)
@@ -161,7 +170,8 @@ def datenstatus(bestand, prognosen, aufstellungen, ki, nun):
     for liga in config.LIGEN:
         spiele=[s for s in bestand.spiele if s.liga==liga and s.saison==config.AKTUELLE_SAISON and not s.gespielt and s.anstoss>nun and s.id in prognosen]
         erg[liga]={"offen":len(spiele),"markt":sum(bool(prognosen[s.id].get("p_markt")) for s in spiele),
-                   "tor_markt":sum(bool(prognosen[s.id].get("tor_markt")) for s in spiele),
+                   "tor_markt":sum(prognosen[s.id].get("tor_markt",{}).get("ueber25") is not None for s in spiele),
+                   "handicap":sum(prognosen[s.id].get("tor_markt",{}).get("handicap") is not None for s in spiele),
                    "markt_mit_abrufzeit":sum(bool(prognosen[s.id].get("markt_info",{}).get("stand")) for s in spiele),
                    "aufstellung_vor_anpfiff":sum(zeit_vor(aufstellungen.get(str(s.id),{}).get("vor_anpfiff",{}).get("stand"),s.anstoss) for s in spiele),
                    "ki_vor_anpfiff":sum(zeit_vor(ki.get(str(s.id),{}).get("stand"),s.anstoss) for s in spiele)}

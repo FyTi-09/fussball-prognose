@@ -28,7 +28,7 @@ AKTUELLE_SAISON = int(os.environ.get("SAISON") or _saison_heute())
 # Wie viele Vorjahre ins Training einfließen (ältere Spiele zählen dank
 # Zeitgewichtung ohnehin kaum noch).
 TRAININGS_VORJAHRE = 4
-VALIDIERUNG_VERSION = 4  # neue Punktoptimierung erzwingt einmaligen produktiven Backtest
+VALIDIERUNG_VERSION = 5  # Handicap- und Temperaturkandidaten erneut prüfen
 # Spielzeiten, an denen der Rückwärtstest die Trefferquote misst.
 BACKTEST_SAISONS = [AKTUELLE_SAISON - 3, AKTUELLE_SAISON - 2, AKTUELLE_SAISON - 1]
 

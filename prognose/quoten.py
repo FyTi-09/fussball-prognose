@@ -66,6 +66,18 @@ def _zweiweg(a,b):
         return None
 
 
+def _handicap(z):
+    """Nur zusammengehörige dokumentierte Football-Data-Spalten."""
+    try:
+        linie=float(z.get("AHh"))
+        if not math.isfinite(linie) or abs(linie)>8 or abs(linie*4-round(linie*4))>1e-8:
+            return None
+        p=_zweiweg(z.get("AvgAHH"),z.get("AvgAHA"))
+        return {"linie":linie,"p_heim":p} if p is not None else None
+    except (ValueError,TypeError):
+        return None
+
+
 def _datum(text: str) -> datetime | None:
     for fmt in ("%d/%m/%Y", "%d/%m/%y"):
         try:
@@ -100,11 +112,12 @@ def _zeilen_zuordnen(zeilen, liga, bestand: Datenbestand, erg: dict, abruf=None)
             over = _zweiweg(z.get("Avg>2.5"),z.get("Avg<2.5"))
             if over is None:
                 over = _zweiweg(z.get("B365>2.5"),z.get("B365<2.5"))
-            if abruf is not None and not s.gespielt and abruf<s.anstoss and over is not None:
-                TOR_MAERKTE[s.id]={"ueber25":over,"stand":abruf.isoformat(),"quelle":"football-data fixtures"}
+            ah=_handicap(z)
+            if abruf is not None and not s.gespielt and abruf<s.anstoss and (over is not None or ah is not None):
+                TOR_MAERKTE[s.id]={"ueber25":over,"handicap":ah,"stand":abruf.isoformat(),"quelle":"football-data fixtures"}
             if abruf is None and s.gespielt:
                 closing=_wahrscheinlichkeiten(z.get("AvgCH"),z.get("AvgCD"),z.get("AvgCA"))
-                HISTORISCHE_MAERKTE[s.id]={"frueher_1x2":p,"schluss_1x2":closing,"frueher_ueber25":over}
+                HISTORISCHE_MAERKTE[s.id]={"frueher_1x2":p,"schluss_1x2":closing,"frueher_ueber25":over,"frueher_handicap":ah}
 
  
 def historisch(bestand: Datenbestand) -> dict[int, tuple[float, float, float]]:
