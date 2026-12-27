@@ -20,7 +20,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
 
-from . import config, ml, labor
+from . import config, ml, labor, tippwahl
 from .alternativ import Dynamisch
 from .bewertung import grundregel, kennzahlen
 from .daten import Datenbestand
@@ -110,7 +110,9 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
         if xg_daten:
             modelle["xg120"] = Dynamisch(bestand.spiele, stichtag, 120, xg=xg_daten)
         for s in block:
-            datensaetze[i]["alternative"] = {name: m.prognose(s) for name, m in modelle.items()}
+            matrizen = {name: m.matrix(s) for name, m in modelle.items()}
+            datensaetze[i]["alternative_matrix"] = matrizen
+            datensaetze[i]["alternative"] = {name: tendenz(m) for name,m in matrizen.items()}
             i += 1
 
     def rechne(merkmale: tuple) -> str:
@@ -313,7 +315,10 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
                     mehrmarkt.append(zeile(b))
         phasen[liga]={"frueher":kennzahlen(frueh),"schluss":kennzahlen(schluss),
                       "1x2_basis":kennzahlen(basis_tore),"1x2_und_ueber25":kennzahlen(mehrmarkt)}
+    optimierte_tipps = tippwahl.lauf(datensaetze,beste,ensembles,optimierungs_saisons,test_saison,marktphasen)
     ergebnis = {
+        "validierung_version":config.VALIDIERUNG_VERSION,
+        "tippwahl":optimierte_tipps,
         "marktphasen":phasen,
         "stand": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "saisons": [test_saison],
@@ -337,7 +342,7 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
         },
     }
     einstellungen = {"merkmale": aktiv, "quoten_gewicht": bestes_gewicht, "halbwertszeit": beste_hwz,
-                     "stand": ergebnis["stand"], "validierung_version": 3, "quoten_gewicht_liga": gewichte_liga, "ensemble_liga": ensembles}
+                     "stand": ergebnis["stand"], "validierung_version": config.VALIDIERUNG_VERSION, "quoten_gewicht_liga": gewichte_liga, "ensemble_liga": ensembles}
     config.DATEN.mkdir(parents=True, exist_ok=True)
     (config.DATEN / "einstellungen.json").write_text(
         json.dumps(einstellungen, indent=2, ensure_ascii=False), encoding="utf-8")
