@@ -50,11 +50,7 @@ def _teste_halbwertszeit(bestand, einfl, hwz: int, saisons, zeitvektoren=None) -
                         ind=[MERKMALE.index(m) for m in einfl.aktiv]
                         xh,xg=(v[ind] for v in zeitvektoren[s.id])
                     else:
-                        if einfl.aktiv:
-                    ind=[MERKMALE.index(m) for m in einfl.aktiv]
-                    xh,xg=(v[ind] for v in zeitvektoren[s.id])
-                else:
-                    xh,xg=None,None
+                        xh,xg=einfl.vektoren(s) if einfl.aktiv else (None,None)
                     lam, mu = modell.erwartete_tore(s.heim_id, s.gast_id, s.liga, xh, xg)
                     m = ergebnis_matrix(lam, mu, modell.rho)
                     eintraege.append({"p": list(tendenz(m)), "tipp": list(waehle_tipp(m)),
@@ -126,7 +122,11 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
         for stichtag, block in wochen:
             modell, start = trainiere(bestand, einfl, stichtag, start)
             for s in block:
-                xh, xg = einfl.vektoren(s) if einfl.aktiv else (None, None)
+                if einfl.aktiv:
+                    ind=[MERKMALE.index(m) for m in einfl.aktiv]
+                    xh,xg=(v[ind] for v in zeitvektoren[s.id])
+                else:
+                    xh,xg=None,None
                 lam, mu = modell.erwartete_tore(s.heim_id, s.gast_id, s.liga, xh, xg)
                 datensaetze[i]["var"][name] = (lam, mu, modell.rho)
                 i += 1
