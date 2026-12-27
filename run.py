@@ -16,7 +16,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-from prognose import archiv, aufstellungen, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen, xg, labor, diagnose
+from prognose import archiv, aufstellungen, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen, xg, labor, diagnose, adaptiv
 from prognose.alternativ import Dynamisch
 from prognose.namen import reserve
 from prognose.einfluesse import MERKMALE, Einfluesse
@@ -95,6 +95,7 @@ def main() -> int:
     prognosen = {}
     matrizen = {}
     labor_modelle = labor.modelle(bestand, nun, xg.lade(bestand))
+    lernstand=adaptiv.lernstand(bestand,archiv.lade(),nun)
     for s in saison_spiele:
         if s.gespielt:
             continue
@@ -105,7 +106,7 @@ def main() -> int:
         if s.anstoss > nun:
             p["markt_info"] = quoten.BEOBACHTUNGEN.get(s.id) or {}
             p["tor_markt"] = quoten.TOR_MAERKTE.get(s.id) or {}
-            p["labor"] = labor.kandidaten(p, s, labor_modelle)
+            p["labor"] = labor.kandidaten(p, s, labor_modelle,lernstand)
             p["modell_info"] = {"halbwertszeit":config.HALBWERTSZEIT_TAGE,"merkmale":einst["merkmale"],"quoten_gewicht":p.get("quoten_gewicht"),"ensemble_gewicht":p.get("ensemble_gewicht")}
         prognosen[s.id] = p
         # für die Simulation: Matrix passend zu den (ggf. gemischten) Prozenten
@@ -137,6 +138,7 @@ def main() -> int:
     arch = archiv.aktualisiere(bestand, prognosen, ki_daten)
     auswertung = archiv.auswertung(bestand, arch)
     auswertung["datenstatus"] = labor.datenstatus(bestand,prognosen,aufstellung_daten,ki_daten,daten.jetzt())
+    auswertung["adaptiv"]=adaptiv.bericht(lernstand)
     schreibe("trefferquote.json", auswertung)
 
     print("8) Elo und Simulation …")
