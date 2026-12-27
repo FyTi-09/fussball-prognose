@@ -182,3 +182,26 @@ def horizont_auswertung(zeilen):
                 if p.get('tipp'):
                     gruppen.setdefault(k,{}).setdefault(v,[]).append(_zeile(p,s))
     return {k:{v:kennzahlen(z) for v,z in varianten.items()} for k,varianten in gruppen.items()}
+
+
+def prognoseverlauf(eintrag, anstoss):
+    """Archivierte Endprognosen nach Beobachtungszeit, maximal eine je Zeitfenster."""
+    snapshots = eintrag.get("snapshots") or {}
+    if not snapshots and eintrag.get("gespeichert"):
+        snapshots = {"alt": {"zeit": eintrag["gespeichert"], "varianten": eintrag.get("varianten", {})}}
+    staende = []
+    for snap in snapshots.values():
+        try:
+            zeit = datetime.fromisoformat(snap["zeit"])
+            prognose = snap["varianten"]["endprognose"]
+            p, tipp = prognose["p"], prognose["tipp"]
+            if zeit >= anstoss or len(p) != 3 or len(tipp) != 2:
+                continue
+            if not all(type(w) in (float, int) and 0 <= w <= 1 for w in p):
+                continue
+            if not all(type(t) is int and t >= 0 for t in tipp):
+                continue
+        except (KeyError, ValueError, TypeError):
+            continue
+        staende.append((zeit, {"zeit": zeit.isoformat(), "p": p, "tipp": tipp}))
+    return [stand for _, stand in sorted(staende, key=lambda paar: paar[0])]

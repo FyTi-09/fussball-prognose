@@ -19,3 +19,19 @@ def test_paarung_und_horizont():
     assert horizont_auswertung([(e,s)])['1_bis_6h']['endprognose']['n']==1
     e['snapshots']['1_bis_6h']['zeit']=(s.anstoss+timedelta(hours=1)).isoformat()
     assert not horizont_auswertung([(e,s)])
+
+
+def test_verlauf_zeitfolge_und_altarchiv():
+    from prognose.archiv import prognoseverlauf
+
+    anstoss = datetime(2026, 12, 27, 15, tzinfo=timezone.utc)
+    varianten = {"endprognose": {"tipp": [1, 0], "p": [.5, .3, .2]}}
+
+    def snapshot(stunden):
+        return {"zeit": (anstoss - timedelta(hours=stunden)).isoformat(), "varianten": varianten}
+
+    archiv = {"snapshots": {"nah": snapshot(1), "spaet": snapshot(-1), "frueh": snapshot(12)}}
+    assert [s["zeit"] for s in prognoseverlauf(archiv, anstoss)] == [snapshot(12)["zeit"], snapshot(1)["zeit"]]
+    alt = {"gespeichert": snapshot(3)["zeit"], "varianten": varianten}
+    assert prognoseverlauf(alt, anstoss) == [{"zeit": alt["gespeichert"], **varianten["endprognose"]}]
+    assert prognoseverlauf({}, anstoss) == []

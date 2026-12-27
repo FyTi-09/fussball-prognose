@@ -396,6 +396,15 @@ function spielKarte(sp) {
 
   // Details
   const teile = [];
+  if (sp.prognoseverlauf?.length) {
+    const zeilen = sp.prognoseverlauf.map(({zeit, tipp, p}) =>
+      `<tr><td class="l">${esc(datum(zeit))}</td><td>${esc(tipp.join(":"))}</td>${p.map(w => `<td>${pct(w)}</td>`).join("")}</tr>`
+    ).join("");
+    teile.push(`<div><h4>Prognoseverlauf vor Anpfiff</h4>
+      <p class="small">Letzte gespeicherte Endprognose je Zeitfenster.</p>
+      <div class="tabelle-wrap"><table class="t"><thead><tr><th class="l">Stand</th><th>Tipp</th><th>Heimsieg</th><th>Remis</th><th>Auswärtssieg</th></tr></thead>
+      <tbody>${zeilen}</tbody></table></div></div>`);
+  }
   if (sp.aufstellung?.teams) {
     const a=sp.aufstellung;
     teile.push(`<div><h4>Aufstellung (API-Football)</h4><div class="small muted">Abgerufen ${esc(datum(a.stand))}; noch kein Einfluss auf die Modellprozente.</div><div class="zwei-spalten">${[ ['heim',h], ['gast',g] ].map(([rolle,t])=>{const x=a.teams[rolle];return x?`<div><b>${esc(t.kurz)} · ${esc(x.formation || '–')}</b><ol>${x.spieler.map(p=>`<li>${esc(p.name || '–')} · ${esc(p.position || '–')}</li>`).join('')}</ol></div>`:'';}).join('')}</div></div>`);

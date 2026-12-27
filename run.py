@@ -162,6 +162,9 @@ def main() -> int:
                        "heim": s.heim_id, "gast": s.gast_id, "beendet": s.beendet,
                        "erg": [s.tore_heim, s.tore_gast] if s.tore_heim is not None else None,
                        "tore": s.tore}
+            verlauf = archiv.prognoseverlauf(arch.get(str(s.id), {}), s.anstoss)
+            if verlauf:
+                eintrag["prognoseverlauf"] = verlauf
             auf = aufstellung_daten.get(str(s.id), {})
             if auf.get("aufstellung"):
                 eintrag["aufstellung"] = auf["aufstellung"]
