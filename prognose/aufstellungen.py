@@ -72,11 +72,11 @@ def lade(bestand, nun=None):
             start = [{"id": p.get("id"), "name": p.get("name"), "position": p.get("pos")}
                      for x in l.get("startXI") or [] if (p := x.get("player") or {}).get("id") is not None]
             if len(start) == 11 and len({p["id"] for p in start}) == 11:
-                auf[rolle] = {"formation": l.get("formation"), "spieler": start}
+                auf[rolle] = {"formation": l.get("formation"), "spieler": start, "trainer_id":(l.get("coach") or {}).get("id"), "trainer":(l.get("coach") or {}).get("name")}
         if len(auf) == 2:
             if abruf < s.anstoss and status.get("short") in ("NS","TBD"):
-                eintrag["vor_anpfiff"] = {"stand": abruf.isoformat(), "teams": auf}
-            eintrag["aufstellung"] = {"stand": abruf.isoformat(), "teams": auf}
+                eintrag["vor_anpfiff"] = {"stand": abruf.isoformat(), "teams": auf,"schiedsrichter":fixture.get("referee")}
+            eintrag["aufstellung"] = {"stand": abruf.isoformat(), "teams": auf,"schiedsrichter":fixture.get("referee")}
         spiele[sid] = eintrag
     # Feste IDs bevorzugen; bei erstmaligem Abruf Liga und Datum einschränken.
     for liga in config.LIGEN:
