@@ -180,7 +180,7 @@ def archiv_vor_anpfiff(bestand: Datenbestand, quoten: dict, jetzt=None, beobacht
                     continue
             except (ValueError, KeyError, TypeError):
                 continue
-            bisher[str(sid)] = {"p": list(p), "stand": stand.isoformat(), "anstoss": s.anstoss.isoformat(), "liga": s.liga, "quelle":info.get("quelle")}
+            bisher[str(sid)] = {"p": list(p), "stand": stand.isoformat(), "anstoss": s.anstoss.isoformat(), "liga": s.liga, "quelle":info.get("quelle"),"info":info}
     ARCHIV_DATEI.parent.mkdir(parents=True, exist_ok=True)
     tmp = ARCHIV_DATEI.with_suffix(".tmp")
     tmp.write_text(json.dumps(bisher, ensure_ascii=False), encoding="utf-8")
@@ -196,6 +196,48 @@ def archiv_vor_anpfiff(bestand: Datenbestand, quoten: dict, jetzt=None, beobacht
     return erg
 
 
+def sichere_aktuelle(bestand, markt, nun):
+    """Kein historischer oder nach Anpfiff beobachteter Markt für offene Spiele.
+    Bei Quellenausfall nur nachweislich beobachtete, hinreichend frische Werte
+    mit identischem Anstoß wiederverwenden. Abrufzeit bleibt unverändert."""
+    import json
+    from datetime import timedelta
+    try:
+        archiv = json.loads(ARCHIV_DATEI.read_text(encoding="utf-8"))
+    except (OSError,ValueError):
+        archiv={}
+    aus=dict(markt)
+    for s in bestand.spiele:
+        if s.gespielt:
+            continue
+        if s.anstoss<=nun:
+            # keine neu abrufbaren In-play-Quoten als Pre-Match-Markt
+            aus.pop(s.id,None)
+            continue
+        info=BEOBACHTUNGEN.get(s.id)
+        p=aus.get(s.id)
+        def gültig(v, p):
+            try:
+                zeit=datetime.fromisoformat(v["stand"])
+                maxalter=48 if v.get("quelle")=="football-data fixtures" else 24
+                return (zeit<=nun< s.anstoss and nun-zeit<=timedelta(hours=maxalter)
+                        and len(p)==3 and all(math.isfinite(x) and 0<=x<=1 for x in p)
+                        and abs(sum(p)-1)<.002)
+            except (TypeError,ValueError,KeyError):
+                return False
+        if info and gültig(info,p) and tuple(info.get("p",[]))==tuple(p):
+            continue
+        alt=archiv.get(str(s.id),{})
+        ap=alt.get("p")
+        if alt.get("anstoss")==s.anstoss.isoformat() and gültig(alt,ap):
+            aus[s.id]=tuple(ap)
+            BEOBACHTUNGEN[s.id]={**(alt.get("info") or {}),"p":ap,"stand":alt["stand"],"quelle":alt.get("quelle"),"cache_fallback":True}
+        else:
+            aus.pop(s.id,None)
+            BEOBACHTUNGEN.pop(s.id,None)
+    return aus
+
+
 def aktuell_odds_api(bestand: Datenbestand) -> dict[int, tuple[float, float, float]]:
     """Aktuelle Quoten aller drei Ligen über The Odds API (nur mit Schlüssel).
 
@@ -208,7 +250,7 @@ def aktuell_odds_api(bestand: Datenbestand) -> dict[int, tuple[float, float, flo
     try:
         alt = json.loads(ODDS_API_SPEICHER.read_text(encoding="utf-8"))
         stand = datetime.fromisoformat(alt["stand"])
-        if datetime.now(timezone.utc) - stand < timedelta(hours=ODDS_API_ABSTAND_H):
+        if timedelta(0) <= datetime.now(timezone.utc) - stand < timedelta(hours=ODDS_API_ABSTAND_H):
             offen = {s.id for s in bestand.spiele if not s.gespielt}
             erg = {int(k): tuple(v) for k, v in alt["quoten"].items() if int(k) in offen}
             for sid,p in erg.items():
@@ -218,11 +260,15 @@ def aktuell_odds_api(bestand: Datenbestand) -> dict[int, tuple[float, float, flo
     except (OSError, ValueError, KeyError):
         pass
     erg = _odds_api_abfragen(bestand)
-    if erg:
-        ODDS_API_SPEICHER.write_text(json.dumps(
-            {"stand": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-             "quoten": {str(k): list(v) for k, v in erg.items()},
-             "beobachtungen": {str(k): BEOBACHTUNGEN[k] for k in erg if k in BEOBACHTUNGEN}}), encoding="utf-8")
+    # Auch ein leerer Abruf wird zwischengespeichert, damit Winterpause/Fehler
+    # nicht stündlich drei neue API-Anfragen auslösen.
+    ODDS_API_SPEICHER.parent.mkdir(parents=True,exist_ok=True)
+    tmp=ODDS_API_SPEICHER.with_suffix(".tmp")
+    tmp.write_text(json.dumps(
+        {"stand": datetime.now(timezone.utc).isoformat(timespec="minutes"),
+         "quoten": {str(k): list(v) for k, v in erg.items()},
+         "beobachtungen": {str(k): BEOBACHTUNGEN[k] for k in erg if k in BEOBACHTUNGEN}}), encoding="utf-8")
+    tmp.replace(ODDS_API_SPEICHER)
     return erg
 
 

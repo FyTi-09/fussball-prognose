@@ -66,11 +66,12 @@ def main() -> int:
     aktuell = quoten.aktuell_odds_api(bestand)
     markt.update(aktuell)   # The Odds API hat Vorrang (aktueller, auch 3. Liga)
     nun = daten.jetzt()  # nach Abruf: keine künstlich vorgezogenen Zeitstempel
+    markt = quoten.sichere_aktuelle(bestand,markt,nun)
     markt.update(quoten.archiv_vor_anpfiff(bestand, markt, nun, beobachtungen=quoten.BEOBACHTUNGEN))
     print(f"   {len(markt)} Spiele mit Quoten ({len(aktuell)} aktuell über The Odds API)")
 
     einst = lade_einstellungen()
-    veraltet = (einst is None or einst.get("validierung_version") != 3 or datetime.fromisoformat(einst["stand"])
+    veraltet = (einst is None or einst.get("validierung_version") != config.VALIDIERUNG_VERSION or datetime.fromisoformat(einst["stand"])
                 < nun - timedelta(days=7))
     if (args.backtest or veraltet) and not args.nur_ki:
         print("3) Rückwärtstest (entscheidet, welche Einflüsse helfen) …")
