@@ -79,17 +79,17 @@ def kicktipp_erwartung(m: np.ndarray, max_tipp: int = 5) -> np.ndarray:
 
     Wie bei Kicktipp gibt es bei Unentschieden keine Tordifferenz-Punkte."""
     n = len(m)
-    i, j = np.indices((n, n))
-    diff = i - j
-    tend = np.sign(diff)
-    erw = np.zeros((max_tipp + 1, max_tipp + 1))
-    for a in range(max_tipp + 1):
-        for b in range(max_tipp + 1):
-            gleiche_tend = tend == np.sign(a - b)
-            gleiche_diff = (diff == a - b) & (a != b)
-            exakt = (i == a) & (j == b)
-            erw[a, b] = (4 * m[exakt].sum() + 3 * m[gleiche_diff & ~exakt].sum()
-                         + 2 * m[gleiche_tend & ~gleiche_diff & ~exakt].sum())
+    i,j = np.indices(m.shape)
+    diff = i-j
+    mass = np.bincount((diff+n-1).ravel(),weights=m.ravel(),minlength=2*n-1)
+    h,d,g = tendenz(m)
+    a,b = np.indices((max_tipp+1,max_tipp+1))
+    td = a-b
+    erw = 2*np.where(td>0,h,np.where(td<0,g,d))
+    valid_diff = (td!=0)&(abs(td)<n)
+    erw[valid_diff] += mass[td[valid_diff]+n-1]
+    valid_exact = (a<n)&(b<n)
+    erw[valid_exact] += np.where(td[valid_exact]==0,2.,1.)*m[a[valid_exact],b[valid_exact]]
     return erw
 
 
