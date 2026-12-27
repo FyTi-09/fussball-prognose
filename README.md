@@ -117,3 +117,8 @@ Das Prognosemodell und die vorhandene Punkteregel werden durch diese Änderung n
 ## Dashboard 2.0
 
 Die App startet mit einer Ligaübersicht: Spieltag-Fortschritt, Live-Spiele, kommende Prognosen, echte Trefferquote und die ersten fünf Tabellenplätze. Auf dem Desktop gibt es eine feste Seitenleiste, mobil eine kompakte Navigation mit zusätzlichem Analyse-Menü. Spiele können nach Spieltag, Status und Vereinsname gefiltert werden. Der direkte Sprung vom Dashboard öffnet die vollständige Spielanalyse. Das bisherige Modell und sämtliche Detailansichten bleiben erhalten.
+
+
+## Scoreboard 3
+
+Die Hauptnavigation besteht aus Spiele, Tippcenter, Tabelle und Analyse. Die Spielübersicht zeigt nur Spielstand bzw. Tipp, Mannschaften, Uhrzeit und 1X2-Wahrscheinlichkeiten. Jede Partie öffnet eine eigene Detailansicht mit einzeln aufklappbaren Analysen. Tabelle, Saisonprognose und Form werden separat gewählt. Die Analyse bündelt Trefferquote, Mannschaften und Statistik. Modell, Archive und Datenquellen bleiben unverändert.
