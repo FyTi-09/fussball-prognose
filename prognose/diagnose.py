@@ -104,5 +104,11 @@ def aufstellungsvergleich(bestand, archiv, spiel, aktuell):
                 kandidaten.append((s.anstoss,s.id,alte))
         if kandidaten:
             zeit,sid,alte=max(kandidaten,key=lambda x:x[0])
-            aus[rolle]={"gleiche":len(neue&alte),"wechsel":len(neue-alte),"vergleich_id":sid,"vergleich_anstoss":zeit.isoformat()}
+            vorher=fertig[str(sid)]
+            ar="heim" if tid==vorher.heim_id else "gast"
+            altteam=(archiv[str(sid)].get("aufstellung") or {}).get("teams",{}).get(ar,{})
+            neu_team=aktuell.get("teams",{}).get(rolle,{})
+            t1,t2=altteam.get("trainer_id"),neu_team.get("trainer_id")
+            aus[rolle]={"gleiche":len(neue&alte),"wechsel":len(neue-alte),"vergleich_id":sid,"vergleich_anstoss":zeit.isoformat(),
+                        "trainerwechsel":t1!=t2 if t1 is not None and t2 is not None else None}
     return aus

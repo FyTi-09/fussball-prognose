@@ -22,7 +22,7 @@ import hashlib
 from datetime import datetime
 from tempfile import NamedTemporaryFile
 
-from . import config, labor, diagnose
+from . import config, labor, diagnose, freigabe
 from .bewertung import grundregel, kennzahlen
 from .daten import Datenbestand, jetzt
 
@@ -178,6 +178,7 @@ def auswertung(bestand: Datenbestand, archiv: dict) -> dict:
     # Alle Zeitfenster getrennt auswerten, 72/24 zusätzlich gepaart für Kicktipp.
     erg["labor"] = labor.auswertung(zeilen)
     erg["fehleranalyse"] = diagnose.auswertung(zeilen)
+    erg["freigabe"]=freigabe.bericht(zeilen)
     erg["tipp_stichtage"] = {}
     for liga in ("gesamt", *config.LIGEN):
         gruppe = [(e,s) for e,s in zeilen if liga=="gesamt" or s.liga==liga]

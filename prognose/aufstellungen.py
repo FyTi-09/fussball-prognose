@@ -62,7 +62,17 @@ def lade(bestand, nun=None):
         abruf = datetime.now(timezone.utc)
         status = fixture.get("status") or {}
         if status.get("short") in ("1H", "HT", "2H", "ET", "BT", "P") and isinstance(status.get("elapsed"), int):
-            eintrag["live"] = {"minute": status["elapsed"], "status": status["short"], "stand": abruf.isoformat()}
+            tore=f.get("goals") or {}
+            rot={"heim":0,"gast":0}
+            ereignisse=f.get("events")
+            if isinstance(ereignisse,list):
+                for ev in ereignisse:
+                    if ev.get("type")!="Card" or ev.get("detail") not in ("Red Card","Second Yellow card","Second Yellow Card"):continue
+                    tid=(ev.get("team") or {}).get("id")
+                    rolle="heim" if tid==eintrag["heim_anbieter_id"] else "gast" if tid==eintrag["gast_anbieter_id"] else None
+                    if rolle:rot[rolle]+=1
+            eintrag["live"] = {"minute": status["elapsed"], "status": status["short"], "stand": abruf.isoformat(),
+                               "erg":[tore.get("home"),tore.get("away")], "rot":rot if isinstance(ereignisse,list) else None}
         auf = {}
         for l in f.get("lineups") or []:
             tid = (l.get("team") or {}).get("id")
