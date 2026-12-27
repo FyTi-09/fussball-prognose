@@ -7,7 +7,7 @@ from __future__ import annotations
 import math
 from datetime import datetime
 import numpy as np
-from . import config, mehrmarkt
+from . import config, mehrmarkt, adaptiv
 from .alternativ import Dynamisch
 from .hierarchie import Hierarchie
 from .bewertung import kennzahlen, kicktipp_punkte
@@ -68,16 +68,19 @@ def kalibriere_tore(m, ziel_1x2, ueber25):
     return None
 
 
-def kandidaten(p, spiel, modelle):
+def kandidaten(p, spiel, modelle, lern=None):
     """Echte Torverteilungen statt ausschließlich 1X2-Mischung vergleichen."""
     dc = ergebnis_matrix(p["lam"], p["mu"], p["rho"])
     basis = passe_matrix_an(dc, tuple(p["p_modell"]))
     markt = p.get("p_markt")
     erg = {"dc_punkte": variante(dc), "basis_punkte": variante(basis)}
+    matrizen={"basis_punkte":basis}
     if markt:
         for w in (0.4, 0.6, 0.8, 1.0):
             ziel = (1-w)*np.asarray(tendenz(basis)) + w*np.asarray(markt)
-            erg[f"markt_{int(w*100)}"] = variante(passe_matrix_an(basis, tuple(ziel)))
+            m=passe_matrix_an(basis,tuple(ziel))
+            erg[f"markt_{int(w*100)}"] = variante(m)
+            if w==1.0: matrizen["markt_100"]=m
     konsens=p.get("markt_info",{}).get("konsens_test")
     if konsens:
         erg["anbieter_konsens"]=variante(passe_matrix_an(basis,tuple(konsens)))
@@ -102,8 +105,11 @@ def kandidaten(p, spiel, modelle):
             familien.append(m)
         name=f"bivariat_{int(c*100)}"
         erg[name]=variante(m)
+        matrizen[name]=m
         if markt:
-            erg[name+"_markt"]=variante(passe_matrix_an(m,tuple(markt)))
+            mm=passe_matrix_an(m,tuple(markt))
+            erg[name+"_markt"]=variante(mm)
+            matrizen[name+"_markt"]=mm
     for name, modell in modelle.items():
         # xG nur bei tatsächlichen Daten in der Liga, keine falsche Bezeichnung.
         if name == "xg120" and spiel.liga not in ("bl1", "bl2"):
@@ -116,13 +122,21 @@ def kandidaten(p, spiel, modelle):
             erg[f"{name}_matrix_{int(w*100)}"] = variante(m)
             if name=="hierarchie150":
                 erg[f"{name}_matrix_{int(w*100)}"]["info"]=modell.info(spiel)
+            if w==1.0: matrizen[f"{name}_matrix_100"]=m
             if markt:
-                erg[f"{name}_matrix_{int(w*100)}_markt"] = variante(passe_matrix_an(m, tuple(markt)))
+                mm=passe_matrix_an(m,tuple(markt))
+                erg[f"{name}_matrix_{int(w*100)}_markt"] = variante(mm)
+                if w==1.0: matrizen[f"{name}_matrix_100_markt"]=mm
     # Gleichgewichtete drei Modellfamilien; keine nachträgliche Auswahl.
     mix=np.mean(familien,axis=0)
     erg["familien_ensemble"]=variante(mix)
     if markt:
         erg["familien_ensemble_markt"]=variante(passe_matrix_an(mix,tuple(markt)))
+    lern_info=(lern or {}).get((spiel.liga,bool(markt)))
+    m=adaptiv.mische(matrizen,lern_info)
+    if m is not None:
+        erg["adaptiv_v1"]=variante(m)
+        erg["adaptiv_v1"]["lernstand"]=lern_info
     return erg
 
 
