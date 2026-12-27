@@ -137,3 +137,5 @@ Quotenarchiv: tatsächliche Abrufzeit bleibt bei Cache-Nutzung erhalten. Markt-K
 - Browser-/Gerätetests, Live-Kalibrierung, Abhängigkeits- und Mehrfachtestkorrekturen.
 
 Weitere aktive Forschungskandidaten: bivariate Poisson-Matrizen (gemeinsame Komponente 0,1/0,2 Tore) und 1X2 plus Over/Under 2,5 via iterativer Matrixkalibrierung, sofern echte Fixtures-Torquoten vorliegen. Historische Öffnungs-/Schlussfelder werden getrennt eingelesen (noch keine stichtagsgenaue historische Evaluation). Bestätigte Startelf wird mit Vor-Anpfiff-Zeit archiviert. Das Tippcenter erlaubt erwartete Punkte, wahrscheinlichste Tendenz oder exaktes Ergebnis als persönliche Strategie; die Standardstrategie bleibt unverändert.
+
+Der Rückwärtstest maskiert Ergebnisse, die zum gemeinsamen Wochen-Stichtag noch nicht verfügbar waren, für die Prognose-Merkmale. Das behebt einen möglichen Blick auf frühere Partien derselben Woche. Historische Spielplanstände und tatsächliche Veröffentlichungszeitpunkte der CSV-Quoten bleiben unbekannt. Marktphasen und der Mehrmarkt-Kandidat werden beim nächsten Backtest auf identischen Testspielen separat ausgewertet.

@@ -74,7 +74,7 @@ def main() -> int:
                 < nun - timedelta(days=7))
     if (args.backtest or veraltet) and not args.nur_ki:
         print("3) Rückwärtstest (entscheidet, welche Einflüsse helfen) …")
-        backtest.lauf(bestand, markt, xg_daten=xg.lade(bestand, erneuern=True))
+        backtest.lauf(bestand, markt, xg_daten=xg.lade(bestand, erneuern=True), marktphasen=quoten.HISTORISCHE_MAERKTE)
         einst = lade_einstellungen()
     print(f"   Aktive Einflüsse: {einst['merkmale'] or 'keine'}, Quoten-Gewicht: {einst['quoten_gewicht']}, "
           f"Halbwertszeit: {einst.get('halbwertszeit', config.HALBWERTSZEIT_TAGE)} Tage")
@@ -84,6 +84,7 @@ def main() -> int:
     print("4) Modell anpassen …")
     einfl = Einfluesse(bestand.spiele, bestand.pokal, MERKMALE).mit(einst["merkmale"])
     modell, _ = trainiere(bestand, einfl, nun)
+    einfl_prognose = Einfluesse.zeitstand(bestand.spiele,bestand.pokal,einst["merkmale"],nun)
 
     ensemble_liga = einst.get("ensemble_liga", {})
     alternative = {name: Dynamisch(bestand.spiele, nun, hwz)
@@ -98,7 +99,7 @@ def main() -> int:
             continue
         ensemble = ensemble_liga.get(s.liga, {})
         alt = alternative.get(ensemble.get("modell"))
-        p = prognose(modell, s, einfl, markt.get(s.id), einst.get("quoten_gewicht_liga", {}).get(s.liga, einst["quoten_gewicht"]),
+        p = prognose(modell, s, einfl_prognose, markt.get(s.id), einst.get("quoten_gewicht_liga", {}).get(s.liga, einst["quoten_gewicht"]),
                       alternativ=alt.prognose(s) if alt else None, ensemble_gewicht=ensemble.get("gewicht", 0.0))
         if s.anstoss > nun:
             p["markt_info"] = quoten.BEOBACHTUNGEN.get(s.id) or {}
@@ -182,7 +183,7 @@ def main() -> int:
                 eintrag["live_beobachtet"] = auf["live"]
             if s.id in prognosen:
                 eintrag["prognose"] = prognosen[s.id]
-                eintrag["info"] = einfl.beschreibung(s)
+                eintrag["info"] = einfl_prognose.beschreibung(s)
                 eintrag["h2h"] = direkter_vergleich(bestand, s)
             elif str(s.id) in arch:
                 eintrag["prognose_vorher"] = arch[str(s.id)]["varianten"]

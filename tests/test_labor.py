@@ -59,3 +59,15 @@ def test_bivariate_matrix():
     i,j=np.indices(x.shape)
     assert abs((i*x).sum()-1.5)<.001
     assert abs((j*x).sum()-1.1)<.001
+
+
+def test_einfluss_stichtag_maskiert_wochenresultat():
+    from prognose.einfluesse import Einfluesse
+    fr=Spiel(1,"bl1",2026,1,T,1,2,7,0,True)
+    so=Spiel(2,"bl1",2026,1,T+timedelta(days=2),3,4,0,0,False)
+    spaeter=Spiel(3,"bl1",2026,2,T+timedelta(days=4),1,3,None,None,False)
+    e=Einfluesse.zeitstand([fr,so,spaeter],[],["form","elo"],T-timedelta(hours=1))
+    assert e.verlauf[3]["form_heim"]==0
+    assert fr.gespielt and fr.tore_heim==7
+    a=Einfluesse([fr,so,spaeter],[],["form","elo"])
+    assert a.verlauf[3]["form_heim"]==7

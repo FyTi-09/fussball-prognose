@@ -506,10 +506,12 @@ function uebersichtAuswahl(spiele, nun) {
 
 function laborHtml(d) {
   const tq=ZUSTAND.treffer, q=tq?.datenstatus?.[d.liga], l=tq?.labor?.[d.liga]||{}, st=tq?.tipp_stichtage?.[d.liga];
+  const phase=ZUSTAND.backtest?.marktphasen?.[d.liga];
   const zeilen=Object.entries(l).sort((a,b)=>b[1].n-a[1].n||((b[1].delta_punkte||0)-(a[1].delta_punkte||0)));
   const namen={168:"7 Tage",72:"72 Std.",48:"48 Std.",24:"24 Std.",6:"6 Std.",1:"1 Std."};
   return `<div class="card audit-panel"><h4>Datenabdeckung · kommende Spiele</h4>${q?`<div class="audit-grid">${[["Marktquoten",q.markt],["Quoten mit Abrufzeit",q.markt_mit_abrufzeit],["Torquoten (Über/Unter 2,5)",q.tor_markt??0],["Startelf vor Anpfiff",q.aufstellung_vor_anpfiff],["KI-Analyse",q.ki_vor_anpfiff]].map(([n,v])=>`<div><span class="small muted">${n}</span><strong>${v} / ${q.offen}</strong></div>`).join("")}</div>`:"<p>Noch keine aktuellen Qualitätsdaten.</p>"}<p class="small muted">Aufstellungen und KI sind erst kurz vor Spielbeginn zu erwarten; fehlende Werte werden nicht erfunden.</p>
   <h4>Gespeicherte Kicktipp-Stichtage</h4>${st?`<div class="tabelle-wrap"><table class="t"><thead><tr><th>Zeitpunkt</th><th>Spiele</th><th>Ø Punkte</th></tr></thead><tbody>${Object.entries(namen).sort((a,b)=>+b[0]-+a[0]).map(([h,n])=>`<tr><td>${n}</td><td>${st.fenster[h]?.n||0} / ${st.n}</td><td>${zahl(st.fenster[h]?.punkte_schnitt,3)}</td></tr>`).join("")}</tbody></table></div><p class="small">72/24h auf denselben Spielen: ${st.n_paare_72_24} Paare.</p>`:"<p>Keine Stichtagsdaten.</p>"}
+  <details><summary>Historischer Quoten- und Torvergleich</summary><p class="small muted">Retrospektive CSV-Marktphasen, keine belegten 72-/24-Stunden-Quoten. Jede Vergleichsgruppe verwendet dieselben Spiele.</p>${phase?`<div class="tabelle-wrap"><table class="t"><thead><tr><th>Variante</th><th>n</th><th>Ø Punkte</th></tr></thead><tbody>${[["Frühere Quoten",phase.frueher],["Schlussquoten",phase.schluss],["Nur 1X2",phase["1x2_basis"]],["1X2 + Torquoten",phase["1x2_und_ueber25"]]].map(([n,k])=>`<tr><td>${n}</td><td>${k?.n||0}</td><td>${zahl(k?.punkte_schnitt,3)}</td></tr>`).join("")}</tbody></table></div>`:"<p>Noch kein neuer Rückwärtstest mit Marktphasen abgeschlossen.</p>"}</details>
   <details><summary>Experimentelle Modellvergleiche (${zeilen.length})</summary><p class="small muted">Identische Spiele, Standardregel 4/3/2. Kein Modellwechsel ohne unabhängige Folgeprüfung. Ab 300 Spielen beginnt eine belastbarere Prüfung; Intervalle sind deskriptiv.</p>${zeilen.length?`<div class="tabelle-wrap"><table class="t"><thead><tr><th>Variante</th><th>n</th><th>Δ Punkte</th><th>95%-Intervall</th></tr></thead><tbody>${zeilen.map(([n,v])=>`<tr><td>${esc(n)}</td><td>${v.n}</td><td>${zahl(v.delta_punkte,3)}</td><td>${v.intervall95_deskriptiv?.map(x=>zahl(x,3)).join(" bis ")||"–"}</td></tr>`).join("")}</tbody></table></div>`:"<p>Die ersten echten Testspiele fehlen noch.</p>"}</details></div>`;
 }
 
@@ -1130,6 +1132,7 @@ function besterTipp(sp, r) {
   } else if(strategie==="exakt") {
     best=sortiert.reduce((a,b)=>m[b.tipp[0]][b.tipp[1]]>m[a.tipp[0]][a.tipp[1]]?b:a);
   }
+  best={...best};
   best.rangliste=sortiert.slice(0,4);
   best.ergebnisse = m.flatMap((z, i) => z.map((w, j) => ({ e: `${i}:${j}`, p: w }))).sort((x, y) => y.p - x.p).slice(0, 6);
   best.p = ziel;
