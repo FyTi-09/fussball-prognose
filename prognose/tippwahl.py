@@ -11,6 +11,7 @@ from .bewertung import kennzahlen, kicktipp_punkte
 from .modell import ergebnis_matrix, tendenz
 from .vorhersage import passe_matrix_an, waehle_kicktipp
 from .labor import bivariates_poisson, kalibriere_tore
+from . import mehrmarkt
 
 MIN_SPIELE = 250
 MIN_PLUS = .025
@@ -44,6 +45,15 @@ def kandidaten(d, name, ensemble, marktphasen):
         x=kalibriere_tore(basis,markt,over)
         if x is not None:
             aus["mehrmarkt"]=x
+    ah=(marktphasen.get(d["id"]) or {}).get("frueher_handicap")
+    if markt and ah is not None:
+        for n,info in (("handicap",{"handicap":ah}),("mehrmarkt_handicap",{"handicap":ah,"ueber25":over})):
+            x=mehrmarkt.kalibriere(basis,markt,info)
+            if x is not None:
+                aus[n]=x
+    for temp in (.85,1.15):
+        x=mehrmarkt.temperatur(basis,temp)
+        aus[f"temperatur_{int(temp*100)}"]=passe_matrix_an(x,markt if markt else tuple(tendenz(basis)))
     return {n:{"p":list(tendenz(m)),"tipp":list(waehle_kicktipp(m)[0]),
                "h":d["h"],"g":d["g"]} for n,m in aus.items()}
 
