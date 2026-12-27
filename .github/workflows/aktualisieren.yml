@@ -6,7 +6,7 @@ on:
     - cron: "17 * * * *"       # stündlich zu Minute 17: zur vollen Stunde verschiebt oder streicht GitHub Läufe oft (Stau)
   push:                       # neue Version von Seite oder Programm sofort veröffentlichen
     branches: [main]
-    paths: ["site/**", "prognose/**", "run.py", "requirements.txt", "requirements-lock.txt", "tests/**", ".github/workflows/**", "data/ki/**"]  # data/ki: neue KI-Tipps vom PC sofort zeigen
+    paths: ["site/**", "prognose/**", "run.py", "requirements.txt", "requirements-lock.txt", "requirements-ml.txt", "tests/**", ".github/workflows/**", "data/ki/**"]  # data/ki: neue KI-Tipps vom PC sofort zeigen
   workflow_dispatch:
     inputs:
       backtest:
@@ -44,6 +44,10 @@ jobs:
         run: |
           pip install pytest==9.2.0
           python -m pytest tests -q
+
+      - name: Optionale ML-Kandidaten installieren
+        continue-on-error: true
+        run: pip install -r requirements-ml.txt
 
       - name: Prognosen berechnen
         env:

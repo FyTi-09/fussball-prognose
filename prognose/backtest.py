@@ -252,6 +252,8 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
     for liga, score in ml.vergleiche(datensaetze, beste, optimierung, test).items():
         modellvergleich[liga]['lightgbm'] = score
 
+    weitere_ml=ml.vergleiche_weitere(datensaetze,beste,optimierung,test)
+
     # Gewichte nach Halbwertszeitwahl auf Optimierungsdaten neu bewerten.
     erlaubt = [w for w in GEWICHTE if w <= config.MAX_QUOTEN_GEWICHT]
     gewicht_bewertung = {str(w): kennzahlen(eintraege(beste, w, mit_markt, ensemble=ensembles)) for w in GEWICHTE}
@@ -320,6 +322,7 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
     optimierte_tipps = tippwahl.lauf(datensaetze,beste,ensembles,optimierungs_saisons,test_saison,marktphasen)
     ergebnis = {
         "validierung_version":config.VALIDIERUNG_VERSION,
+        "weitere_ml":weitere_ml,
         "tippwahl":optimierte_tipps,
         "marktphasen":phasen,
         "stand": datetime.now(timezone.utc).isoformat(timespec="minutes"),

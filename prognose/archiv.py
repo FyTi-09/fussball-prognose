@@ -22,7 +22,7 @@ import hashlib
 from datetime import datetime
 from tempfile import NamedTemporaryFile
 
-from . import config, labor, diagnose
+from . import config, labor, diagnose, freigabe
 from .bewertung import grundregel, kennzahlen
 from .daten import Datenbestand, jetzt
 
@@ -109,7 +109,7 @@ def aktualisiere(bestand: Datenbestand, prognosen: dict[int, dict], ki: dict[str
         fix = dict(alt.get("stichtage", {}))
         for h in HORIZONTE:
             if h <= stunden <= h + labor.TOLERANZEN[h]:
-                kandidat = {"zeit": nun.isoformat(), "version": version, "varianten": varianten, "markt_info":p.get("markt_info"), "tor_markt":p.get("tor_markt"), "aufstellung":p.get("aufstellung_vor_anpfiff"), "aufstellungsvergleich":p.get("aufstellungsvergleich"), "regel":[4,3,2], "einstellungen":p.get("modell_info")}
+                kandidat = {"zeit": nun.isoformat(), "version": version, "varianten": varianten, "markt_info":p.get("markt_info"), "tor_markt":p.get("tor_markt"), "aufstellung":p.get("aufstellung_vor_anpfiff"), "aufstellungsvergleich":p.get("aufstellungsvergleich"), "personal_basis":p.get("personal_basis"), "regel":[4,3,2], "einstellungen":p.get("modell_info")}
                 alt_fix = fix.get(str(h), {})
                 if not snapshot_gueltig(alt_fix, s.anstoss, h) or datetime.fromisoformat(alt_fix["zeit"]) <= nun:
                     fix[str(h)] = kandidat
@@ -118,7 +118,7 @@ def aktualisiere(bestand: Datenbestand, prognosen: dict[int, dict], ki: dict[str
             "anstoss": s.anstoss.isoformat(), "heim": s.heim_id, "gast": s.gast_id,
             "gespeichert": nun.isoformat(), "varianten": varianten,
             "modell_version": version, "snapshots": snapshots, "stichtage": fix,
-            "markt_info":p.get("markt_info"), "tor_markt":p.get("tor_markt"), "aufstellung":p.get("aufstellung_vor_anpfiff"), "aufstellungsvergleich":p.get("aufstellungsvergleich"), "regel":[4,3,2], "einstellungen":p.get("modell_info"),
+            "markt_info":p.get("markt_info"), "tor_markt":p.get("tor_markt"), "aufstellung":p.get("aufstellung_vor_anpfiff"), "aufstellungsvergleich":p.get("aufstellungsvergleich"), "personal_basis":p.get("personal_basis"), "regel":[4,3,2], "einstellungen":p.get("modell_info"),
         }
     speichere(archiv)
     return archiv
@@ -178,6 +178,7 @@ def auswertung(bestand: Datenbestand, archiv: dict) -> dict:
     # Alle Zeitfenster getrennt auswerten, 72/24 zusätzlich gepaart für Kicktipp.
     erg["labor"] = labor.auswertung(zeilen)
     erg["fehleranalyse"] = diagnose.auswertung(zeilen)
+    erg["freigabe"]=freigabe.bericht(zeilen)
     erg["tipp_stichtage"] = {}
     for liga in ("gesamt", *config.LIGEN):
         gruppe = [(e,s) for e,s in zeilen if liga=="gesamt" or s.liga==liga]

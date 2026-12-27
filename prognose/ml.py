@@ -48,3 +48,42 @@ def vergleiche(datensaetze, name, optimierung, test):
         zeilen[d["liga"]].append({"p": list(p), "tipp": list(waehle_tipp(m)),
                                   "h": d["h"], "g": d["g"]})
     return {liga: kennzahlen(z) for liga, z in zeilen.items() if z}
+
+
+def vergleiche_weitere(datensaetze,name,optimierung,test):
+    """CatBoost/XGBoost, nur historischer Holdout; optionale Bibliotheken.
+    Dieselben marktfreien Features, feste Hyperparameter, keine Testauswahl."""
+    from .vorhersage import waehle_kicktipp
+    train=[d for d in datensaetze if optimierung(d)]
+    holdout=[d for d in datensaetze if test(d)]
+    y=np.array([tendenz_von(d["h"],d["g"]) for d in train])
+    if len(train)<500 or len(set(y))!=3 or not holdout:
+        return {"status":{"catboost":"zu_wenig_daten","xgboost":"zu_wenig_daten"},"modelle":{}}
+    x=np.asarray([_merkmale(d,name) for d in train])
+    xt=np.asarray([_merkmale(d,name) for d in holdout])
+    aus={"status":{},"modelle":{}}
+    for typ in ("catboost","xgboost"):
+        try:
+            if typ=="catboost":
+                from catboost import CatBoostClassifier
+                clf=CatBoostClassifier(iterations=100,depth=4,learning_rate=.035,l2_leaf_reg=8,loss_function="MultiClass",random_seed=42,thread_count=1,verbose=False,allow_writing_files=False)
+            else:
+                from xgboost import XGBClassifier
+                clf=XGBClassifier(n_estimators=100,max_depth=3,learning_rate=.035,reg_lambda=8,min_child_weight=10,objective="multi:softprob",num_class=3,random_state=42,n_jobs=1,tree_method="hist")
+            clf.fit(x,y)
+            pred=clf.predict_proba(xt)
+        except (ImportError,OSError) as exc:
+            aus["status"][typ]="bibliothek_fehlt"
+            continue
+        except Exception as exc:
+            aus["status"][typ]="fit_fehler_"+type(exc).__name__
+            continue
+        z={l:[] for l in config.LIGEN}
+        for d,p in zip(holdout,pred):
+            if not np.isfinite(p).all() or (p<0).any() or p.sum()<=0:continue
+            p=p/p.sum()
+            m=passe_matrix_an(ergebnis_matrix(*d["var"][name]),tuple(p))
+            z[d["liga"]].append({"p":list(p),"tipp":list(waehle_kicktipp(m)[0]),"h":d["h"],"g":d["g"]})
+        aus["modelle"][typ]={l:kennzahlen(v) for l,v in z.items() if v}
+        aus["status"][typ]="historisch_getestet"
+    return aus

@@ -45,6 +45,9 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-lock.txt
       - run: python -m pip install -r requirements-lock.txt
+      - name: Optionale ML-Kandidaten installieren
+        continue-on-error: true
+        run: python -m pip install -r requirements-ml.txt
       - run: python run.py --backtest --ohne-ki
       - run: python -m json.tool data/backtest.json > /dev/null
       - uses: actions/upload-artifact@v4

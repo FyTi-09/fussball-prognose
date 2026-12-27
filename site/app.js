@@ -67,7 +67,9 @@ function liveWahrscheinlichkeit(sp) {
   const m = liveMatrix(p, sp.erg, minute);
   const t = [0, 0, 0];
   m.forEach((z, i) => z.forEach((v, j) => { t[tendenz(sp.erg[0] + i, sp.erg[1] + j)] += v; }));
-  return { p: t, minute };
+  const beob=sp.live_beobachtet;
+  const alter=beob?(Date.now()-new Date(beob.stand).getTime())/60000:Infinity;
+  return { p: t, minute, minutenquelle:alter>=0&&alter<=2?"beobachtet":"geschätzt", rot:alter>=0&&alter<=2&&beob?.erg?.join(":")===sp.erg.join(":")?beob.rot:null };
 }
 function istLiveFenster(sp) {
   const start = new Date(sp.anstoss).getTime();
@@ -406,6 +408,7 @@ function spielKarte(sp) {
     const a=sp.aufstellung;
     teile.push(`<div><h4>Aufstellung (API-Football)</h4><div class="small muted">Abgerufen ${esc(datum(a.stand))}; noch kein Einfluss auf die Modellprozente.</div><div class="zwei-spalten">${[ ['heim',h], ['gast',g] ].map(([rolle,t])=>{const x=a.teams[rolle];return x?`<div><b>${esc(t.kurz)} · ${esc(x.formation || '–')}</b><ol>${x.spieler.map(p=>`<li>${esc(p.name || '–')} · ${esc(p.position || '–')}</li>`).join('')}</ol></div>`:'';}).join('')}</div></div>`);
   }
+  if(live)teile.push(`<div><h4>Live-Datenqualität</h4><p>Spielminute: ${Math.round(live.minute)} (${esc(live.minutenquelle)}). ${live.rot?`Gemeldete rote Karten: ${live.rot.heim} / ${live.rot.gast}.`:"Keine zeitlich passende Kartenmeldung."}</p><p class="small muted">Karten werden angezeigt, aber noch nicht als validierter Einfluss auf Resttore gerechnet. Spielzeit kann in der Nachspielzeit abweichen.</p></div>`);
   if (live && ZUSTAND.liveVerlauf[sp.id]?.length > 1) {
     teile.push(`<div><h4>Verlauf der Siegchancen (seit Öffnen der Seite)</h4>${sparkline(ZUSTAND.liveVerlauf[sp.id])}</div>`);
   }
@@ -433,8 +436,10 @@ function spielKarte(sp) {
         const richtung=lab.filter(([n,v])=>tendenz(...v.tipp)===tendenz(...bt.tipp)).length;
         teile.unshift(`<div><h4>Modellübereinstimmung</h4><div class="audit-grid"><div><span class="small muted">Gleicher Ergebnistipp</span><strong>${gleich} / ${lab.length}</strong></div><div><span class="small muted">Gleiche Tendenz</span><strong>${richtung} / ${lab.length}</strong></div></div><p class="small muted">Verwandte Testvarianten sind nicht unabhängig. Übereinstimmung ist keine Trefferwahrscheinlichkeit und bewertet nicht deine persönliche Punkteregel.</p><div class="tabelle-wrap"><table class="t"><thead><tr><th>Testvariante (4/3/2)</th><th>Tipp</th><th>1 / X / 2</th></tr></thead><tbody>${lab.map(([n,v])=>`<tr><td>${esc(n)}</td><td>${v.tipp.join(":")}</td><td>${v.p.map(x=>pct(x)).join(" / ")}</td></tr>`).join("")}</tbody></table></div></div>`);
       }
+      const personal=p.labor?.personal_v1;
+      if(personal)teile.push(`<div><h4>Personaleinfluss (Testmodell)</h4><p>Tipp ${personal.tipp.join(":")} · Heim-Faktor ${zahl(personal.info.heim_faktor,3)} · Gast-Faktor ${zahl(personal.info.gast_faktor,3)}</p><p class="small muted">Regularisierte Zusammenhänge, nicht kausal. Kein produktiver Modellwechsel.</p></div>`);
       const av=p.aufstellungsvergleich||{};
-      if(Object.keys(av).length)teile.push(`<div><h4>Startelf-Kontinuität</h4>${Object.entries(av).map(([rolle,v])=>`<p><b>${esc(rolle==="heim"?h.kurz:g.kurz)}</b>: ${v.gleiche} gleiche Spieler, ${v.wechsel} Wechsel gegenüber der letzten archivierten Startelf (${esc(datum(v.vergleich_anstoss))}).</p>`).join("")}<p class="small muted">Beschreibender Vergleich, kein nachgewiesener Leistungs- oder Prognoseeinfluss.</p></div>`);
+      if(Object.keys(av).length)teile.push(`<div><h4>Startelf-Kontinuität</h4>${Object.entries(av).map(([rolle,v])=>`<p><b>${esc(rolle==="heim"?h.kurz:g.kurz)}</b>: ${v.gleiche} gleiche Spieler, ${v.wechsel} Wechsel gegenüber der letzten archivierten Startelf (${esc(datum(v.vergleich_anstoss))}). ${v.trainerwechsel===true?"Anderer Trainer beobachtet.":v.trainerwechsel===false?"Gleicher Trainer beobachtet.":""}</p>`).join("")}<p class="small muted">Beschreibender Vergleich, kein nachgewiesener Leistungs- oder Prognoseeinfluss.</p></div>`);
       teile.unshift(entstehung(sp, bt), warum || `<div><h4>Begründung</h4><div class="small">Reines Modell aus Angriffs- und Abwehrstärke, Heimvorteil und Liga-Niveau.</div></div>`, einordnung(sp));
     }
   }
@@ -534,11 +539,14 @@ function laborHtml(d) {
   const tq=ZUSTAND.treffer, q=tq?.datenstatus?.[d.liga], l=tq?.labor?.[d.liga]||{}, st=tq?.tipp_stichtage?.[d.liga];
   const phase=ZUSTAND.backtest?.marktphasen?.[d.liga];
   const adaptiv=tq?.adaptiv?.[d.liga];
+  const personal=tq?.personal, ml=ZUSTAND.backtest?.weitere_ml, freigabe=tq?.freigabe?.[d.liga];
   const wahl=ZUSTAND.backtest?.tippwahl?.[d.liga];
   const zeilen=Object.entries(l).sort((a,b)=>b[1].n-a[1].n||((b[1].delta_punkte||0)-(a[1].delta_punkte||0)));
   const namen={168:"7 Tage",72:"72 Std.",48:"48 Std.",24:"24 Std.",6:"6 Std.",1:"1 Std."};
   return `<div class="card audit-panel"><h4>Datenabdeckung · kommende Spiele</h4>${q?`<div class="audit-grid">${[["Marktquoten",q.markt],["Quoten mit Abrufzeit",q.markt_mit_abrufzeit],["Torquoten (Über/Unter 2,5)",q.tor_markt??0],["Handicap-Quoten",q.handicap??0],["Startelf vor Anpfiff",q.aufstellung_vor_anpfiff],["KI-Analyse",q.ki_vor_anpfiff]].map(([n,v])=>`<div><span class="small muted">${n}</span><strong>${v} / ${q.offen}</strong></div>`).join("")}</div>`:"<p>Noch keine aktuellen Qualitätsdaten.</p>"}<p class="small muted">Aufstellungen und KI sind erst kurz vor Spielbeginn zu erwarten; fehlende Werte werden nicht erfunden.</p>
   <h4>Gespeicherte Kicktipp-Stichtage</h4>${st?`<div class="tabelle-wrap"><table class="t"><thead><tr><th>Zeitpunkt</th><th>Spiele</th><th>Ø Punkte</th></tr></thead><tbody>${Object.entries(namen).sort((a,b)=>+b[0]-+a[0]).map(([h,n])=>`<tr><td>${n}</td><td>${st.fenster[h]?.n||0} / ${st.n}</td><td>${zahl(st.fenster[h]?.punkte_schnitt,3)}</td></tr>`).join("")}</tbody></table></div><p class="small">72/24h auf denselben Spielen: ${st.n_paare_72_24} Paare.</p>`:"<p>Keine Stichtagsdaten.</p>"}
+  <details><summary>Modellfreigabe · unabhängige Folgeprüfung</summary><p class="small muted">Vorab festgelegter adaptiver Kandidat, zwei zeitlich getrennte Phasen, jeweils mindestens 150 Spiele und 20 Wochen, positiver Punktevorteil mit konservativer Wochen-Untergrenze. Kein automatischer Wechsel.</p>${freigabe?`<p><b>${esc(freigabe.status)}</b></p><p>Phasengrenze: ${esc(datum(freigabe.grenze))}</p><div class="tabelle-wrap"><table class="t"><thead><tr><th>Phase</th><th>n</th><th>Wochen</th><th>Δ Punkte</th><th>Untergrenze</th></tr></thead><tbody>${[freigabe.phase1,freigabe.phase2].map((v,i)=>`<tr><td>${i+1}</td><td>${v.n}</td><td>${v.wochen}</td><td>${zahl(v.delta,3)}</td><td>${zahl(v.untergrenze,3)}</td></tr>`).join("")}</tbody></table></div>`:"<p>Noch kein Freigabebericht.</p>"}</details>
+  <details><summary>Spieler, Trainer und weitere KI-Modelle</summary><p class="small muted">Personalmodell: nur vor Anpfiff beobachtete Startelf und archivierte Basisraten, mindestens 200 Spiele. Keine kausale Spielerbewertung.</p><p>${personal?esc(personal.status)+" · "+personal.n+" Spiele · "+personal.merkmale+" Merkmale":"Noch kein Lernstand"}</p>${ml?Object.entries(ml.status).map(([k,v])=>`<p><b>${esc(k)}</b>: ${esc(v)}${ml.modelle[k]?.[d.liga]?" · "+zahl(ml.modelle[k][d.liga].punkte_schnitt,3)+" Ø Punkte (marktfreier historischer Test)":""}</p>`).join(""):"<p>Noch kein neuer ML-Vergleich.</p>"}</details>
   <details><summary>Adaptive Modellgewichtung</summary><p class="small muted">Lernt nur aus abgeschlossenen Spielen mit identischem Kandidatensatz, je Liga und Marktverfügbarkeit. Mindestens 50 echte Vergleichsspiele; der Standard behält mindestens 50 % Gewicht. Keine automatische Produktivfreigabe.</p>${adaptiv?Object.entries(adaptiv).map(([k,v])=>`<h4>${k==="mit_markt"?"Mit Markt":"Ohne Markt"}</h4><p>${v.n} gemeinsame Spiele · ${zahl(v.effektive_spiele,1)} zeitgewichtete Spiele · ${v.status==="experimentell"?"Testbetrieb":"Noch nicht genügend Daten"}</p><div class="tabelle-wrap"><table class="t"><thead><tr><th>Modell</th><th>Gewicht</th></tr></thead><tbody>${Object.entries(v.gewichte).map(([n,w])=>`<tr><td>${esc(n)}</td><td>${pct(w,1)}</td></tr>`).join("")}</tbody></table></div>`).join(""):"<p>Noch kein Lernstand veröffentlicht.</p>"}</details>
   <details><summary>Punkteoptimierung je Liga</summary><p class="small muted">Kandidatenwahl ausschließlich anhand früherer Optimierungssaisons. Die spätere Testsaison wurde bereits historisch betrachtet; für eine produktive Freigabe ist ein neuer prospektiver Vergleich erforderlich.</p>${wahl?`<p><b>Ausgewählter Testkandidat:</b> ${esc(wahl.auswahl==="standard"?"Standard beibehalten":wahl.auswahl)}</p><div class="tabelle-wrap"><table class="t"><thead><tr><th>Variante</th><th>Optimierung Δ</th><th>Test Δ</th><th>Testspiele</th></tr></thead><tbody>${Object.entries(wahl.varianten).sort((a,b)=>(b[1].optimierung.delta??-99)-(a[1].optimierung.delta??-99)).map(([n,v])=>`<tr><td>${esc(n)}</td><td>${zahl(v.optimierung.delta,3)}</td><td>${zahl(v.test.delta,3)}</td><td>${v.test.n}</td></tr>`).join("")}</tbody></table></div>`:"<p>Noch kein aktualisierter Rückwärtstest verfügbar.</p>"}</details>
   <details><summary>Historischer Quoten- und Torvergleich</summary><p class="small muted">Retrospektive CSV-Marktphasen, keine belegten 72-/24-Stunden-Quoten. Jede Vergleichsgruppe verwendet dieselben Spiele.</p>${phase?`<div class="tabelle-wrap"><table class="t"><thead><tr><th>Variante</th><th>n</th><th>Ø Punkte</th></tr></thead><tbody>${[["Frühere Quoten",phase.frueher],["Schlussquoten",phase.schluss],["Nur 1X2",phase["1x2_basis"]],["1X2 + Torquoten",phase["1x2_und_ueber25"]]].map(([n,k])=>`<tr><td>${n}</td><td>${k?.n||0}</td><td>${zahl(k?.punkte_schnitt,3)}</td></tr>`).join("")}</tbody></table></div>`:"<p>Noch kein neuer Rückwärtstest mit Marktphasen abgeschlossen.</p>"}</details>
@@ -1174,6 +1182,23 @@ function besterTipp(sp, r) {
   return best;
 }
 
+function duellTipp(sp,r,rivale,rueckstand) {
+  const p=sp.prognose,ziel=r.modus==="punkte"&&p.p_markt?p.p_markt:p.p;
+  const m=passeAn(matrix(p.lam,p.mu,p.rho,10),ziel);
+  let best=null;
+  for(let a=0;a<=5;a++)for(let b=0;b<=5;b++){
+    let gewinn=0,gleich=0,erw=0;
+    for(let i=0;i<m.length;i++)for(let j=0;j<m.length;j++){
+      const eigen=punkteFuer(a,b,i,j,r),geg=punkteFuer(...rivale,i,j,r),d=eigen-geg-rueckstand,w=m[i][j];
+      if(d>0)gewinn+=w;else if(d===0)gleich+=w;
+      erw+=w*eigen;
+    }
+    const score=gewinn+.5*gleich;
+    if(!best||score>best.score+1e-12||Math.abs(score-best.score)<1e-12&&erw>best.erw)best={tipp:[a,b],gewinn,gleich,erw,score};
+  }
+  return best;
+}
+
 function dauerBis(ms) {
   const min = Math.round(ms / 60000);
   if (min < 60) return `${min} Min.`;
@@ -1292,6 +1317,7 @@ function zeichneTipprunde() {
       </div>
     </details>
 
+    <details class="mehr card" id="duell-panel"><summary>Tipprunden-Duell (ein Spiel)</summary><div class="regel-inhalt"><p class="small muted">Berechnet eine hypothetische Chance, einen Rivalen nach dieser Partie zu überholen. Kein Zugriff auf Kicktipp-Konten und keine Vorhersage der gesamten Rangliste. Rivalentipp muss von dir eingegeben werden.</p><label>Partie <select id="duell-spiel">${offen.map(s=>`<option value="${s.id}">${esc(team(s.heim).kurz+" – "+team(s.gast).kurz)}</option>`).join("")}</select></label><div class="regel-zeile"><label>Rivalentipp Heim <input id="duell-h" type="number" min="0" max="10" value="2"></label><label>Gast <input id="duell-g" type="number" min="0" max="10" value="1"></label><label>Rückstand (negativ = Vorsprung) <input id="duell-d" type="number" min="-100" max="100" value="0"></label></div><button id="duell-rechnen" class="knopf" ${offen.length?"":"disabled"}>Duell berechnen</button><div id="duell-aus" role="status"></div></div></details>
     <details class="score-highlights" id="bonus-details" ${ZUSTAND.bonusOffen?"open":""}><summary>Bonusfragen zur Saison</summary><p class="small muted">Aus ${(d.simulationen || 10000).toLocaleString("de")} Simulationen</p>${bonusfragen(d)}</details>`;
 
   // Bedienung
@@ -1302,6 +1328,7 @@ function zeichneTipprunde() {
     if (aenderung.vorlage !== "eigen" || treffer) r2.vorlage = treffer ? treffer[0] : "eigen";
     speichereRegel(r2); ZUSTAND.regelOffen = true; zeichne();
   };
+  $("#duell-rechnen")?.addEventListener("click",()=>{const s=offen.find(s=>s.id===+$("#duell-spiel").value);if(!s)return;const h=+$("#duell-h").value,g=+$("#duell-g").value,diff=+$("#duell-d").value;if(![h,g,diff].every(Number.isInteger)||h<0||h>10||g<0||g>10||Math.abs(diff)>100){$("#duell-aus").textContent="Bitte gültige ganze Zahlen eingeben.";return;}const x=duellTipp(s,r,[h,g],diff);$("#duell-aus").textContent=`Duelltipp ${x.tipp.join(":")} · vor Rivalen ${pct(x.gewinn,1)} · gleichauf ${pct(x.gleich,1)} · erwartete eigene Punkte ${zahl(x.erw,3)}. Gleichstand zählt in der Auswahl halb.`;});
   $("#r-strategie").addEventListener("change",e=>neu({strategie:e.target.value}));
   $("#r-vorlage").addEventListener("change", (e) => {
     const v = e.target.value;

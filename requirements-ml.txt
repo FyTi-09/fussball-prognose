@@ -1,0 +1,3 @@
+# Optionale Forschungsmodelle, kein Zwang für den produktiven Tipp.
+catboost>=1.2.8,<2
+xgboost>=3,<4
