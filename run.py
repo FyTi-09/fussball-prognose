@@ -16,7 +16,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-from prognose import archiv, aufstellungen, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen, xg
+from prognose import archiv, aufstellungen, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen, xg, labor
 from prognose.alternativ import Dynamisch
 from prognose.namen import reserve
 from prognose.einfluesse import MERKMALE, Einfluesse
@@ -65,7 +65,8 @@ def main() -> int:
     markt = quoten.historisch(bestand)
     aktuell = quoten.aktuell_odds_api(bestand)
     markt.update(aktuell)   # The Odds API hat Vorrang (aktueller, auch 3. Liga)
-    markt.update(quoten.archiv_vor_anpfiff(bestand, markt, nun))
+    nun = daten.jetzt()  # nach Abruf: keine künstlich vorgezogenen Zeitstempel
+    markt.update(quoten.archiv_vor_anpfiff(bestand, markt, nun, beobachtungen=quoten.BEOBACHTUNGEN))
     print(f"   {len(markt)} Spiele mit Quoten ({len(aktuell)} aktuell über The Odds API)")
 
     einst = lade_einstellungen()
@@ -73,7 +74,7 @@ def main() -> int:
                 < nun - timedelta(days=7))
     if (args.backtest or veraltet) and not args.nur_ki:
         print("3) Rückwärtstest (entscheidet, welche Einflüsse helfen) …")
-        backtest.lauf(bestand, markt, xg_daten=xg.lade(bestand, erneuern=True))
+        backtest.lauf(bestand, markt, xg_daten=xg.lade(bestand, erneuern=True), marktphasen=quoten.HISTORISCHE_MAERKTE)
         einst = lade_einstellungen()
     print(f"   Aktive Einflüsse: {einst['merkmale'] or 'keine'}, Quoten-Gewicht: {einst['quoten_gewicht']}, "
           f"Halbwertszeit: {einst.get('halbwertszeit', config.HALBWERTSZEIT_TAGE)} Tage")
@@ -83,6 +84,7 @@ def main() -> int:
     print("4) Modell anpassen …")
     einfl = Einfluesse(bestand.spiele, bestand.pokal, MERKMALE).mit(einst["merkmale"])
     modell, _ = trainiere(bestand, einfl, nun)
+    einfl_prognose = Einfluesse.zeitstand(bestand.spiele,bestand.pokal,einst["merkmale"],nun)
 
     ensemble_liga = einst.get("ensemble_liga", {})
     alternative = {name: Dynamisch(bestand.spiele, nun, hwz)
@@ -91,13 +93,19 @@ def main() -> int:
     saison_spiele = [s for s in bestand.spiele if s.saison == config.AKTUELLE_SAISON]
     prognosen = {}
     matrizen = {}
+    labor_modelle = labor.modelle(bestand, nun, xg.lade(bestand))
     for s in saison_spiele:
         if s.gespielt:
             continue
         ensemble = ensemble_liga.get(s.liga, {})
         alt = alternative.get(ensemble.get("modell"))
-        p = prognose(modell, s, einfl, markt.get(s.id), einst.get("quoten_gewicht_liga", {}).get(s.liga, einst["quoten_gewicht"]),
+        p = prognose(modell, s, einfl_prognose, markt.get(s.id), einst.get("quoten_gewicht_liga", {}).get(s.liga, einst["quoten_gewicht"]),
                       alternativ=alt.prognose(s) if alt else None, ensemble_gewicht=ensemble.get("gewicht", 0.0))
+        if s.anstoss > nun:
+            p["markt_info"] = quoten.BEOBACHTUNGEN.get(s.id) or {}
+            p["tor_markt"] = quoten.TOR_MAERKTE.get(s.id) or {}
+            p["labor"] = labor.kandidaten(p, s, labor_modelle)
+            p["modell_info"] = {"halbwertszeit":config.HALBWERTSZEIT_TAGE,"merkmale":einst["merkmale"],"quoten_gewicht":p.get("quoten_gewicht"),"ensemble_gewicht":p.get("ensemble_gewicht")}
         prognosen[s.id] = p
         # für die Simulation: Matrix passend zu den (ggf. gemischten) Prozenten
         m = ergebnis_matrix(p["lam"], p["mu"], p["rho"])
@@ -117,8 +125,16 @@ def main() -> int:
         return 0
 
     print("7) Archiv und Trefferquote …")
+    # Nur bestätigte, vor Anpfiff beobachtete Aufstellungen als Forschungsdaten.
+    for s in saison_spiele:
+        p = prognosen.get(s.id)
+        a = aufstellung_daten.get(str(s.id),{}).get("vor_anpfiff",{})
+        if p is not None and labor.zeit_vor(a.get("stand"),s.anstoss):
+            p["aufstellung_vor_anpfiff"] = a
     arch = archiv.aktualisiere(bestand, prognosen, ki_daten)
-    schreibe("trefferquote.json", archiv.auswertung(bestand, arch))
+    auswertung = archiv.auswertung(bestand, arch)
+    auswertung["datenstatus"] = labor.datenstatus(bestand,prognosen,aufstellung_daten,ki_daten,daten.jetzt())
+    schreibe("trefferquote.json", auswertung)
 
     print("8) Elo und Simulation …")
     elo_werte, elo_verlauf = elo.berechne(bestand.spiele)
@@ -167,7 +183,7 @@ def main() -> int:
                 eintrag["live_beobachtet"] = auf["live"]
             if s.id in prognosen:
                 eintrag["prognose"] = prognosen[s.id]
-                eintrag["info"] = einfl.beschreibung(s)
+                eintrag["info"] = einfl_prognose.beschreibung(s)
                 eintrag["h2h"] = direkter_vergleich(bestand, s)
             elif str(s.id) in arch:
                 eintrag["prognose_vorher"] = arch[str(s.id)]["varianten"]

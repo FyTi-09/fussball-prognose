@@ -16,6 +16,8 @@ Rückwärtstest ehrlich bleibt.
 from __future__ import annotations
 
 from collections import defaultdict
+from dataclasses import replace
+from datetime import timedelta
 
 import numpy as np
 
@@ -117,6 +119,16 @@ class Einfluesse:
         self.motiv = nichts_zu_spielen(spiele)
         self.verlauf = verlauf_merkmale(spiele)
         self.aktiv = [m for m in MERKMALE if m in aktiv]
+
+    @classmethod
+    def zeitstand(cls, spiele, pokal, aktiv, stichtag):
+        """Spielplan erhalten, aber Ergebnisse aus der Zukunft maskieren.
+        Für historische Wochen wird ein gemeinsamer Prognosestichtag benutzt.
+        Historische Spielplanänderungen sind mangels Archiv nicht rekonstruierbar."""
+        def maskiere(liste):
+            return [replace(s,tore_heim=None,tore_gast=None,beendet=False)
+                    if s.gespielt and s.anstoss+timedelta(hours=3)>stichtag else s for s in liste]
+        return cls(maskiere(spiele),maskiere(pokal),aktiv)
 
     def mit(self, aktiv: list[str]) -> "Einfluesse":
         """Kopie mit anderer Auswahl aktiver Merkmale (ohne Neuberechnung)."""

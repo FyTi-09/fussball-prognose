@@ -20,7 +20,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
 
-from . import config, ml
+from . import config, ml, labor
 from .alternativ import Dynamisch
 from .bewertung import grundregel, kennzahlen
 from .daten import Datenbestand
@@ -34,7 +34,7 @@ MINDEST_VERBESSERUNG = 0.001   # Log-Loss; kleinere Unterschiede gelten als Raus
 HALBWERTSZEITEN = [90, 120, 180, 240, 365]   # Tage; Standard steht in config
 
 
-def _teste_halbwertszeit(bestand, einfl, hwz: int, saisons) -> dict:
+def _teste_halbwertszeit(bestand, einfl, hwz: int, saisons, zeitvektoren=None) -> dict:
     """Rückwärtstest nur des Modells (ohne Quoten) mit einer bestimmten Halbwertszeit."""
     alt = config.HALBWERTSZEIT_TAGE
     config.HALBWERTSZEIT_TAGE = hwz
@@ -46,7 +46,11 @@ def _teste_halbwertszeit(bestand, einfl, hwz: int, saisons) -> dict:
                 stichtag = min(s.anstoss for s in block) - timedelta(hours=1)
                 modell, start = trainiere(bestand, einfl, stichtag, start)
                 for s in block:
-                    xh, xg = einfl.vektoren(s) if einfl.aktiv else (None, None)
+                    if einfl.aktiv and zeitvektoren is not None:
+                        ind=[MERKMALE.index(m) for m in einfl.aktiv]
+                        xh,xg=(v[ind] for v in zeitvektoren[s.id])
+                    else:
+                        xh,xg=einfl.vektoren(s) if einfl.aktiv else (None,None)
                     lam, mu = modell.erwartete_tore(s.heim_id, s.gast_id, s.liga, xh, xg)
                     m = ergebnis_matrix(lam, mu, modell.rho)
                     eintraege.append({"p": list(tendenz(m)), "tipp": list(waehle_tipp(m)),
@@ -65,7 +69,7 @@ def _bloecke(spiele):
     return [gruppen[k] for k in sorted(gruppen)]
 
 
-def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dict | None = None) -> dict:
+def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dict | None = None, marktphasen: dict | None = None) -> dict:
     saisons = sorted(set(config.BACKTEST_SAISONS))
     if len(saisons) < 2:
         raise ValueError("Mindestens zwei Backtest-Saisons erforderlich")
@@ -81,11 +85,17 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
         if ausgabe:
             print(f"  Saison {saison}/{(saison + 1) % 100:02d}: {len(spiele)} Spiele, {len(bloecke)} Wochen")
         wochen += [(min(s.anstoss for s in b) - timedelta(hours=1), b) for b in bloecke]
-    datensaetze = [{"liga": s.liga, "saison": s.saison, "h": s.tore_heim, "g": s.tore_gast,
+    datensaetze = [{"id":s.id,"liga": s.liga, "saison": s.saison, "h": s.tore_heim, "g": s.tore_gast,
                     "markt": markt.get(s.id), "var": {}} for _, b in wochen for s in b]
 
     if not any(test(d) for d in datensaetze) or not any(optimierung(d) for d in datensaetze):
         raise ValueError("Keine ausreichenden Test- und Optimierungsdaten")
+
+    # Vektoren der Testpartien zum gemeinsamen Prognosestichtag, einmal berechnen.
+    zeitvektoren = {}
+    for stichtag, block in wochen:
+        sicht = Einfluesse.zeitstand(bestand.spiele,bestand.pokal,MERKMALE,stichtag)
+        zeitvektoren.update({s.id:sicht.vektoren(s) for s in block})
 
     # Alle Kandidaten verwenden ausschließlich abgeschlossene historische Spiele.
     alternative_namen = ["dynamisch90", "dynamisch180"]
@@ -112,7 +122,11 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
         for stichtag, block in wochen:
             modell, start = trainiere(bestand, einfl, stichtag, start)
             for s in block:
-                xh, xg = einfl.vektoren(s) if einfl.aktiv else (None, None)
+                if einfl.aktiv:
+                    ind=[MERKMALE.index(m) for m in einfl.aktiv]
+                    xh,xg=(v[ind] for v in zeitvektoren[s.id])
+                else:
+                    xh,xg=None,None
                 lam, mu = modell.erwartete_tore(s.heim_id, s.gast_id, s.liga, xh, xg)
                 datensaetze[i]["var"][name] = (lam, mu, modell.rho)
                 i += 1
@@ -190,7 +204,7 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
         if hwz == config.HALBWERTSZEIT_TAGE:
             hwz_bewertung[hwz] = bewertung_var[beste]
         else:
-            hwz_bewertung[hwz] = _teste_halbwertszeit(bestand, varianten[beste], hwz, optimierungs_saisons)
+            hwz_bewertung[hwz] = _teste_halbwertszeit(bestand, varianten[beste], hwz, optimierungs_saisons, zeitvektoren)
     beste_hwz = min(hwz_bewertung, key=lambda h: hwz_bewertung[h]["logloss"])
     standard = hwz_bewertung.get(config.HALBWERTSZEIT_TAGE)
     if standard and standard["logloss"] - hwz_bewertung[beste_hwz]["logloss"] < MINDEST_VERBESSERUNG:
@@ -217,6 +231,8 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
         modellvergleich[liga] = {"dixon_coles": kennzahlen(eintraege(beste, filter_fn=f_test))}
         kandidaten = []
         for name in alternative_namen:
+            if name == "xg120" and liga not in ("bl1", "bl2"):
+                continue  # keine xG-Daten der 3. Liga
             for w in (0.25, 0.5, 1.0):
                 ein = {liga: {"modell": name, "gewicht": w}}
                 score = kennzahlen(eintraege(beste, filter_fn=f_opt, ensemble=ein))
@@ -270,7 +286,35 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
             je_liga[liga]["nur_markt"] = kennzahlen(
                 eintraege(beste, 1.0, lambda d, l=liga: test(d) and d["liga"] == l and d["markt"] is not None))
     gesamt = eintraege(beste, gewichte_liga, test, ensemble=ensembles)
+    # Retrospektiver, gepaarter Marktphasenvergleich auf der Test-Saison.
+    # CSV-Felder sind keine nachgewiesenen 72/24h-Zeitpunkte.
+    phasen = {}
+    for liga in config.LIGEN:
+        frueh, schluss, basis_tore, mehrmarkt = [], [], [], []
+        for d in datensaetze:
+            if not test(d) or d["liga"]!=liga:
+                continue
+            q=(marktphasen or {}).get(d["id"],{})
+            p0,p1=q.get("frueher_1x2"),q.get("schluss_1x2")
+            if not p0:
+                continue
+            m=ergebnis_matrix(*d["var"][beste])
+            def zeile(x):
+                return {"p":list(tendenz(x)),"tipp":list(waehle_kicktipp(x)[0]),"h":d["h"],"g":d["g"]}
+            a=passe_matrix_an(m,p0)
+            if p1:
+                frueh.append(zeile(a))
+                schluss.append(zeile(passe_matrix_an(m,p1)))
+            over=q.get("frueher_ueber25")
+            if over is not None:
+                b=labor.kalibriere_tore(m,p0,over)
+                if b is not None:
+                    basis_tore.append(zeile(a))
+                    mehrmarkt.append(zeile(b))
+        phasen[liga]={"frueher":kennzahlen(frueh),"schluss":kennzahlen(schluss),
+                      "1x2_basis":kennzahlen(basis_tore),"1x2_und_ueber25":kennzahlen(mehrmarkt)}
     ergebnis = {
+        "marktphasen":phasen,
         "stand": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "saisons": [test_saison],
         "optimierungs_saisons": optimierungs_saisons,

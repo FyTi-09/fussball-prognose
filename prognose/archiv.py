@@ -22,7 +22,7 @@ import hashlib
 from datetime import datetime
 from tempfile import NamedTemporaryFile
 
-from . import config
+from . import config, labor
 from .bewertung import grundregel, kennzahlen
 from .daten import Datenbestand, jetzt
 
@@ -58,15 +58,15 @@ def speichere(archiv: dict):
 
 # Nur tatsächlich gespeicherte Stände innerhalb von 6 Stunden VOR dem
 # jeweiligen Stichtag; keine nachträgliche Rekonstruktion aus alten Buckets.
-HORIZONTE = (72, 24)
-TOLERANZ_H = 6
+HORIZONTE = labor.HORIZONTE
+TOLERANZ_H = 6  # abwärtskompatibel für 72/24h
 
 
 def snapshot_gueltig(snapshot: dict, anstoss: datetime, horizont: int) -> bool:
     try:
         zeit = datetime.fromisoformat(snapshot["zeit"])
         h = (anstoss - zeit).total_seconds() / 3600
-        return horizont <= h <= horizont + TOLERANZ_H
+        return horizont <= h <= horizont + labor.TOLERANZEN.get(horizont,TOLERANZ_H)
     except (ValueError, KeyError, TypeError):
         return False
 
@@ -90,10 +90,12 @@ def aktualisiere(bestand: Datenbestand, prognosen: dict[int, dict], ki: dict[str
             varianten["tipprunde"] = {"p": p.get("p_markt") or p["p"], "tipp": p["tipp_tipprunde"]}
         if p.get("p_markt"):
             varianten["markt"] = {"p": p["p_markt"], "tipp": p.get("tipp_markt")}
+        for name, v in p.get("labor",{}).items():
+            varianten["labor_"+name] = v
         k = ki.get(str(s.id))
-        if k and k.get("tipp"):
-            varianten["ki"] = {"p": k.get("p"), "tipp": k["tipp"]}
-        elif alt.get("varianten", {}).get("ki"):
+        if k and k.get("tipp") and labor.zeit_vor(k.get("stand"),min(s.anstoss,nun)):
+            varianten["ki"] = {"p": k.get("p"), "tipp": k["tipp"], "stand": k["stand"]}
+        elif labor.zeit_vor(alt.get("varianten",{}).get("ki",{}).get("stand"),s.anstoss):
             varianten["ki"] = alt["varianten"]["ki"]
         stunden = (s.anstoss - nun).total_seconds() / 3600
         horizont = 'unter_1h' if stunden <= 1 else '1_bis_6h' if stunden <= 6 else '6_bis_24h' if stunden <= 24 else 'ueber_24h'
@@ -103,16 +105,17 @@ def aktualisiere(bestand: Datenbestand, prognosen: dict[int, dict], ki: dict[str
         # Sobald die Grenze überschritten ist, bleibt dieser Eintrag unverändert.
         fix = dict(alt.get("stichtage", {}))
         for h in HORIZONTE:
-            if h <= stunden <= h + TOLERANZ_H:
-                kandidat = {"zeit": nun.isoformat(), "version": version, "varianten": varianten}
+            if h <= stunden <= h + labor.TOLERANZEN[h]:
+                kandidat = {"zeit": nun.isoformat(), "version": version, "varianten": varianten, "markt_info":p.get("markt_info"), "tor_markt":p.get("tor_markt"), "aufstellung":p.get("aufstellung_vor_anpfiff"), "regel":[4,3,2], "einstellungen":p.get("modell_info")}
                 alt_fix = fix.get(str(h), {})
                 if not snapshot_gueltig(alt_fix, s.anstoss, h) or datetime.fromisoformat(alt_fix["zeit"]) <= nun:
                     fix[str(h)] = kandidat
         archiv[str(s.id)] = {
             "liga": s.liga, "saison": s.saison, "spieltag": s.spieltag,
             "anstoss": s.anstoss.isoformat(), "heim": s.heim_id, "gast": s.gast_id,
-            "gespeichert": nun.isoformat(timespec="minutes"), "varianten": varianten,
+            "gespeichert": nun.isoformat(), "varianten": varianten,
             "modell_version": version, "snapshots": snapshots, "stichtage": fix,
+            "markt_info":p.get("markt_info"), "tor_markt":p.get("tor_markt"), "aufstellung":p.get("aufstellung_vor_anpfiff"), "regel":[4,3,2], "einstellungen":p.get("modell_info"),
         }
     speichere(archiv)
     return archiv
@@ -124,7 +127,7 @@ def auswertung(bestand: Datenbestand, archiv: dict) -> dict:
     zeilen = []
     for sid, e in archiv.items():
         s = ergebnisse.get(sid)
-        if not s:
+        if not s or not labor.zeit_vor(e.get("gespeichert"),s.anstoss):
             continue
         zeilen.append((e, s))
     erg = {"n": len(zeilen), "je_liga": {}, "gesamt": {}}
@@ -152,11 +155,11 @@ def auswertung(bestand: Datenbestand, archiv: dict) -> dict:
     # bleiben fehlend. Ungepaarte Abdeckung separat ausweisen.
     def stichtage(liga=None):
         gruppe = [(e, s) for e, s in zeilen if liga is None or s.liga == liga]
-        verfuegbar = {str(h): 0 for h in HORIZONTE}
+        verfuegbar = {str(h): 0 for h in (72,24)}
         paare = []
         for e, s in gruppe:
             werte = {}
-            for h in HORIZONTE:
+            for h in (72,24):
                 snap = e.get("stichtage", {}).get(str(h), {})
                 if snapshot_gueltig(snap, s.anstoss, h):
                     v = snap.get("varianten", {}).get("endprognose", {})
@@ -164,11 +167,30 @@ def auswertung(bestand: Datenbestand, archiv: dict) -> dict:
                         verfuegbar[str(h)] += 1
                         werte[str(h)] = {"p": v.get("p"), "tipp": v["tipp"],
                                          "h": s.tore_heim, "g": s.tore_gast}
-            if len(werte) == len(HORIZONTE):
+            if len(werte) == 2:
                 paare.append(werte)
         return {"n_gesamt": len(gruppe), "abdeckung": verfuegbar, "n_paare": len(paare),
-                "vergleich": {str(h): kennzahlen([p[str(h)] for p in paare]) for h in HORIZONTE}}
+                "vergleich": {str(h): kennzahlen([p[str(h)] for p in paare]) for h in (72,24)}}
     erg["stichtage"] = {"gesamt": stichtage(), "je_liga": {l: stichtage(l) for l in config.LIGEN}}
+    # Alle Zeitfenster getrennt auswerten, 72/24 zusätzlich gepaart für Kicktipp.
+    erg["labor"] = labor.auswertung(zeilen)
+    erg["tipp_stichtage"] = {}
+    for liga in ("gesamt", *config.LIGEN):
+        gruppe = [(e,s) for e,s in zeilen if liga=="gesamt" or s.liga==liga]
+        fenster, paare = {str(h):[] for h in HORIZONTE}, []
+        for e,s in gruppe:
+            werte={}
+            for h in HORIZONTE:
+                snap=e.get("stichtage",{}).get(str(h),{})
+                v=snap.get("varianten",{}).get("tipprunde",{})
+                if snapshot_gueltig(snap,s.anstoss,h) and v.get("tipp"):
+                    wert={"p":v.get("p"),"tipp":v["tipp"],"h":s.tore_heim,"g":s.tore_gast}
+                    fenster[str(h)].append(wert)
+                    werte[h]=wert
+            if 72 in werte and 24 in werte:
+                paare.append(werte)
+        erg["tipp_stichtage"][liga]={"n":len(gruppe),"fenster":{h:kennzahlen(v) for h,v in fenster.items()},
+            "n_paare_72_24":len(paare),"vergleich_72_24":{str(h):kennzahlen([v[h] for v in paare]) for h in (72,24)}}
     # die letzten Spiele zum Durchsehen
     zeilen.sort(key=lambda x: x[1].anstoss, reverse=True)
     erg["letzte"] = [{
