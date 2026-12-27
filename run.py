@@ -101,8 +101,9 @@ def main() -> int:
         p = prognose(modell, s, einfl, markt.get(s.id), einst.get("quoten_gewicht_liga", {}).get(s.liga, einst["quoten_gewicht"]),
                       alternativ=alt.prognose(s) if alt else None, ensemble_gewicht=ensemble.get("gewicht", 0.0))
         if s.anstoss > nun:
-            p["labor"] = labor.kandidaten(p, s, labor_modelle)
             p["markt_info"] = quoten.BEOBACHTUNGEN.get(s.id) or {}
+            p["tor_markt"] = quoten.TOR_MAERKTE.get(s.id) or {}
+            p["labor"] = labor.kandidaten(p, s, labor_modelle)
             p["modell_info"] = {"halbwertszeit":config.HALBWERTSZEIT_TAGE,"merkmale":einst["merkmale"],"quoten_gewicht":p.get("quoten_gewicht"),"ensemble_gewicht":p.get("ensemble_gewicht")}
         prognosen[s.id] = p
         # für die Simulation: Matrix passend zu den (ggf. gemischten) Prozenten
@@ -123,6 +124,12 @@ def main() -> int:
         return 0
 
     print("7) Archiv und Trefferquote …")
+    # Nur bestätigte, vor Anpfiff beobachtete Aufstellungen als Forschungsdaten.
+    for s in saison_spiele:
+        p = prognosen.get(s.id)
+        a = aufstellung_daten.get(str(s.id),{}).get("vor_anpfiff",{})
+        if p is not None and labor.zeit_vor(a.get("stand"),s.anstoss):
+            p["aufstellung_vor_anpfiff"] = a
     arch = archiv.aktualisiere(bestand, prognosen, ki_daten)
     auswertung = archiv.auswertung(bestand, arch)
     auswertung["datenstatus"] = labor.datenstatus(bestand,prognosen,aufstellung_daten,ki_daten,daten.jetzt())

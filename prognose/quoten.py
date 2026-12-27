@@ -27,6 +27,8 @@ SITZUNG = requests.Session()
 SITZUNG.headers["User-Agent"] = "fussball-prognose (privates Hobbyprojekt)"
 # Nur aktuelle, tatsächlich beobachtete Quellen; nie historische Quoten als Live-Abruf ausgeben.
 BEOBACHTUNGEN: dict[int, dict] = {}
+TOR_MAERKTE: dict[int, dict] = {}
+HISTORISCHE_MAERKTE: dict[int, dict] = {}
 
 
 def _get_text(url: str) -> str | None:
@@ -54,6 +56,16 @@ def _wahrscheinlichkeiten(h, d, a) -> tuple[float, float, float] | None:
     return inv[0] / s, inv[1] / s, inv[2] / s
 
 
+def _zweiweg(a,b):
+    try:
+        q1,q2=float(a),float(b)
+        if not all(math.isfinite(x) and x>1 for x in (q1,q2)):
+            return None
+        return (1/q1)/(1/q1+1/q2)
+    except (ValueError,TypeError):
+        return None
+
+
 def _datum(text: str) -> datetime | None:
     for fmt in ("%d/%m/%Y", "%d/%m/%y"):
         try:
@@ -68,7 +80,7 @@ def _kandidaten(spiele: list[Spiel], liga: str, tag: datetime) -> list[Spiel]:
             and abs((s.anstoss - tag).total_seconds()) < 2 * 86400]
 
 
-def _zeilen_zuordnen(zeilen, liga, bestand: Datenbestand, erg: dict):
+def _zeilen_zuordnen(zeilen, liga, bestand: Datenbestand, erg: dict, abruf=None):
     nach_liga = [s for s in bestand.spiele if s.liga == liga]
     for z in zeilen:
         tag = _datum(z.get("Date", ""))
@@ -85,11 +97,21 @@ def _zeilen_zuordnen(zeilen, liga, bestand: Datenbestand, erg: dict):
                            _kandidaten(nach_liga, liga, tag), bestand.teams)
         if s:
             erg[s.id] = p
+            over = _zweiweg(z.get("Avg>2.5"),z.get("Avg<2.5"))
+            if over is None:
+                over = _zweiweg(z.get("B365>2.5"),z.get("B365<2.5"))
+            if abruf is not None and not s.gespielt and abruf<s.anstoss and over is not None:
+                TOR_MAERKTE[s.id]={"ueber25":over,"stand":abruf.isoformat(),"quelle":"football-data fixtures"}
+            if abruf is None and s.gespielt:
+                closing=_wahrscheinlichkeiten(z.get("AvgCH"),z.get("AvgCD"),z.get("AvgCA"))
+                HISTORISCHE_MAERKTE[s.id]={"frueher_1x2":p,"schluss_1x2":closing,"frueher_ueber25":over}
 
-
+ 
 def historisch(bestand: Datenbestand) -> dict[int, tuple[float, float, float]]:
     """Spiel-ID -> Markt-Wahrscheinlichkeiten (Heim, Remis, Gast) für 1. und 2. BL."""
     BEOBACHTUNGEN.clear()
+    TOR_MAERKTE.clear()
+    HISTORISCHE_MAERKTE.clear()
     erg: dict[int, tuple] = {}
     saisons = sorted({s.saison for s in bestand.spiele})
     config.ROH.mkdir(parents=True, exist_ok=True)
@@ -117,7 +139,7 @@ def historisch(bestand: Datenbestand) -> dict[int, tuple[float, float, float]]:
         for liga, info in config.LIGEN.items():
             if info.get("football_data"):
                 _zeilen_zuordnen([z for z in zeilen if z.get("Div") == info["football_data"]],
-                                 liga, bestand, neu)
+                                 liga, bestand, neu, abruf=stand)
         erg.update(neu)
         for s in bestand.spiele:
             if s.id in neu and not s.gespielt and stand < s.anstoss:
@@ -223,18 +245,24 @@ def _odds_api_abfragen(bestand: Datenbestand) -> dict[int, tuple[float, float, f
             heim, gast = ev.get("home_team", ""), ev.get("away_team", "")
             probs = []
             anbieter = []
+            summen = {"h":[],"d":[],"a":[]}
             for bm in ev.get("bookmakers", []):
                 for markt in bm.get("markets", []):
                     if markt.get("key") != "h2h":
                         continue
                     q = {o.get("name"):o.get("price") for o in markt.get("outcomes", [])}
+                    for k,n in (("h",heim),("d","Draw"),("a",gast)):
+                        if n in q and isinstance(q[n],(int,float)) and math.isfinite(q[n]) and q[n]>1:
+                            summen[k].append(q[n])
                     p_b = _wahrscheinlichkeiten(q.get(heim),q.get("Draw"),q.get(gast))
                     if p_b:
                         probs.append(p_b)
                         anbieter.append({"name":bm.get("key"),"aktualisiert":markt.get("last_update") or bm.get("last_update")})
-            if not probs:
+            if not all(summen.values()):
                 continue
-            p = tuple(sum(v[i] for v in probs)/len(probs) for i in range(3))
+            # Produktionsmethode unverändert; Konsens pro Anbieter nur als Testkandidat.
+            p = _wahrscheinlichkeiten(*(sum(v)/len(v) for v in summen.values()))
+            konsens = [sum(v[i] for v in probs)/len(probs) for i in range(3)] if probs else None
             try:
                 tag = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00"))
             except (KeyError, ValueError):
@@ -242,7 +270,7 @@ def _odds_api_abfragen(bestand: Datenbestand) -> dict[int, tuple[float, float, f
             s = ordne_spiel_zu(heim, gast, _kandidaten(nach_liga, liga, tag), bestand.teams)
             if s and p and s.anstoss > datetime.now(timezone.utc):
                 erg[s.id] = p
-                BEOBACHTUNGEN[s.id] = {"quelle":"The Odds API","stand":datetime.now(timezone.utc).isoformat(),"p":list(p),"zeitart":"abruf","anbieter":anbieter}
+                BEOBACHTUNGEN[s.id] = {"quelle":"The Odds API","stand":datetime.now(timezone.utc).isoformat(),"p":list(p),"zeitart":"abruf","anbieter":anbieter,"konsens_test":konsens}
     return erg
 
 

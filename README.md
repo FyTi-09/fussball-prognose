@@ -128,10 +128,12 @@ Die Hauptnavigation besteht aus Spiele, Tippcenter, Tabelle und Analyse. Die Spi
 
 Unter Analyse werden Datenabdeckung, echte Kicktipp-Stichtage (168/72/48/24/6/1 Stunden vor Anstoß) und gepaarte Modellvergleiche angezeigt. Experimente: Dixon-Coles und bestehendes Ensemble, Marktgewicht 40/60/80/100 %, volle dynamische Gamma-Poisson-/Negativbinomial-Matrizen (90/180 Tage) und xG-Matrixvarianten (nur 1./2. BL bei verfügbarem xG). Kandidaten laufen prospektiv parallel, ohne den produktiven Tipp zu ersetzen. Der 95%-Bereich der Punktedifferenz ist deskriptiv, keine Freigaberegel; mindestens 300 gepaarte Spiele und eine getrennte Folgeprüfung sind erforderlich.
 
-Quotenarchiv: tatsächliche Abrufzeit bleibt bei Cache-Nutzung erhalten. Markt-Konsens wird aus vollständigen, entmarginierten Anbieterquoten gemittelt. Die bisherige historische 1X2-Basis bleibt erhalten. Neu erhobene Aufstellungen und KI-Daten dienen weiterhin als Zusatzinformationen. Das Tippcenter zeigt im Spiel-Detail erwartete Punkte, exakte Chance und alternative Tipps.
+Quotenarchiv: tatsächliche Abrufzeit bleibt bei Cache-Nutzung erhalten. Markt-Konsens aus vollständigen, entmarginierten Anbieterquoten läuft als experimentelle Variante; das bisherige produktive Quotenverfahren bleibt unverändert. Die bisherige historische 1X2-Basis bleibt erhalten. Neu erhobene Aufstellungen und KI-Daten dienen weiterhin als Zusatzinformationen. Das Tippcenter zeigt im Spiel-Detail erwartete Punkte, exakte Chance und alternative Tipps.
 
 ### Weitere geplante Forschung (noch nicht produktiv)
 - Mehrmarkt-Kalibrierung (Totals, Handicap, BTTS), historische Quotenzeitpunkte und Walk-forward über mehrere unabhängige Saisons.
 - Spieler-/Trainer-/Transferdaten und taktische Faktoren als zeitlich versionierte Merkmale; Datenzugang und Lizenz prüfen.
 - Hierarchische Bayes-, bivariate Poisson- und ML-Kandidaten nach unabhängiger Validierung; Tipprunden-Rangstrategie nur mit tatsächlichen Teilnehmerdaten.
 - Browser-/Gerätetests, Live-Kalibrierung, Abhängigkeits- und Mehrfachtestkorrekturen.
+
+Weitere aktive Forschungskandidaten: bivariate Poisson-Matrizen (gemeinsame Komponente 0,1/0,2 Tore) und 1X2 plus Over/Under 2,5 via iterativer Matrixkalibrierung, sofern echte Fixtures-Torquoten vorliegen. Historische Öffnungs-/Schlussfelder werden getrennt eingelesen (noch keine stichtagsgenaue historische Evaluation). Bestätigte Startelf wird mit Vor-Anpfiff-Zeit archiviert. Das Tippcenter erlaubt erwartete Punkte, wahrscheinlichste Tendenz oder exaktes Ergebnis als persönliche Strategie; die Standardstrategie bleibt unverändert.

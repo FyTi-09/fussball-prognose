@@ -30,6 +30,43 @@ def variante(m):
             "erw": float(erw), "exakt_chance": float(m[tipp])}
 
 
+def bivariates_poisson(lam, mu, gemeinsam):
+    """Gemeinsame Poisson-Komponente mit unveränderten mittleren Torzahlen."""
+    from scipy.stats import poisson
+    c=min(gemeinsam,lam*.8,mu*.8)
+    n=config.MAX_TORE
+    k=np.arange(n+1)
+    a,b,z=poisson.pmf(k,lam-c),poisson.pmf(k,mu-c),poisson.pmf(k,c)
+    m=np.zeros((n+1,n+1))
+    for j in range(n+1):
+        m[j:,j:]+=z[j]*np.outer(a[:n+1-j],b[:n+1-j])
+    return m/m.sum()
+
+
+def kalibriere_tore(m, ziel_1x2, ueber25):
+    """Iterative Anpassung an 1X2 und Over/Under 2.5. Nur konvergente
+    Lösungen verwenden; keine fiktiven Quoten oder erzwungenen Ergebnisse."""
+    if not (0<ueber25<1):
+        return None
+    y=np.asarray(ziel_1x2,dtype=float)
+    if y.shape!=(3,) or not np.isfinite(y).all() or (y<=0).any():
+        return None
+    y/=y.sum()
+    i,j=np.indices(m.shape)
+    maske=i+j>=3
+    x=np.asarray(m,dtype=float).copy()
+    for _ in range(100):
+        x=passe_matrix_an(x,tuple(y))
+        s=x[maske].sum()
+        if not 0<s<1:
+            return None
+        x[maske]*=ueber25/s
+        x[~maske]*=(1-ueber25)/(1-s)
+        if max(abs(np.asarray(tendenz(x))-y))<1e-7:
+            return x
+    return None
+
+
 def kandidaten(p, spiel, modelle):
     """Echte Torverteilungen statt ausschließlich 1X2-Mischung vergleichen."""
     dc = ergebnis_matrix(p["lam"], p["mu"], p["rho"])
@@ -40,6 +77,20 @@ def kandidaten(p, spiel, modelle):
         for w in (0.4, 0.6, 0.8, 1.0):
             ziel = (1-w)*np.asarray(tendenz(basis)) + w*np.asarray(markt)
             erg[f"markt_{int(w*100)}"] = variante(passe_matrix_an(basis, tuple(ziel)))
+    konsens=p.get("markt_info",{}).get("konsens_test")
+    if konsens:
+        erg["anbieter_konsens"]=variante(passe_matrix_an(basis,tuple(konsens)))
+    totals=p.get("tor_markt",{}).get("ueber25")
+    if markt and totals is not None:
+        m=kalibriere_tore(basis,markt,totals)
+        if m is not None:
+            erg["mehrmarkt_1x2_ueber25"]=variante(m)
+    for c in (.1,.2):
+        m=bivariates_poisson(p["lam"],p["mu"],c)
+        name=f"bivariat_{int(c*100)}"
+        erg[name]=variante(m)
+        if markt:
+            erg[name+"_markt"]=variante(passe_matrix_an(m,tuple(markt)))
     for name, modell in modelle.items():
         # xG nur bei tatsächlichen Daten in der Liga, keine falsche Bezeichnung.
         if name == "xg120" and spiel.liga not in ("bl1", "bl2"):
@@ -100,6 +151,7 @@ def datenstatus(bestand, prognosen, aufstellungen, ki, nun):
     for liga in config.LIGEN:
         spiele=[s for s in bestand.spiele if s.liga==liga and s.saison==config.AKTUELLE_SAISON and not s.gespielt and s.anstoss>nun and s.id in prognosen]
         erg[liga]={"offen":len(spiele),"markt":sum(bool(prognosen[s.id].get("p_markt")) for s in spiele),
+                   "tor_markt":sum(bool(prognosen[s.id].get("tor_markt")) for s in spiele),
                    "markt_mit_abrufzeit":sum(bool(prognosen[s.id].get("markt_info",{}).get("stand")) for s in spiele),
                    "aufstellung_vor_anpfiff":sum(zeit_vor(aufstellungen.get(str(s.id),{}).get("vor_anpfiff",{}).get("stand"),s.anstoss) for s in spiele),
                    "ki_vor_anpfiff":sum(zeit_vor(ki.get(str(s.id),{}).get("stand"),s.anstoss) for s in spiele)}

@@ -217,6 +217,8 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
         modellvergleich[liga] = {"dixon_coles": kennzahlen(eintraege(beste, filter_fn=f_test))}
         kandidaten = []
         for name in alternative_namen:
+            if name == "xg120" and liga not in ("bl1", "bl2"):
+                continue  # keine xG-Daten der 3. Liga
             for w in (0.25, 0.5, 1.0):
                 ein = {liga: {"modell": name, "gewicht": w}}
                 score = kennzahlen(eintraege(beste, filter_fn=f_opt, ensemble=ein))

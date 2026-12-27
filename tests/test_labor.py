@@ -39,3 +39,23 @@ def test_zeit_vor():
     assert not labor.zeit_vor(None,T)
     assert not labor.zeit_vor(T.isoformat(),T)
     assert labor.zeit_vor((T-timedelta(seconds=1)).isoformat(),T)
+
+
+def test_mehrmarkt_matrix():
+    from prognose.modell import ergebnis_matrix,tendenz
+    m=ergebnis_matrix(1.5,1.1,-.04)
+    ziel=[.55,.25,.20]
+    x=labor.kalibriere_tore(m,ziel,.62)
+    assert x is not None
+    assert np.allclose(tendenz(x),ziel,atol=1e-6)
+    i,j=np.indices(x.shape)
+    assert np.isclose(x[i+j>=3].sum(),.62)
+    assert np.isclose(x.sum(),1)
+
+def test_bivariate_matrix():
+    x=labor.bivariates_poisson(1.5,1.1,.2)
+    assert np.isclose(x.sum(),1)
+    assert np.all(x>=0)
+    i,j=np.indices(x.shape)
+    assert abs((i*x).sum()-1.5)<.001
+    assert abs((j*x).sum()-1.1)<.001

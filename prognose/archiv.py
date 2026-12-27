@@ -93,7 +93,7 @@ def aktualisiere(bestand: Datenbestand, prognosen: dict[int, dict], ki: dict[str
         for name, v in p.get("labor",{}).items():
             varianten["labor_"+name] = v
         k = ki.get(str(s.id))
-        if k and k.get("tipp") and labor.zeit_vor(k.get("stand"),s.anstoss):
+        if k and k.get("tipp") and labor.zeit_vor(k.get("stand"),min(s.anstoss,nun)):
             varianten["ki"] = {"p": k.get("p"), "tipp": k["tipp"], "stand": k["stand"]}
         elif labor.zeit_vor(alt.get("varianten",{}).get("ki",{}).get("stand"),s.anstoss):
             varianten["ki"] = alt["varianten"]["ki"]
@@ -106,16 +106,16 @@ def aktualisiere(bestand: Datenbestand, prognosen: dict[int, dict], ki: dict[str
         fix = dict(alt.get("stichtage", {}))
         for h in HORIZONTE:
             if h <= stunden <= h + labor.TOLERANZEN[h]:
-                kandidat = {"zeit": nun.isoformat(), "version": version, "varianten": varianten, "markt_info":p.get("markt_info"), "regel":[4,3,2], "einstellungen":p.get("modell_info")}
+                kandidat = {"zeit": nun.isoformat(), "version": version, "varianten": varianten, "markt_info":p.get("markt_info"), "tor_markt":p.get("tor_markt"), "aufstellung":p.get("aufstellung_vor_anpfiff"), "regel":[4,3,2], "einstellungen":p.get("modell_info")}
                 alt_fix = fix.get(str(h), {})
                 if not snapshot_gueltig(alt_fix, s.anstoss, h) or datetime.fromisoformat(alt_fix["zeit"]) <= nun:
                     fix[str(h)] = kandidat
         archiv[str(s.id)] = {
             "liga": s.liga, "saison": s.saison, "spieltag": s.spieltag,
             "anstoss": s.anstoss.isoformat(), "heim": s.heim_id, "gast": s.gast_id,
-            "gespeichert": nun.isoformat(timespec="minutes"), "varianten": varianten,
+            "gespeichert": nun.isoformat(), "varianten": varianten,
             "modell_version": version, "snapshots": snapshots, "stichtage": fix,
-            "markt_info":p.get("markt_info"), "regel":[4,3,2], "einstellungen":p.get("modell_info"),
+            "markt_info":p.get("markt_info"), "tor_markt":p.get("tor_markt"), "aufstellung":p.get("aufstellung_vor_anpfiff"), "regel":[4,3,2], "einstellungen":p.get("modell_info"),
         }
     speichere(archiv)
     return archiv
