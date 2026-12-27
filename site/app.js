@@ -12,6 +12,7 @@ const LIVE_INTERVALL = 60_000;
 
 const QUELLE = "https://github.com/FyTi-09/fussball-prognose";   // für „Selbst nachprüfen“   // im Browser, jede Minute während der Spiele
 let liveGeneration = 0;
+let ligaGeneration = 0;
 const ZUSTAND = {
   index: null, daten: {}, treffer: null, backtest: null,
   liga: null, ansicht: "spieltag", spieltag: {}, team: null,
@@ -37,9 +38,13 @@ const team = (id) => daten().teams[id] || { name: "?", kurz: "?", logo: "" };
 const logo = (t) => (t.logo ? `<img src="${esc(t.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "");
 
 async function ladeJson(pfad) {
-  const r = await fetch(pfad, { cache: "no-cache" });
-  if (!r.ok) throw new Error(pfad + ": " + r.status);
-  return r.json();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const r = await fetch(pfad, { cache: "no-cache", signal: controller.signal });
+    if (!r.ok) throw new Error(pfad + ": " + r.status);
+    return await r.json();
+  } finally { clearTimeout(timer); }
 }
 
 /* ---------- Mathe: Ergebnis-Matrix wie in Python ---------- */
@@ -817,6 +822,15 @@ function zeichneTreffer() {
         <div class="small muted">Ein gespeicherter Tipp wird nach Anpfiff nie mehr geändert – der Verlauf auf GitHub zeigt jede Änderung davor.</div>
       </div></details>`;
 
+  const stichtage = tq?.stichtage?.je_liga?.[d.liga];
+  const stichtagHtml = stichtage ? `<section class="card audit-panel">
+    <h4>72 / 24 Stunden vor Anpfiff</h4>
+    <p class="small muted">Nur tatsächlich gespeicherte Prognosen, höchstens 6 Stunden vor dem jeweiligen Stichtag. Direkter Vergleich nur bei denselben Spielen.</p>
+    <div class="audit-grid">${[72,24].map(h => `<div><span class="small muted">${h} Stunden</span><strong>${stichtage.abdeckung[h]} / ${stichtage.n_gesamt}</strong><span class="small">mit gültigem Stand</span></div>`).join("")}</div>
+    ${stichtage.n_paare ? `<p class="small"><b>${stichtage.n_paare} direkt vergleichbare Spiele</b></p>
+    ${kennzahlTabelle([["72 Stunden", stichtage.vergleich["72"]], ["24 Stunden", stichtage.vergleich["24"]]])}` : '<p class="small muted">Noch keine vergleichbaren Spielpaare. Fehlende historische Stände werden nicht erfunden.</p>'}
+    ${stichtage.n_paare > 0 && stichtage.n_paare < 30 ? '<p class="small muted">Kleine Stichprobe: Ergebnisse sind vorläufig.</p>' : ''}
+    </section>` : '<p class="card hinweis-karte">Stichtagsdaten noch nicht verfügbar. Sie erscheinen nach dem nächsten Datenlauf.</p>';
   inhalt.innerHTML = `
     <div class="abschnitt"><h3>Auf einen Blick</h3><span class="small muted">${esc(d.name)}</span></div>
     ${blick || '<div class="card leer">Noch keine Auswertung vorhanden.</div>'}
@@ -824,6 +838,9 @@ function zeichneTreffer() {
     <div class="abschnitt"><h3>Echte Prognosen</h3><span class="small muted">vor Anpfiff eingefroren</span></div>
     ${echt ? vergleich(echt) + (letzteHtml ? `<h4 class="mini" style="margin:14px 0 6px">Letzte Spiele</h4>${letzteHtml}` : "")
       : `<div class="card hinweis-karte">Noch keine abgeschlossenen Spiele mit gespeicherter Prognose. Ab jetzt wird vor jedem Anpfiff festgehalten, was das Tool tippt – hier erscheint dann Spiel für Spiel, was getroffen wurde.</div>`}
+
+    <div class="abschnitt"><h3>Prognose-Zeitpunkte</h3><span class="small muted">echte Archivdaten</span></div>
+    ${stichtagHtml}
 
     ${bl ? `<div class="abschnitt"><h3>Rückwärtstest</h3><span class="small muted">${saisons}, nur mit dem Wissen vor jedem Spiel</span></div>
     ${vergleich(bl)}
@@ -1209,10 +1226,22 @@ function speichereWahl() {
   try { localStorage.setItem("fp-wahl", JSON.stringify({ liga: ZUSTAND.liga, ansicht: ZUSTAND.ansicht })); } catch { /* egal */ }
 }
 async function wechsleLiga(liga) {
+  if (!ZUSTAND.index?.ligen.some(l => l.id === liga)) return;
+  const generation = ++ligaGeneration;
   ZUSTAND.liga = liga; ZUSTAND.team = null; speichereWahl();
+  document.querySelectorAll("#ligen button").forEach(b => b.setAttribute("aria-selected", b.dataset.l === liga));
   if (!ZUSTAND.daten[liga]) {
-    inhalt.innerHTML = '<div class="leer">lädt …</div>';
-    ZUSTAND.daten[liga] = await ladeJson(`data/${liga}.json`);
+    inhalt.innerHTML = '<div class="card leer" role="status">Liga wird geladen …</div>';
+    try {
+      const d = await ladeJson(`data/${liga}.json`);
+      if (generation !== ligaGeneration) return;
+      ZUSTAND.daten[liga] = d;
+    } catch {
+      if (generation !== ligaGeneration) return;
+      inhalt.innerHTML = '<div class="card leer">Ligadaten nicht verfügbar.<br><button class="knopf" id="liga-neu">Erneut versuchen</button></div>';
+      $("#liga-neu").addEventListener("click", () => wechsleLiga(liga));
+      return;
+    }
   }
   zeichne();
   liveAktualisieren();
@@ -1240,10 +1269,15 @@ async function pruefeNeuenStand() {
     const neu = await ladeJson("data/index.json");
     if (neu.version && ZUSTAND.index.version && neu.version !== ZUSTAND.index.version) { location.reload(); return; }
     if (neu.stand === ZUSTAND.index.stand) return;
-    const liga = await ladeJson(`data/${ZUSTAND.liga}.json`);
-    ZUSTAND.index = neu; ZUSTAND.daten = { [ZUSTAND.liga]: liga }; ZUSTAND.liveSim = {};
-    ladeJson("data/trefferquote.json").then((x) => { ZUSTAND.treffer = x; }).catch(() => {});
-    ladeJson("data/backtest.json").then((x) => { ZUSTAND.backtest = x; }).catch(() => {});
+    const id = ZUSTAND.liga, generation = ligaGeneration;
+    const [liga, treffer, backtest] = await Promise.all([
+      ladeJson(`data/${id}.json`),
+      ladeJson("data/trefferquote.json").catch(() => null),
+      ladeJson("data/backtest.json").catch(() => null),
+    ]);
+    if (generation !== ligaGeneration || id !== ZUSTAND.liga) return;
+    ZUSTAND.index = neu; ZUSTAND.daten = { [id]: liga }; ZUSTAND.liveSim = {};
+    ZUSTAND.treffer = treffer; ZUSTAND.backtest = backtest;
     const y = scrollY;
     setzeStand(); zeichne(); scrollTo({ top: y });
     liveAktualisieren();
@@ -1300,12 +1334,14 @@ async function start() {
   try {
     ZUSTAND.index = await ladeJson("data/index.json");
   } catch (e) {
-    inhalt.innerHTML = `<div class="card leer">Keine Daten gefunden. Bitte zuerst <code>python run.py</code> ausführen.</div>`;
+    inhalt.innerHTML = `<div class="card leer">Prognosedaten derzeit nicht verfügbar. Prüfe deine Verbindung.<br><button class="knopf" id="start-neu">Erneut laden</button></div>`;
+    $("#start-neu").addEventListener("click", () => location.reload());
     return;
   }
   ladeJson("data/trefferquote.json").then((x) => { ZUSTAND.treffer = x; if (ZUSTAND.ansicht === "treffer") zeichne(); }).catch(() => {});
   ladeJson("data/backtest.json").then((x) => { ZUSTAND.backtest = x; if (ZUSTAND.ansicht === "treffer") zeichne(); }).catch(() => {});
   setzeStand();
+  if (!Array.isArray(ZUSTAND.index.ligen)) { inhalt.textContent = "Ungültige Ligadaten."; return; }
   $("#ligen").innerHTML = ZUSTAND.index.ligen.map((l) => `<button data-l="${l.id}" role="tab">${esc(l.name)}</button>`).join("");
   $("#ligen").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) wechsleLiga(b.dataset.l); });
   $("#ansichten").addEventListener("click", (e) => {
@@ -1315,11 +1351,13 @@ async function start() {
   });
   let wahl = {};
   try { wahl = JSON.parse(localStorage.getItem("fp-wahl") || "{}"); } catch { /* egal */ }
-  if (wahl.ansicht) ZUSTAND.ansicht = wahl.ansicht;
-  const liga = ZUSTAND.index.ligen.some((l) => l.id === wahl.liga) ? wahl.liga : ZUSTAND.index.ligen[0].id;
+  if (["spieltag","tabelle","teams","treffer","tipprunde","statistik"].includes(wahl?.ansicht)) ZUSTAND.ansicht = wahl.ansicht;
+  if (!ZUSTAND.index.ligen?.length) { inhalt.textContent = "Keine Ligen verfügbar."; return; }
+  const liga = ZUSTAND.index.ligen.some((l) => l.id === wahl?.liga) ? wahl.liga : ZUSTAND.index.ligen[0].id;
   await wechsleLiga(liga);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { liveAktualisieren(); pruefeNeuenStand(); } });
-  addEventListener("online", pruefeNeuenStand);
+  addEventListener("online", () => { setzeStand(); pruefeNeuenStand(); });
+  addEventListener("offline", setzeStand);
   addEventListener("pageshow", (e) => { if (e.persisted) pruefeNeuenStand(); });
   setInterval(pruefeNeuenStand, PRUEF_INTERVALL);
 }

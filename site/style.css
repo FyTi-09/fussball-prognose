@@ -396,3 +396,55 @@ table.fakten th { color: var(--text-3); font-weight: 500; text-align: center; wh
 .meldung { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 60;
   background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 999px; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
 @media (max-width: 560px) { .meldung { bottom: calc(76px + env(safe-area-inset-bottom)); } }
+
+/* Übersicht 2026: bestehende Komponenten, neu abgestimmtes Designsystem. */
+:root { --bg:#f3f6fa; --surface:#fff; --surface-2:#edf2f7; --border:#d9e2ed; --text:#122238; --text-2:#40546c; --text-3:#596b80; --accent:#175bb5; --heim:#2567bc; --remis:#8796a8; --gast:#bd542d; --seq-rgb:23,91,181; --radius:14px; --shadow:0 2px 6px rgba(19,38,64,.055); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg:#0d1521; --surface:#152131; --surface-2:#202f43; --border:#34465d; --text:#eaf1fa; --text-2:#becde0; --text-3:#a1b3c9; --accent:#82b5ff; --heim:#609aeb; --remis:#8495aa; --gast:#f18a5d; --seq-rgb:130,181,255; --shadow:none; }
+}
+:root[data-theme="dark"] { --bg:#0d1521; --surface:#152131; --surface-2:#202f43; --border:#34465d; --text:#eaf1fa; --text-2:#becde0; --text-3:#a1b3c9; --accent:#82b5ff; --heim:#609aeb; --remis:#8495aa; --gast:#f18a5d; --seq-rgb:130,181,255; --shadow:none; }
+body { line-height:1.55; }
+.wrap { max-width:1100px; padding-inline:clamp(12px,3vw,28px); }
+header.top { padding:24px 0 16px; }
+header.top h1 { font-size:clamp(20px,3vw,30px); letter-spacing:-.035em; line-height:1.15; }
+header.top .stand { margin-top:5px; color:var(--text-2); }
+nav.ligen { background:var(--surface-2); border-radius:12px; padding:4px; }
+nav.tabs button { min-height:44px; }
+nav.ligen button { flex:1 0 auto; text-align:center; }
+nav.tabs button[aria-selected="true"] { color:var(--accent); background:var(--surface); }
+nav.ansicht { gap:8px; }
+nav.ansicht button { display:flex; align-items:center; gap:7px; }
+.nav-ico { display:block; width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.card { min-width:0; }
+.spiel { padding:16px; }
+.spiel .kopf { margin-bottom:12px; }
+.balken { height:10px; }
+.abschnitt { margin-top:28px; }
+.abschnitt h3 { font-size:18px; letter-spacing:-.02em; }
+.kpi { padding:16px; }
+.kpi .wert { font-size:clamp(24px,4vw,32px); line-height:1.25; }
+.zwei-spalten { grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+.audit-panel { padding:16px; }
+.audit-panel h4 { margin:0 0 8px; }
+.audit-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.audit-grid>div { display:grid; background:var(--surface-2); border-radius:10px; padding:12px; }
+.audit-grid strong { font-size:24px; font-variant-numeric:tabular-nums; }
+button, summary, a { -webkit-tap-highlight-color:transparent; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.skip-link { position:fixed; z-index:100; top:8px; left:8px; background:var(--surface); padding:12px; transform:translateY(-200%); }
+.skip-link:focus { transform:none; }
+@media (max-width:560px) {
+  header.top { padding-top:16px; }
+  nav.ansicht { gap:0; }
+  nav.ansicht button { gap:2px; min-height:56px; padding:4px 1px; font-size:10px; }
+  .nav-ico { width:21px; height:21px; }
+  .spiel { padding:12px; }
+  .kpis { grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); }
+  .icon-btn { min-height:44px; }
+  .team span { white-space:normal; overflow-wrap:anywhere; }
+  .kopf-knoepfe { gap:4px; }
+  .abschnitt h3 { font-size:16px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
+}
