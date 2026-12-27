@@ -19,6 +19,8 @@ from __future__ import annotations
 import json
 import os
 import hashlib
+from datetime import datetime
+from tempfile import NamedTemporaryFile
 
 from . import config
 from .bewertung import grundregel, kennzahlen
@@ -36,7 +38,37 @@ def lade() -> dict[str, dict]:
 
 def speichere(archiv: dict):
     DATEI.parent.mkdir(parents=True, exist_ok=True)
-    DATEI.write_text(json.dumps(archiv, ensure_ascii=False, indent=0), encoding="utf-8")
+    # Atomar ersetzen: Ein abgebrochener Lauf darf das Archiv nicht zerstören.
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=DATEI.parent, delete=False) as tmp:
+        name = tmp.name
+        try:
+            json.dump(archiv, tmp, ensure_ascii=False, indent=0)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+        except BaseException:
+            tmp.close()
+            os.unlink(name)
+            raise
+    try:
+        os.replace(name, DATEI)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+
+# Nur tatsächlich gespeicherte Stände innerhalb von 6 Stunden VOR dem
+# jeweiligen Stichtag; keine nachträgliche Rekonstruktion aus alten Buckets.
+HORIZONTE = (72, 24)
+TOLERANZ_H = 6
+
+
+def snapshot_gueltig(snapshot: dict, anstoss: datetime, horizont: int) -> bool:
+    try:
+        zeit = datetime.fromisoformat(snapshot["zeit"])
+        h = (anstoss - zeit).total_seconds() / 3600
+        return horizont <= h <= horizont + TOLERANZ_H
+    except (ValueError, KeyError, TypeError):
+        return False
 
 
 def aktualisiere(bestand: Datenbestand, prognosen: dict[int, dict], ki: dict[str, dict]) -> dict:
@@ -44,7 +76,7 @@ def aktualisiere(bestand: Datenbestand, prognosen: dict[int, dict], ki: dict[str
     nun = jetzt()
     version = os.environ.get('GITHUB_SHA') or hashlib.sha256(b''.join(p.read_bytes() for p in sorted(config.WURZEL.joinpath('prognose').glob('*.py')))).hexdigest()[:16]
     for s in bestand.spiele:
-        if s.saison != config.AKTUELLE_SAISON or s.id not in prognosen or s.anstoss <= nun:
+        if s.saison != config.AKTUELLE_SAISON or s.id not in prognosen or s.gespielt or s.anstoss <= nun:
             continue
         p = prognosen[s.id]
         alt = archiv.get(str(s.id), {})
@@ -67,11 +99,20 @@ def aktualisiere(bestand: Datenbestand, prognosen: dict[int, dict], ki: dict[str
         horizont = 'unter_1h' if stunden <= 1 else '1_bis_6h' if stunden <= 6 else '6_bis_24h' if stunden <= 24 else 'ueber_24h'
         snapshots = dict(alt.get('snapshots', {}))
         snapshots[horizont] = {'zeit': nun.isoformat(), 'version': version, 'varianten': varianten}
+        # Fester Stichtag: jüngsten beobachteten Stand VOR der Grenze halten.
+        # Sobald die Grenze überschritten ist, bleibt dieser Eintrag unverändert.
+        fix = dict(alt.get("stichtage", {}))
+        for h in HORIZONTE:
+            if h <= stunden <= h + TOLERANZ_H:
+                kandidat = {"zeit": nun.isoformat(), "version": version, "varianten": varianten}
+                alt_fix = fix.get(str(h), {})
+                if not snapshot_gueltig(alt_fix, s.anstoss, h) or datetime.fromisoformat(alt_fix["zeit"]) <= nun:
+                    fix[str(h)] = kandidat
         archiv[str(s.id)] = {
             "liga": s.liga, "saison": s.saison, "spieltag": s.spieltag,
             "anstoss": s.anstoss.isoformat(), "heim": s.heim_id, "gast": s.gast_id,
             "gespeichert": nun.isoformat(timespec="minutes"), "varianten": varianten,
-            "modell_version": version, "snapshots": snapshots,
+            "modell_version": version, "snapshots": snapshots, "stichtage": fix,
         }
     speichere(archiv)
     return archiv
@@ -107,6 +148,27 @@ def auswertung(bestand: Datenbestand, archiv: dict) -> dict:
     erg["gesamt"] = sammle(lambda e: True)
     for liga in config.LIGEN:
         erg["je_liga"][liga] = sammle(lambda e, l=liga: e["liga"] == l)
+    # Gleiche Spielmenge für den direkten 72/24h-Vergleich; fehlende Stände
+    # bleiben fehlend. Ungepaarte Abdeckung separat ausweisen.
+    def stichtage(liga=None):
+        gruppe = [(e, s) for e, s in zeilen if liga is None or s.liga == liga]
+        verfuegbar = {str(h): 0 for h in HORIZONTE}
+        paare = []
+        for e, s in gruppe:
+            werte = {}
+            for h in HORIZONTE:
+                snap = e.get("stichtage", {}).get(str(h), {})
+                if snapshot_gueltig(snap, s.anstoss, h):
+                    v = snap.get("varianten", {}).get("endprognose", {})
+                    if v.get("tipp"):
+                        verfuegbar[str(h)] += 1
+                        werte[str(h)] = {"p": v.get("p"), "tipp": v["tipp"],
+                                         "h": s.tore_heim, "g": s.tore_gast}
+            if len(werte) == len(HORIZONTE):
+                paare.append(werte)
+        return {"n_gesamt": len(gruppe), "abdeckung": verfuegbar, "n_paare": len(paare),
+                "vergleich": {str(h): kennzahlen([p[str(h)] for p in paare]) for h in HORIZONTE}}
+    erg["stichtage"] = {"gesamt": stichtage(), "je_liga": {l: stichtage(l) for l in config.LIGEN}}
     # die letzten Spiele zum Durchsehen
     zeilen.sort(key=lambda x: x[1].anstoss, reverse=True)
     erg["letzte"] = [{

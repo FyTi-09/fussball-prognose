@@ -16,11 +16,12 @@
   <link rel="icon" type="image/png" href="icons/favicon-64.png">
 </head>
 <body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
   <div class="wrap">
     <header class="top">
       <div>
         <h1>Fußball-Prognose</h1>
-        <div class="stand" id="stand">lädt …</div>
+        <div class="stand" id="stand" role="status">lädt …</div>
       </div>
       <div class="kopf-knoepfe">
         <button class="icon-btn" id="installieren" hidden>⬇ App</button>
@@ -29,16 +30,16 @@
     </header>
     <div class="card install-hilfe" id="install-hilfe" hidden></div>
     <div class="meldung" id="meldung" role="status" hidden></div>
-    <nav class="tabs ligen" id="ligen" role="tablist"></nav>
-    <nav class="tabs ansicht" id="ansichten" role="tablist">
-      <button data-a="spieltag" aria-selected="true"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 9h16M9 3v4M15 3v4"/></svg><span class="name">Spieltag</span></button>
-      <button data-a="tabelle"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="name">Tabelle</span></button>
-      <button data-a="teams"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg><span class="name">Teams</span></button>
-      <button data-a="tipprunde"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg><span class="name">Tippen</span></button>
-      <button data-a="statistik"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg><span class="name">Statistik</span></button>
-      <button data-a="treffer"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg><span class="name">Treffer</span></button>
+    <nav class="tabs ligen" id="ligen" role="tablist" aria-label="Liga auswählen"></nav>
+    <nav class="tabs ansicht" id="ansichten" role="tablist" aria-label="Ansicht auswählen">
+      <button role="tab" data-a="spieltag" aria-selected="true"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 9h16M9 3v4M15 3v4"/></svg><span class="name">Spieltag</span></button>
+      <button role="tab" data-a="tabelle"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="name">Tabelle</span></button>
+      <button role="tab" data-a="teams"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg><span class="name">Teams</span></button>
+      <button role="tab" data-a="tipprunde"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg><span class="name">Tippen</span></button>
+      <button role="tab" data-a="statistik"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg><span class="name">Statistik</span></button>
+      <button role="tab" data-a="treffer"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg><span class="name">Treffer</span></button>
     </nav>
-    <main id="inhalt"><div class="leer">Daten werden geladen …</div></main>
+    <main id="inhalt" tabindex="-1"><div class="leer">Daten werden geladen …</div></main>
     <footer>
       Prognosen aus einem statistischen Modell (Dixon-Coles-Poisson über 1. BL, 2. BL und 3. Liga,
       Elo-Rating, Simulation der Restsaison). Daten: OpenLigaDB, football-data.co.uk und je nach Einrichtung

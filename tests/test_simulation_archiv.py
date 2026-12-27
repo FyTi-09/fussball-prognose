@@ -87,3 +87,35 @@ def test_archiv_speichert_tipprunde_tipp(tmp_path, monkeypatch):
     archiv.aktualisiere(best, p, {})
     v = archiv.lade()["7"]["varianten"]["tipprunde"]
     assert v == {"p": [0.6, 0.25, 0.15], "tipp": [2, 0]}
+
+
+def test_stichtage_nur_echte_zeitpunkte(tmp_path, monkeypatch):
+    monkeypatch.setattr(archiv, "DATEI", tmp_path / "prognosen.json")
+    monkeypatch.setattr(config, "AKTUELLE_SAISON", 2025)
+    s = spiel(7, 1, 2, tage=4)
+    best = Datenbestand([s], [], {})
+    nun = s.anstoss - timedelta(hours=75)
+    monkeypatch.setattr(archiv, "jetzt", lambda: nun)
+    def prog(t):
+        return {7: {"p": [0.5, 0.3, 0.2], "p_modell": [0.5, 0.3, 0.2],
+                    "tipp": t, "tipp_modell": t}}
+    archiv.aktualisiere(best, prog([2, 1]), {})
+    nun = s.anstoss - timedelta(hours=72)
+    archiv.aktualisiere(best, prog([1, 0]), {})
+    nun = s.anstoss - timedelta(hours=71)
+    archiv.aktualisiere(best, prog([0, 3]), {})
+    nun = s.anstoss - timedelta(hours=24)
+    archiv.aktualisiere(best, prog([2, 0]), {})
+    nun = s.anstoss - timedelta(hours=1)
+    archiv.aktualisiere(best, prog([3, 0]), {})
+    e = archiv.lade()["7"]
+    assert e["stichtage"]["72"]["varianten"]["endprognose"]["tipp"] == [1, 0]
+    assert e["stichtage"]["24"]["varianten"]["endprognose"]["tipp"] == [2, 0]
+    fertig = spiel(7, 1, 2, 2, 0, tage=4)
+    erg = archiv.auswertung(Datenbestand([fertig], [], {}), {"7": e})
+    v = erg["stichtage"]["gesamt"]
+    assert v["n_paare"] == 1
+    assert v["vergleich"]["24"]["exakt"] == 1
+    assert v["vergleich"]["72"]["exakt"] == 0
+    e.pop("stichtage")
+    assert archiv.auswertung(Datenbestand([fertig], [], {}), {"7": e})["stichtage"]["gesamt"]["n_paare"] == 0

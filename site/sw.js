@@ -1,7 +1,7 @@
 /* Offline-Unterstützung: immer zuerst das Netz (damit Prognosen aktuell sind),
    ohne Verbindung der zuletzt geladene Stand. Nur Dateien dieser Seite. */
 const CACHE_PREFIX = "fussball-prognose-";
-const CACHE = CACHE_PREFIX + "v3";
+const CACHE = CACHE_PREFIX + "v4";
 const GRUNDGERUEST = ["./", "index.html", "style.css", "live-math.js", "live-worker.js", "app.js", "manifest.webmanifest", "icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
@@ -16,10 +16,10 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return;
   e.respondWith(
-    fetch(e.request).then((antwort) => {
+    fetch(e.request).then(async (antwort) => {
       if (antwort.ok) {
         const kopie = antwort.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, kopie));
+        try { const c = await caches.open(CACHE); await c.put(e.request, kopie); } catch { /* Speicher voll: Netzantwort trotzdem liefern */ }
       }
       return antwort;
     }).catch(() => caches.match(e.request, { ignoreSearch: true })
