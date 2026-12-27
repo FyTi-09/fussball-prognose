@@ -60,6 +60,7 @@ def kennzahlen(eintraege: list[dict]) -> dict:
         "punkte_schnitt": round(punkte / n, 3),
     }
     if n_p:
+        erg["n_wahrscheinlichkeiten"] = n_p
         erg["brier"] = round(brier / n_p, 4)
         erg["logloss"] = round(logloss / n_p, 4)
         erg["kalibrierung"] = [[{"n": b["n"], "prognose": round(b["summe"] / b["n"], 4), "real": round(b["treffer"] / b["n"], 4)} for b in reihe if b["n"]] for reihe in bins]

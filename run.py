@@ -16,7 +16,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-from prognose import archiv, aufstellungen, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen, xg
+from prognose import archiv, aufstellungen, backtest, config, daten, elo, ki, quoten, simulation, statistik, verletzungen, xg, labor
 from prognose.alternativ import Dynamisch
 from prognose.namen import reserve
 from prognose.einfluesse import MERKMALE, Einfluesse
@@ -65,7 +65,8 @@ def main() -> int:
     markt = quoten.historisch(bestand)
     aktuell = quoten.aktuell_odds_api(bestand)
     markt.update(aktuell)   # The Odds API hat Vorrang (aktueller, auch 3. Liga)
-    markt.update(quoten.archiv_vor_anpfiff(bestand, markt, nun))
+    nun = daten.jetzt()  # nach Abruf: keine künstlich vorgezogenen Zeitstempel
+    markt.update(quoten.archiv_vor_anpfiff(bestand, markt, nun, beobachtungen=quoten.BEOBACHTUNGEN))
     print(f"   {len(markt)} Spiele mit Quoten ({len(aktuell)} aktuell über The Odds API)")
 
     einst = lade_einstellungen()
@@ -91,6 +92,7 @@ def main() -> int:
     saison_spiele = [s for s in bestand.spiele if s.saison == config.AKTUELLE_SAISON]
     prognosen = {}
     matrizen = {}
+    labor_modelle = labor.modelle(bestand, nun, xg.lade(bestand))
     for s in saison_spiele:
         if s.gespielt:
             continue
@@ -98,6 +100,10 @@ def main() -> int:
         alt = alternative.get(ensemble.get("modell"))
         p = prognose(modell, s, einfl, markt.get(s.id), einst.get("quoten_gewicht_liga", {}).get(s.liga, einst["quoten_gewicht"]),
                       alternativ=alt.prognose(s) if alt else None, ensemble_gewicht=ensemble.get("gewicht", 0.0))
+        if s.anstoss > nun:
+            p["labor"] = labor.kandidaten(p, s, labor_modelle)
+            p["markt_info"] = quoten.BEOBACHTUNGEN.get(s.id) or {}
+            p["modell_info"] = {"halbwertszeit":config.HALBWERTSZEIT_TAGE,"merkmale":einst["merkmale"],"quoten_gewicht":p.get("quoten_gewicht"),"ensemble_gewicht":p.get("ensemble_gewicht")}
         prognosen[s.id] = p
         # für die Simulation: Matrix passend zu den (ggf. gemischten) Prozenten
         m = ergebnis_matrix(p["lam"], p["mu"], p["rho"])
@@ -118,7 +124,9 @@ def main() -> int:
 
     print("7) Archiv und Trefferquote …")
     arch = archiv.aktualisiere(bestand, prognosen, ki_daten)
-    schreibe("trefferquote.json", archiv.auswertung(bestand, arch))
+    auswertung = archiv.auswertung(bestand, arch)
+    auswertung["datenstatus"] = labor.datenstatus(bestand,prognosen,aufstellung_daten,ki_daten,daten.jetzt())
+    schreibe("trefferquote.json", auswertung)
 
     print("8) Elo und Simulation …")
     elo_werte, elo_verlauf = elo.berechne(bestand.spiele)

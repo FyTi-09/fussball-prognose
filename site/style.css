@@ -538,3 +538,5 @@ footer{font-size:11px;margin-top:32px;color:var(--text-3);border-top:1px solid v
 .meldung{bottom:calc(76px + env(safe-area-inset-bottom))}
 }
 @media(max-width:360px){.score-content{padding-inline:9px}.score-filterbar{gap:4px}.score-segments button{padding-inline:5px}.score-match{grid-template-columns:48px minmax(0,1fr) 48px 9px;gap:5px}.score-leagues button{font-size:11px}.score-freshness{max-width:120px}.score-match-teams img{width:18px;height:18px}}
+
+.audit-panel details{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}.audit-panel summary{cursor:pointer;font-weight:650;color:var(--accent)}.audit-panel h4{margin:14px 0 8px}.audit-panel h4:first-child{margin-top:0}

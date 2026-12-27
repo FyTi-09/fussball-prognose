@@ -420,6 +420,9 @@ function spielKarte(sp) {
       const bt = besterTipp(sp, ladeRegel());
       const warum = warumBlock(sp, bt);
       // Herkunft des Tipps, Begründung und Faktencheck stehen ganz oben in den Details
+      const mi=p.markt_info||{};
+      const marktStand=mi.stand ? esc(datum(mi.stand))+" · "+esc(mi.quelle||"Quelle unbekannt") : "Kein nachgewiesener Abrufzeitpunkt";
+      teile.unshift(`<div><h4>Tippqualität & Alternativen</h4><p><b>${bt.tipp.join(":")}</b> · ${zahl(bt.erw,3)} erwartete Punkte · ${pct(bt.exaktChance,1)} exakte Trefferchance</p><p class="small muted">Abstand zum nächsten Tipp: ${zahl(bt.abstand,3)} erwartete Punkte. Keine Garantie.</p><div class="tabelle-wrap"><table class="t"><thead><tr><th>Tipp</th><th>Ø Punkte</th></tr></thead><tbody>${bt.rangliste.map(x=>`<tr><td>${x.tipp.join(":")}</td><td>${zahl(x.erw,3)}</td></tr>`).join("")}</tbody></table></div><p class="small">Quoten: ${marktStand}</p><p class="small muted">Die Prognoselabor-Modelle werden separat geprüft, nicht automatisch als Tipp übernommen.</p></div>`);
       teile.unshift(entstehung(sp, bt), warum || `<div><h4>Begründung</h4><div class="small">Reines Modell aus Angriffs- und Abwehrstärke, Heimvorteil und Liga-Niveau.</div></div>`, einordnung(sp));
     }
   }
@@ -501,6 +504,15 @@ function uebersichtAuswahl(spiele, nun) {
   return {live, offen};
 }
 
+function laborHtml(d) {
+  const tq=ZUSTAND.treffer, q=tq?.datenstatus?.[d.liga], l=tq?.labor?.[d.liga]||{}, st=tq?.tipp_stichtage?.[d.liga];
+  const zeilen=Object.entries(l).sort((a,b)=>b[1].n-a[1].n||((b[1].delta_punkte||0)-(a[1].delta_punkte||0)));
+  const namen={168:"7 Tage",72:"72 Std.",48:"48 Std.",24:"24 Std.",6:"6 Std.",1:"1 Std."};
+  return `<div class="card audit-panel"><h4>Datenabdeckung · kommende Spiele</h4>${q?`<div class="audit-grid">${[["Marktquoten",q.markt],["Quoten mit Abrufzeit",q.markt_mit_abrufzeit],["Startelf vor Anpfiff",q.aufstellung_vor_anpfiff],["KI-Analyse",q.ki_vor_anpfiff]].map(([n,v])=>`<div><span class="small muted">${n}</span><strong>${v} / ${q.offen}</strong></div>`).join("")}</div>`:"<p>Noch keine aktuellen Qualitätsdaten.</p>"}<p class="small muted">Aufstellungen und KI sind erst kurz vor Spielbeginn zu erwarten; fehlende Werte werden nicht erfunden.</p>
+  <h4>Gespeicherte Kicktipp-Stichtage</h4>${st?`<div class="tabelle-wrap"><table class="t"><thead><tr><th>Zeitpunkt</th><th>Spiele</th><th>Ø Punkte</th></tr></thead><tbody>${Object.entries(namen).sort((a,b)=>+b[0]-+a[0]).map(([h,n])=>`<tr><td>${n}</td><td>${st.fenster[h]?.n||0} / ${st.n}</td><td>${zahl(st.fenster[h]?.punkte_schnitt,3)}</td></tr>`).join("")}</tbody></table></div><p class="small">72/24h auf denselben Spielen: ${st.n_paare_72_24} Paare.</p>`:"<p>Keine Stichtagsdaten.</p>"}
+  <details><summary>Experimentelle Modellvergleiche (${zeilen.length})</summary><p class="small muted">Identische Spiele, Standardregel 4/3/2. Kein Modellwechsel ohne unabhängige Folgeprüfung. Ab 300 Spielen beginnt eine belastbarere Prüfung; Intervalle sind deskriptiv.</p>${zeilen.length?`<div class="tabelle-wrap"><table class="t"><thead><tr><th>Variante</th><th>n</th><th>Δ Punkte</th><th>95%-Intervall</th></tr></thead><tbody>${zeilen.map(([n,v])=>`<tr><td>${esc(n)}</td><td>${v.n}</td><td>${zahl(v.delta_punkte,3)}</td><td>${v.intervall95_deskriptiv?.map(x=>zahl(x,3)).join(" bis ")||"–"}</td></tr>`).join("")}</tbody></table></div>`:"<p>Die ersten echten Testspiele fehlen noch.</p>"}</details></div>`;
+}
+
 function zeichneAnalyse() {
   const d=daten(), q=ZUSTAND.treffer?.je_liga?.[d.liga];
   const k=q?.tipprunde?.n ? q.tipprunde : q?.kicktipp?.n ? q.kicktipp : null;
@@ -508,6 +520,7 @@ function zeichneAnalyse() {
     <section class="score-summary"><span>ECHTE PROGNOSEN · ${k ? k.n+" Spiele" : "Noch keine Auswertung"}</span><div><strong>${k ? pct(k.tendenz,1):"–"}</strong><span>richtige Tendenz</span></div><p>Vor Anpfiff gespeicherte Tipps, getrennt vom historischen Rückwärtstest.</p></section>
     <section class="score-section"><h2>Auswertung öffnen</h2><div class="score-menu">
       ${[["treffer","01","Prognosequalität","Trefferquote, Modellvergleich und 72-/24-Stunden-Stände"],["teams","02","Mannschaften","Form, Stärke und Elo-Verlauf je Verein"],["statistik","03","Ligastatistik","Tore, Serien und Saisonvergleich"]].map(([a,n,t,z])=>`<button data-ansicht="${a}"><span class="score-menu-num">${n}</span><span><b>${t}</b><small>${z}</small></span><span aria-hidden="true">›</span></button>`).join("")}</div></section>
+    <section class="score-section"><h2>Prognoselabor & Datenqualität</h2>${laborHtml(d)}</section>
     <p class="score-note">Alle Berechnungen und Quellen bleiben nachvollziehbar. Historische Testergebnisse sind keine Garantie für künftige Treffer.</p>`;
   inhalt.querySelectorAll("[data-ansicht]").forEach(b=>b.addEventListener("click",()=>zeigeAnsicht(b.dataset.ansicht)));
 }
@@ -1114,6 +1127,8 @@ function besterTipp(sp, r) {
   best.p = ziel;
   best.quelle = markt ? "Buchmacher" : (p.p_markt && p.quoten_gewicht > 0 ? "Gemischt" : "Modell");
   best.sicher = ziel[tendenz(best.tipp[0], best.tipp[1])];
+  best.exaktChance = m[best.tipp[0]][best.tipp[1]];
+  best.abstand = best.erw - (best.rangliste[1]?.erw ?? best.erw);
   return best;
 }
 

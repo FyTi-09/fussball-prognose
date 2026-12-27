@@ -25,6 +25,8 @@ from .namen import ordne_spiel_zu
 FD = "https://www.football-data.co.uk"
 SITZUNG = requests.Session()
 SITZUNG.headers["User-Agent"] = "fussball-prognose (privates Hobbyprojekt)"
+# Nur aktuelle, tatsächlich beobachtete Quellen; nie historische Quoten als Live-Abruf ausgeben.
+BEOBACHTUNGEN: dict[int, dict] = {}
 
 
 def _get_text(url: str) -> str | None:
@@ -87,6 +89,7 @@ def _zeilen_zuordnen(zeilen, liga, bestand: Datenbestand, erg: dict):
 
 def historisch(bestand: Datenbestand) -> dict[int, tuple[float, float, float]]:
     """Spiel-ID -> Markt-Wahrscheinlichkeiten (Heim, Remis, Gast) für 1. und 2. BL."""
+    BEOBACHTUNGEN.clear()
     erg: dict[int, tuple] = {}
     saisons = sorted({s.saison for s in bestand.spiele})
     config.ROH.mkdir(parents=True, exist_ok=True)
@@ -108,11 +111,17 @@ def historisch(bestand: Datenbestand) -> dict[int, tuple[float, float, float]]:
     # kommende Spiele (wird freitags und dienstags aktualisiert)
     text = _get_text(f"{FD}/fixtures.csv")
     if text:
+        stand = datetime.now(timezone.utc)
+        neu = {}
         zeilen = list(csv.DictReader(io.StringIO(text)))
         for liga, info in config.LIGEN.items():
             if info.get("football_data"):
                 _zeilen_zuordnen([z for z in zeilen if z.get("Div") == info["football_data"]],
-                                 liga, bestand, erg)
+                                 liga, bestand, neu)
+        erg.update(neu)
+        for s in bestand.spiele:
+            if s.id in neu and not s.gespielt and stand < s.anstoss:
+                BEOBACHTUNGEN[s.id] = {"quelle":"football-data fixtures","stand":stand.isoformat(),"p":list(neu[s.id]),"zeitart":"abruf"}
     return erg
 
 
@@ -123,7 +132,7 @@ ODDS_API_ABSTAND_H = 8   # höchstens alle 8 Stunden abfragen: ~3 × 3 × 30 = 2
 ARCHIV_DATEI = config.DATEN / "quoten_vor_anpfiff.json"
 
 
-def archiv_vor_anpfiff(bestand: Datenbestand, quoten: dict, jetzt=None) -> dict:
+def archiv_vor_anpfiff(bestand: Datenbestand, quoten: dict, jetzt=None, beobachtungen=None) -> dict:
     """Letzter tatsächlich beobachteter Vor-Anpfiff-Stand je Spiel; nie nachträglich überschreiben."""
     import json
     nun = jetzt or datetime.now(timezone.utc)
@@ -135,7 +144,21 @@ def archiv_vor_anpfiff(bestand: Datenbestand, quoten: dict, jetzt=None) -> dict:
     for sid, p in quoten.items():
         s = spiele.get(sid)
         if s and not s.gespielt and nun < s.anstoss and len(p) == 3 and all(math.isfinite(x) and 0 <= x <= 1 for x in p) and abs(sum(p) - 1) < 0.002:
-            bisher[str(sid)] = {"p": list(p), "stand": nun.isoformat(), "anstoss": s.anstoss.isoformat(), "liga": s.liga}
+            info = beobachtungen.get(sid) if beobachtungen is not None else {"stand":nun.isoformat(),"quelle":"direkter Abruf"}
+            if not info:
+                continue
+            try:
+                stand = datetime.fromisoformat(info["stand"])
+                if not stand <= nun or not stand < s.anstoss:
+                    continue
+                if "p" in info and tuple(info["p"]) != tuple(p):
+                    continue
+                alt = bisher.get(str(sid), {})
+                if alt.get("stand") and datetime.fromisoformat(alt["stand"]) > stand:
+                    continue
+            except (ValueError, KeyError, TypeError):
+                continue
+            bisher[str(sid)] = {"p": list(p), "stand": stand.isoformat(), "anstoss": s.anstoss.isoformat(), "liga": s.liga, "quelle":info.get("quelle")}
     ARCHIV_DATEI.parent.mkdir(parents=True, exist_ok=True)
     tmp = ARCHIV_DATEI.with_suffix(".tmp")
     tmp.write_text(json.dumps(bisher, ensure_ascii=False), encoding="utf-8")
@@ -165,14 +188,19 @@ def aktuell_odds_api(bestand: Datenbestand) -> dict[int, tuple[float, float, flo
         stand = datetime.fromisoformat(alt["stand"])
         if datetime.now(timezone.utc) - stand < timedelta(hours=ODDS_API_ABSTAND_H):
             offen = {s.id for s in bestand.spiele if not s.gespielt}
-            return {int(k): tuple(v) for k, v in alt["quoten"].items() if int(k) in offen}
+            erg = {int(k): tuple(v) for k, v in alt["quoten"].items() if int(k) in offen}
+            for sid,p in erg.items():
+                meta = alt.get("beobachtungen",{}).get(str(sid),{})
+                BEOBACHTUNGEN[sid] = {**meta,"quelle":"The Odds API","stand":meta.get("stand",stand.isoformat()),"p":list(p),"zeitart":"abruf"}
+            return erg
     except (OSError, ValueError, KeyError):
         pass
     erg = _odds_api_abfragen(bestand)
     if erg:
         ODDS_API_SPEICHER.write_text(json.dumps(
             {"stand": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-             "quoten": {str(k): list(v) for k, v in erg.items()}}), encoding="utf-8")
+             "quoten": {str(k): list(v) for k, v in erg.items()},
+             "beobachtungen": {str(k): BEOBACHTUNGEN[k] for k in erg if k in BEOBACHTUNGEN}}), encoding="utf-8")
     return erg
 
 
@@ -193,21 +221,20 @@ def _odds_api_abfragen(bestand: Datenbestand) -> dict[int, tuple[float, float, f
         nach_liga = [s for s in bestand.spiele if s.liga == liga and not s.gespielt]
         for ev in daten:
             heim, gast = ev.get("home_team", ""), ev.get("away_team", "")
-            summen = {"h": [], "d": [], "a": []}
+            probs = []
+            anbieter = []
             for bm in ev.get("bookmakers", []):
                 for markt in bm.get("markets", []):
                     if markt.get("key") != "h2h":
                         continue
-                    for o in markt.get("outcomes", []):
-                        if o.get("name") == heim:
-                            summen["h"].append(o["price"])
-                        elif o.get("name") == gast:
-                            summen["a"].append(o["price"])
-                        elif o.get("name") == "Draw":
-                            summen["d"].append(o["price"])
-            if not all(summen.values()):
+                    q = {o.get("name"):o.get("price") for o in markt.get("outcomes", [])}
+                    p_b = _wahrscheinlichkeiten(q.get(heim),q.get("Draw"),q.get(gast))
+                    if p_b:
+                        probs.append(p_b)
+                        anbieter.append({"name":bm.get("key"),"aktualisiert":markt.get("last_update") or bm.get("last_update")})
+            if not probs:
                 continue
-            p = _wahrscheinlichkeiten(*(sum(v) / len(v) for v in summen.values()))
+            p = tuple(sum(v[i] for v in probs)/len(probs) for i in range(3))
             try:
                 tag = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00"))
             except (KeyError, ValueError):
@@ -215,6 +242,7 @@ def _odds_api_abfragen(bestand: Datenbestand) -> dict[int, tuple[float, float, f
             s = ordne_spiel_zu(heim, gast, _kandidaten(nach_liga, liga, tag), bestand.teams)
             if s and p and s.anstoss > datetime.now(timezone.utc):
                 erg[s.id] = p
+                BEOBACHTUNGEN[s.id] = {"quelle":"The Odds API","stand":datetime.now(timezone.utc).isoformat(),"p":list(p),"zeitart":"abruf","anbieter":anbieter}
     return erg
 
 
