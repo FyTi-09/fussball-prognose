@@ -58,10 +58,17 @@ function liveWahrscheinlichkeit(sp) {
   const p = sp.prognose;
   if (!p || !sp.erg) return null;
   const minute = liveMinute(sp);
-  const m = liveMatrix(p, sp.erg, minute);
-  const t = [0, 0, 0];
-  m.forEach((z, i) => z.forEach((v, j) => { t[tendenz(sp.erg[0] + i, sp.erg[1] + j)] += v; }));
-  return { p: t, minute };
+  return { p: szenarioChancen(p, sp.erg, minute), minute };
+}
+
+function szenarioChancen(prognose, stand, minute) {
+  const chancen = [0, 0, 0];
+  liveMatrix(prognose, stand, minute).forEach((reihe, heim) => {
+    reihe.forEach((wert, gast) => {
+      chancen[tendenz(stand[0] + heim, stand[1] + gast)] += wert;
+    });
+  });
+  return chancen;
 }
 function istLiveFenster(sp) {
   const start = new Date(sp.anstoss).getTime();
@@ -396,6 +403,14 @@ function spielKarte(sp) {
 
   // Details
   const teile = [];
+  if (p && !sp.beendet) {
+    teile.push(`<fieldset class="szenario"><legend>Was wäre, wenn?</legend>
+      <p class="small">Wähle einen angenommenen Spielstand und eine Minute für die Modellrechnung.</p>
+      <label>Spielminute <input name="minute" type="number" min="0" max="90" value="45" required></label>
+      <label>Heimtore <input name="heim" type="number" min="0" max="20" value="0" required></label>
+      <label>Gasttore <input name="gast" type="number" min="0" max="20" value="0" required></label>
+      <output aria-live="polite"></output></fieldset>`);
+  }
   if (sp.prognoseverlauf?.length) {
     const zeilen = sp.prognoseverlauf.map(({zeit, tipp, p}) =>
       `<tr><td class="l">${esc(datum(zeit))}</td><td>${esc(tipp.join(":"))}</td>${p.map(w => `<td>${pct(w)}</td>`).join("")}</tr>`
@@ -502,6 +517,22 @@ function zeichneSpieltag() {
     <div class="legende"><span><i style="background:var(--heim)"></i>Heimsieg</span><span><i style="background:var(--remis)"></i>Remis</span><span><i style="background:var(--gast)"></i>Gastsieg</span></div>
     ${highlights(spiele)}
     <div class="spiele">${spiele.map(spielKarte).join("") || '<div class="leer card">Keine Spiele.</div>'}</div>`;
+  inhalt.querySelectorAll(".szenario").forEach(feld => {
+    const id = Number(feld.closest(".spiel").dataset.id);
+    const spiel = spiele.find(s => s.id === id);
+    const {minute, heim, gast} = feld.elements;
+    const ausgabe = feld.querySelector("output");
+    function berechne() {
+      if (![minute, heim, gast].every(input => input.validity.valid)) {
+        ausgabe.textContent = "Gib eine ganze Minute von 0 bis 90 und je 0 bis 20 Tore ein.";
+        return;
+      }
+      const chancen = szenarioChancen(spiel.prognose, [heim.valueAsNumber, gast.valueAsNumber], minute.valueAsNumber);
+      ausgabe.textContent = `Heimsieg ${pct(chancen[0])} · Remis ${pct(chancen[1])} · Auswärtssieg ${pct(chancen[2])}`;
+    }
+    feld.addEventListener("input", berechne);
+    berechne();
+  });
   inhalt.querySelectorAll("[data-spring]").forEach((b) => b.addEventListener("click", () => {
     const karte = inhalt.querySelector(`.spiel[data-id="${b.dataset.spring}"]`);
     if (!karte) return;
