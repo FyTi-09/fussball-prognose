@@ -15,7 +15,8 @@ let liveGeneration = 0;
 let ligaGeneration = 0;
 const ZUSTAND = {
   index: null, daten: {}, treffer: null, backtest: null,
-  liga: null, ansicht: "uebersicht", spielfilter: "alle", spielsuche: "", spieltag: {}, team: null,
+  liga: null, ansicht: "spieltag", spielfilter: "alle", spielsuche: "", spieltag: {}, team: null,
+  matchId: null, matchScroll: 0, tabellenmodus: "aktuell", filterOffen: false, bonusOffen: false,
   offen: new Set(), liveVerlauf: {}, liveTimer: null, liveSim: {}, liveStand: null,
 };
 const $ = (s, el = document) => el.querySelector(s);
@@ -450,7 +451,7 @@ function spielKarte(sp) {
       <div class="team gast"><span>${esc(g.kurz)}</span>${logo(g)}</div>
     </div>
     ${unten}
-    ${teile.length ? `<details class="mehr"${offen}><summary>Analyse & Details</summary><div class="mehr-inhalt">${teile.join("")}</div></details>` : ""}
+    ${teile.length ? `<div class="score-detail-groups">${teile.map((teil,i)=>{const titel=teil.match(/<h4>(.*?)<\/h4>/s);return `<details class="score-detail-group" data-detail="${i}" ${ZUSTAND.detailOffen?.has(i)?"open":""}><summary>${titel?titel[1]:"Weitere Informationen"}</summary><div class="mehr-inhalt">${titel?teil.replace(titel[0],""):teil}</div></details>`;}).join("")}</div>` : ""}
   </article>`;
 }
 
@@ -484,12 +485,11 @@ function highlights(spiele) {
   return `<div class="highlights">${karten.map(([t, n, z, id]) => `<button class="card highlight" data-spring="${id}"><div class="label">${esc(t)}</div><div class="name">${esc(n)}</div><div class="small muted">${esc(z)}</div></button>`).join("")}</div>`;
 }
 
-const ANSICHTEN = {uebersicht:"Übersicht", spieltag:"Spiele & Prognosen", tipprunde:"Mein Tippzettel", tabelle:"Tabelle & Saisonprognose", teams:"Mannschaften", statistik:"Ligastatistik", treffer:"Prognosequalität"};
+const ANSICHTEN = {spieltag:"Spiele", match:"Spielanalyse", tipprunde:"Tippcenter", tabelle:"Tabelle", analyse:"Analyse", teams:"Mannschaften", statistik:"Ligastatistik", treffer:"Prognosequalität"};
 function zeigeAnsicht(ansicht, oben = true) {
   if (!Object.hasOwn(ANSICHTEN, ansicht)) return;
   ZUSTAND.ansicht = ansicht;
-  $("#ansichten").classList.remove("mehr-offen");
-  $("#nav-more").setAttribute("aria-expanded", "false");
+  if(ansicht !== "match") ZUSTAND.matchId = null;
   speichereWahl(); zeichne();
   if (oben) scrollTo({top:0});
 }
@@ -501,53 +501,15 @@ function uebersichtAuswahl(spiele, nun) {
   return {live, offen};
 }
 
-function zeichneUebersicht() {
-  const d = daten();
-  const {live, offen} = uebersichtAuswahl(d.spiele, Date.now());
-  const naechste = [...live, ...offen].slice(0, 5);
-  const st = d.aktueller_spieltag, runde = d.spiele.filter(s => s.st === st);
-  const fertig = runde.filter(s => s.beendet).length;
-  const tab = tabelleJetzt(d).slice(0,5);
-  const q = ZUSTAND.treffer?.je_liga?.[d.liga];
-  const k = q?.tipprunde?.n ? q.tipprunde : q?.kicktipp?.n ? q.kicktipp : null;
-  const prog = offen.filter(s => s.prognose);
-  const mitMarkt = prog.filter(s => s.prognose.p_markt).length;
-  const link = (a,t) => `<button class="text-btn" data-ansicht="${a}">${t} <span aria-hidden="true">→</span></button>`;
-  const zeile = s => {
-    const h = team(s.heim), g = team(s.gast), lw = s.live ? liveWahrscheinlichkeit(s) : null;
-    const bt = !s.live && s.prognose ? besterTipp(s, ladeRegel()) : null;
-    return `<button class="dashboard-match" data-match="${s.id}" data-runde="${s.st}">
-      <span class="match-date">${s.live ? '<span class="badge live">Live</span>' : esc(datum(s.anstoss))}<small>${s.st}. Spieltag</small></span>
-      <span class="match-teams"><span>${logo(h)}${esc(h.kurz)}</span><span>${logo(g)}${esc(g.kurz)}</span></span>
-      <span class="match-value"><small>${s.live ? "Spielstand" : bt ? "Dein Tipp" : "Prognose"}</small><strong>${s.live && s.erg ? s.erg.join(":") : bt ? bt.tipp.join(":") : "–"}</strong></span>
-      ${lw || bt ? `<span class="match-chance">${balken((lw || bt).p)}</span>` : '<span class="match-chance muted">Noch keine Daten</span>'}
-      <span class="match-arrow" aria-hidden="true">›</span></button>`;
-  };
-  inhalt.innerHTML = `
-    <section class="overview-hero">
-      <div><p class="eyebrow">SAISON ${d.saison}/${String((d.saison+1)%100).padStart(2,"0")}</p><h2>${esc(d.name)} auf einen Blick</h2><p>${st}. Spieltag · ${fertig} von ${runde.length} Spielen beendet${live.length ? ` · ${live.length} live` : ""}</p><button class="hero-btn" data-ansicht="spieltag">Spieltag öffnen <span aria-hidden="true">→</span></button></div>
-      <div class="hero-progress"><span>Spieltag-Fortschritt</span><strong>${fertig}<small> / ${runde.length}</small></strong><div class="progress-track"><i style="width:${runde.length ? fertig/runde.length*100 : 0}%"></i></div></div>
-    </section>
-    <div class="overview-kpis">
-      <button class="card overview-kpi" data-ansicht="spieltag"><span>Live-Spiele</span><strong>${live.length}</strong><small>Aktueller Spielstand</small></button>
-      <button class="card overview-kpi" data-ansicht="tipprunde"><span>Nächste Prognosen</span><strong>${prog.length}</strong><small>${mitMarkt} mit Marktquoten · gesamte Restsaison</small></button>
-      <button class="card overview-kpi" data-ansicht="treffer"><span>Tendenz richtig</span><strong>${k ? pct(k.tendenz,1) : "–"}</strong><small>${k ? k.n+" archivierte Tipps" : "Keine ausgewerteten Tipps"}</small></button>
-    </div>
-    <div class="overview-columns">
-      <section class="card overview-panel"><div class="panel-head"><div><p class="eyebrow">SPIELPLAN</p><h3>Live & als Nächstes</h3></div>${link("spieltag","Alle Spiele")}</div>
-      <div class="dashboard-matches">${naechste.length ? naechste.map(zeile).join("") : '<p class="panel-empty">Keine kommenden Spiele verfügbar.</p>'}</div>
-      <div class="panel-foot"><span>1 · Heimsieg</span><span>X · Remis</span><span>2 · Auswärtssieg</span></div></section>
-      <section class="card overview-panel"><div class="panel-head"><div><p class="eyebrow">STAND HEUTE</p><h3>Top 5 der Liga</h3></div>${link("tabelle","Tabelle")}</div>
-        <div class="mini-standings">${tab.map(z=>`<div><span class="muted">${z.platz}</span><span class="mini-team">${logo(team(z.id))}${esc(team(z.id).kurz)}</span><b>${z.pkt}</b><small>Pkt.</small></div>`).join("") || '<p class="panel-empty">Keine Tabelle verfügbar.</p>'}</div></section>
-    </div>
-    <section class="card overview-panel overview-tools"><div class="panel-head"><div><p class="eyebrow">AUSWERTUNG</p><h3>Deine Werkzeuge</h3></div></div>
-      <div class="tool-grid">${[["tipprunde","Tippzettel","Tipps vorbereiten und kopieren"],["teams","Mannschaften","Stärke, Form und Teamvergleich"],["statistik","Statistik","Saisonwerte und Trends"],["treffer","Prognosequalität","Trefferquote und Stichtage"]].map(([a,t,z])=>`<button data-ansicht="${a}"><strong>${t}</strong><small>${z}</small><span aria-hidden="true">→</span></button>`).join("")}</div></section>`;
+function zeichneAnalyse() {
+  const d=daten(), q=ZUSTAND.treffer?.je_liga?.[d.liga];
+  const k=q?.tipprunde?.n ? q.tipprunde : q?.kicktipp?.n ? q.kicktipp : null;
+  inhalt.innerHTML=`
+    <section class="score-summary"><span>ECHTE PROGNOSEN · ${k ? k.n+" Spiele" : "Noch keine Auswertung"}</span><div><strong>${k ? pct(k.tendenz,1):"–"}</strong><span>richtige Tendenz</span></div><p>Vor Anpfiff gespeicherte Tipps, getrennt vom historischen Rückwärtstest.</p></section>
+    <section class="score-section"><h2>Auswertung öffnen</h2><div class="score-menu">
+      ${[["treffer","01","Prognosequalität","Trefferquote, Modellvergleich und 72-/24-Stunden-Stände"],["teams","02","Mannschaften","Form, Stärke und Elo-Verlauf je Verein"],["statistik","03","Ligastatistik","Tore, Serien und Saisonvergleich"]].map(([a,n,t,z])=>`<button data-ansicht="${a}"><span class="score-menu-num">${n}</span><span><b>${t}</b><small>${z}</small></span><span aria-hidden="true">›</span></button>`).join("")}</div></section>
+    <p class="score-note">Alle Berechnungen und Quellen bleiben nachvollziehbar. Historische Testergebnisse sind keine Garantie für künftige Treffer.</p>`;
   inhalt.querySelectorAll("[data-ansicht]").forEach(b=>b.addEventListener("click",()=>zeigeAnsicht(b.dataset.ansicht)));
-  inhalt.querySelectorAll("[data-match]").forEach(b=>b.addEventListener("click",()=>{
-    ZUSTAND.spieltag[d.liga]=+b.dataset.runde; ZUSTAND.spielfilter="alle"; ZUSTAND.spielsuche="";
-    ZUSTAND.offen.add(+b.dataset.match); zeigeAnsicht("spieltag",false);
-    inhalt.querySelector(`.spiel[data-id="${b.dataset.match}"]`)?.scrollIntoView({block:"start"});
-  }));
 }
 
 function spielStatus(s) { return s.beendet ? "beendet" : s.live ? "live" : "offen"; }
@@ -555,54 +517,75 @@ function passtSpiel(filter, suche, status, namen) {
   return (filter === "alle" || status === filter) && namen.toLocaleLowerCase("de").includes(suche.trim().toLocaleLowerCase("de"));
 }
 
+function spielKurz(sp, nun, berechne, liveBerechne) {
+  if (sp.beendet) {
+    const v=sp.prognose_vorher;
+    const alt=v?.tipprunde || v?.kicktipp || v?.endprognose;
+    return {status:"Abpfiff", wert:sp.erg?.join(":") || "–", label:"Ergebnis", p:null, tipp:alt?.tipp?.join(":") || null};
+  }
+  if (sp.live) {
+    const l=liveBerechne(sp);
+    return {status:"Live", wert:sp.erg?.join(":") || "–", label:"Spielstand", p:l?.p || null, tipp:null};
+  }
+  if (new Date(sp.anstoss).getTime() <= nun) return {status:"Status offen", wert:"–", label:"Ergebnis", p:null, tipp:null};
+  const b=sp.prognose ? berechne(sp) : null;
+  return {status:"", wert:b?.tipp?.join(":") || "–", label:"Tipp", p:b?.p || null, tipp:null};
+}
+
+function spielZeile(sp) {
+  const h=team(sp.heim), g=team(sp.gast);
+  const x=spielKurz(sp,Date.now(),s=>besterTipp(s,ladeRegel()),liveWahrscheinlichkeit);
+  const zeit=new Date(sp.anstoss).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+  const p=x.p;
+  return `<button class="score-match" data-match="${sp.id}" aria-label="${esc(h.name+" gegen "+g.name+", "+x.label+" "+x.wert+", Spielanalyse öffnen")}">
+    <span class="score-match-time"><span class="${sp.live&&!sp.beendet?"score-live":""}">${esc(x.status||zeit)}</span>${x.status?`<small>${esc(zeit)}</small>`:""}</span>
+    <span class="score-match-teams"><span>${logo(h)}<span>${esc(h.kurz||h.name)}</span></span><span>${logo(g)}<span>${esc(g.kurz||g.name)}</span></span></span>
+    <span class="score-match-result"><small>${x.label}</small><strong>${esc(x.wert)}</strong>${x.tipp?`<small>Vorab: ${esc(x.tipp)}</small>`:""}</span>
+    ${p?`<span class="score-odds" aria-label="Heimsieg ${pct(p[0])}, Remis ${pct(p[1])}, Auswärtssieg ${pct(p[2])}">${p.map((w,i)=>`<span class="${w===Math.max(...p)?"fav":""}"><small>${["1","X","2"][i]}</small><b>${pct(w)}</b></span>`).join("")}</span>`:""}
+    <span class="score-chevron" aria-hidden="true">›</span></button>`;
+}
+
 function zeichneSpieltag() {
-  const d = daten();
-  const st = ZUSTAND.spieltag[d.liga] ?? d.aktueller_spieltag;
-  const spiele = d.spiele.filter((s) => s.st === st).sort((a, b) => a.anstoss.localeCompare(b.anstoss) || a.id - b.id);
-  const live = spiele.some((s) => s.live);
-  const gruppen = new Map();
-  spiele.forEach(s => { const tag = new Date(s.anstoss).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"}); if (!gruppen.has(tag)) gruppen.set(tag,[]); gruppen.get(tag).push(s); });
-  inhalt.innerHTML = `
-    <div class="spieltag-nav">
-      <button class="icon-btn" data-st="${st - 1}" ${st <= 1 ? "disabled" : ""} aria-label="Vorheriger Spieltag">‹ ${st - 1 >= 1 ? st - 1 : ""}</button>
-      <div class="round-select"><label for="runde">Spieltag wählen</label><select id="runde">${Array.from({length:d.spieltage},(_,i)=>`<option value="${i+1}" ${i+1===st?"selected":""}>${i+1}. Spieltag${i+1===d.aktueller_spieltag?" · aktuell":""}</option>`).join("")}</select></div>
-      <button class="icon-btn" data-st="${st + 1}" ${st >= d.spieltage ? "disabled" : ""} aria-label="Nächster Spieltag">${st + 1 <= d.spieltage ? st + 1 : ""} ›</button>
-    </div>
-    <div class="legende"><span><i style="background:var(--heim)"></i>Heimsieg</span><span><i style="background:var(--remis)"></i>Remis</span><span><i style="background:var(--gast)"></i>Gastsieg</span></div>
-    <div class="spiel-filter card"><label>Verein suchen<input id="spiel-suche" type="search" placeholder="Vereinsname" value="${esc(ZUSTAND.spielsuche)}"></label><label>Status<select id="spiel-filter">${[["alle","Alle Spiele"],["offen","Ausstehend"],["live","Live"],["beendet","Beendet"]].map(([v,n])=>`<option value="${v}" ${v===ZUSTAND.spielfilter?"selected":""}>${n}</option>`).join("")}</select></label><span id="spiel-anzahl" role="status" class="small muted"></span></div>
-    <details class="card round-highlights"><summary>Highlights dieses Spieltags</summary>${highlights(spiele)||'<p class="small muted">Für diesen Spieltag sind keine Highlights verfügbar.</p>'}</details>
-    <div class="spiele">${[...gruppen].map(([tag,liste])=>`<section class="spiel-gruppe"><h3>${esc(tag)}</h3><div class="spiel-raster">${liste.map(spielKarte).join("")}</div></section>`).join("")}</div><div class="card leer" id="spiel-leer" hidden>Keine passenden Spiele.</div>`;
-  const suche = $("#spiel-suche"), filter = $("#spiel-filter");
-  const anwenden = () => {
-    ZUSTAND.spielsuche = suche.value; ZUSTAND.spielfilter = filter.value;
-    let n=0;
-    inhalt.querySelectorAll(".spiel").forEach(k => {
-      const s=spiele.find(s=>s.id===+k.dataset.id);
-      if(!s)return;
-      const h=team(s.heim),g=team(s.gast);
-      k.hidden=!passtSpiel(filter.value,suche.value,spielStatus(s),[h.name,h.kurz,g.name,g.kurz].join(" "));
-      if(!k.hidden)n++;
-    });
-    inhalt.querySelectorAll(".spiel-gruppe").forEach(g=>g.hidden=!g.querySelector(".spiel:not([hidden])"));
-    $("#spiel-anzahl").textContent=`${n} von ${spiele.length} Spielen`; $("#spiel-leer").hidden=n>0;
+  const d=daten(), st=ZUSTAND.spieltag[d.liga]??d.aktueller_spieltag;
+  const spiele=d.spiele.filter(s=>s.st===st).sort((a,b)=>a.anstoss.localeCompare(b.anstoss)||a.id-b.id);
+  const gruppen=new Map();
+  spiele.forEach(s=>{const tag=new Date(s.anstoss).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});if(!gruppen.has(tag))gruppen.set(tag,[]);gruppen.get(tag).push(s);});
+  const filter=[["alle","Alle"],["offen","Ausstehend"],["live","Live"],["beendet","Beendet"]];
+  const nLive=spiele.filter(s=>spielStatus(s)==="live").length;
+  const nFertig=spiele.filter(s=>s.beendet).length;
+  inhalt.innerHTML=`
+    <section class="score-round"><button data-st="${st-1}" ${st<=1?"disabled":""} aria-label="Vorheriger Spieltag">‹</button><div><label for="runde">SPIELTAG</label><select id="runde">${Array.from({length:d.spieltage},(_,i)=>`<option value="${i+1}" ${i+1===st?"selected":""}>${i+1}. Spieltag${i+1===d.aktueller_spieltag?" · aktuell":""}</option>`).join("")}</select><small>${nFertig} von ${spiele.length} beendet${nLive?` · ${nLive} live`:""}</small></div><button data-st="${st+1}" ${st>=d.spieltage?"disabled":""} aria-label="Nächster Spieltag">›</button></section>
+    <div class="score-filterbar"><div class="score-segments" aria-label="Spielstatus">${filter.map(([v,n])=>`<button data-filter="${v}" aria-pressed="${v===ZUSTAND.spielfilter}">${n}</button>`).join("")}</div><button id="spiel-filter-toggle" class="score-search-button" aria-expanded="${ZUSTAND.filterOffen}" aria-controls="spiel-filter-panel" aria-label="Verein suchen">Suche</button></div>
+    <div id="spiel-filter-panel" class="score-search-panel" ${ZUSTAND.filterOffen?"":"hidden"}><label for="spiel-suche">Vereinsname</label><input id="spiel-suche" type="search" placeholder="Verein eingeben" value="${esc(ZUSTAND.spielsuche)}"><button id="suche-reset">Löschen</button></div>
+    <div class="score-list-caption"><span id="spiel-anzahl" role="status"></span><span>1 Heim · X Remis · 2 Gast</span></div>
+    <div class="score-feed">${[...gruppen].map(([tag,liste])=>`<section class="score-day"><h2>${esc(tag)}</h2><div class="score-day-list">${liste.map(spielZeile).join("")}</div></section>`).join("")}</div>
+    <div class="score-empty" id="spiel-leer" hidden>Keine passenden Spiele.</div>
+    <details class="score-highlights"><summary>Spieltag-Highlights</summary>${highlights(spiele)||'<p class="small muted">Keine Highlights verfügbar.</p>'}</details>`;
+  const suche=$("#spiel-suche");
+  const anwenden=()=>{
+    ZUSTAND.spielsuche=suche.value;let n=0;
+    inhalt.querySelectorAll(".score-match").forEach(k=>{const s=spiele.find(s=>s.id===+k.dataset.match);if(!s)return;const h=team(s.heim),g=team(s.gast);k.hidden=!passtSpiel(ZUSTAND.spielfilter,suche.value,spielStatus(s),[h.name,h.kurz,g.name,g.kurz].join(" "));if(!k.hidden)n++;});
+    inhalt.querySelectorAll(".score-day").forEach(g=>g.hidden=!g.querySelector(".score-match:not([hidden])"));
+    $("#spiel-anzahl").textContent=`${n} von ${spiele.length} Spielen`;$("#spiel-leer").hidden=n>0;
+    inhalt.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===ZUSTAND.spielfilter)));
   };
-  suche.addEventListener("input",anwenden);filter.addEventListener("change",anwenden);anwenden();
+  suche.addEventListener("input",anwenden);$("#suche-reset").addEventListener("click",()=>{suche.value="";anwenden();suche.focus();});
+  $("#spiel-filter-toggle").addEventListener("click",()=>{ZUSTAND.filterOffen=!ZUSTAND.filterOffen;$("#spiel-filter-panel").hidden=!ZUSTAND.filterOffen;$("#spiel-filter-toggle").setAttribute("aria-expanded",String(ZUSTAND.filterOffen));if(ZUSTAND.filterOffen)suche.focus();else{suche.value="";anwenden();}});
+  inhalt.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{ZUSTAND.spielfilter=b.dataset.filter;anwenden();}));
   $("#runde").addEventListener("change",e=>{ZUSTAND.spieltag[d.liga]=+e.target.value;zeichne();});
-  inhalt.querySelectorAll("[data-spring]").forEach((b) => b.addEventListener("click", () => {
-    const karte = inhalt.querySelector(`.spiel[data-id="${b.dataset.spring}"]`);
-    if (!karte) return;
-    suche.value=""; filter.value="alle"; anwenden();
-    const det = karte.querySelector("details.mehr");
-    if (det) det.open = true;
-    karte.scrollIntoView({ behavior: "smooth", block: "start" });
-  }));
-  inhalt.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", () => {
-    ZUSTAND.spieltag[d.liga] = +b.dataset.st; zeichne();
-  }));
-  inhalt.querySelectorAll("details.mehr").forEach((det) => det.addEventListener("toggle", () => {
-    const id = +det.closest(".spiel").dataset.id;
-    det.open ? ZUSTAND.offen.add(id) : ZUSTAND.offen.delete(id);
-  }));
+  inhalt.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>{ZUSTAND.spieltag[d.liga]=+b.dataset.st;zeichne();}));
+  inhalt.querySelectorAll("[data-match],[data-spring]").forEach(b=>b.addEventListener("click",()=>{ZUSTAND.matchScroll=scrollY;ZUSTAND.detailOffen=new Set();ZUSTAND.matchId=+(b.dataset.match||b.dataset.spring);zeigeAnsicht("match");$("#match-zurueck")?.focus({preventScroll:true});}));
+  anwenden();
+}
+
+function zeichneMatch() {
+  const s=daten().spiele.find(s=>s.id===ZUSTAND.matchId);
+  if(!s){zeigeAnsicht("spieltag");return;}
+  const h=team(s.heim),g=team(s.gast);
+  ZUSTAND.offen.add(s.id);
+  inhalt.innerHTML=`<button class="score-back" id="match-zurueck">‹ Alle Spiele</button><div class="score-detail-caption">${esc(h.name)} – ${esc(g.name)}</div><div class="score-detail">${spielKarte(s)}</div>`;
+  inhalt.querySelectorAll("[data-detail]").forEach(el=>el.addEventListener("toggle",()=>{if(!el.isConnected)return;ZUSTAND.detailOffen ||= new Set();el.open?ZUSTAND.detailOffen.add(+el.dataset.detail):ZUSTAND.detailOffen.delete(+el.dataset.detail);}));
+  $("#match-zurueck").addEventListener("click",()=>{const id=ZUSTAND.matchId,y=ZUSTAND.matchScroll;zeigeAnsicht("spieltag",false);scrollTo({top:y});inhalt.querySelector(`[data-match="${id}"]`)?.focus({preventScroll:true});});
 }
 
 function zonenKlasse(d, platz) {
@@ -690,13 +673,16 @@ function zeichneTabelle() {
     <td class="l"><div class="form" style="margin:0">${z.form.map((f) => `<span class="${f.e}" data-tip="${esc(f.txt)}">${f.e}</span>`).join("")}</div></td>
     <td>${z.tore}:${z.gegentore}</td><td><b>${z.pkt}</b></td></tr>`).join("");
 
+  const modi=[["aktuell","Aktuell"],["prognose","Saisonprognose"],["form","Form"]];
   inhalt.innerHTML = `
+    <div class="score-segments score-table-switch" aria-label="Tabellenansicht">${modi.map(([v,n])=>`<button data-tabellenmodus="${v}" aria-pressed="${ZUSTAND.tabellenmodus===v}">${n}</button>`).join("")}</div>
+    <section data-tabellenpanel="aktuell">
     <div class="abschnitt"><h3>Aktuelle Tabelle ${liveAktiv ? '<span class="badge live">Live</span>' : ""}</h3>
       <span class="small muted">${liveAktiv ? "laufende Spiele mit aktuellem Stand" : ""}</span></div>
     <div class="card tabelle-wrap"><table class="t">
       <thead><tr><th>#</th><th class="l">Team</th><th>Sp</th><th>S</th><th>U</th><th>N</th><th>Tore</th><th>Diff</th><th>Pkt</th></tr></thead>
-      <tbody>${zeilenJetzt}</tbody></table></div>
-    <div class="abschnitt"><h3>Tabellenprognose ${simLive ? '<span class="badge live">Live</span>' : ""}</h3>
+      <tbody>${zeilenJetzt}</tbody></table></div></section>
+    <section data-tabellenpanel="prognose"><div class="abschnitt"><h3>Tabellenprognose ${simLive ? '<span class="badge live">Live</span>' : ""}</h3>
       <span class="small muted">${simLive ? `Live neu simuliert (${LIVE_SIMULATIONEN.toLocaleString("de")} Durchläufe), ${ZUSTAND.liveStand.toLocaleTimeString("de")}` : `${(d.simulationen || 10000).toLocaleString("de")} simulierte Restsaisons, Stand ${datum(d.stand)}`}</span></div>
     <p class="hinweis">Wahrscheinlichkeit für jede Zone am Saisonende. Rechts die Verteilung über alle Plätze (links = Platz 1); dunkler = wahrscheinlicher.</p>
     <div class="card tabelle-wrap"><table class="t">
@@ -704,10 +690,12 @@ function zeichneTabelle() {
       <tbody>${zeilenProg}</tbody></table></div>
     ${d.simulation_sensitivitaet && !simLive ? `<details class="mehr card"><summary>Wie empfindlich ist die Tabellenprognose?</summary><div class="mehr-inhalt"><p class="small">Zusätzliche ${(d.sensitivitaet_n || 20000).toLocaleString("de")} Simulationen mit gemeinsamem Stärke-Schock je Team (Sigma ${zahl(d.sensitivitaet_sigma,2)}). Szenarioanalyse, kein kalibriertes Konfidenzintervall.</p><div class="tabelle-wrap"><table class="t"><thead><tr><th class="l">Team</th><th>Ø Punkte Basis</th><th>Ø Punkte Szenario</th>${zonen.map(z=>`<th>${esc(z)} Δ</th>`).join("")}</tr></thead><tbody>${sortiert.filter(id=>d.simulation_sensitivitaet[id]).map(id=>{const a=sim[id],b=d.simulation_sensitivitaet[id];return `<tr><td class="l">${esc(team(id).kurz)}</td><td>${zahl(a.punkte_schnitt,1)}</td><td>${zahl(b.punkte_schnitt,1)}</td>${zonen.map(z=>`<td>${zahl(100*(b.zonen[z]-a.zonen[z]),1)} PP</td>`).join("")}</tr>`}).join("")}</tbody></table></div></div></details>` : ""}
     <p class="hinweis small" style="margin-top:6px">Restprogramm: durchschnittlicher Elo-Wert der verbleibenden Gegner. „schwer“ / „leicht“ = oberstes / unterstes Viertel der Liga.</p>
-    <div class="abschnitt"><h3>Formtabelle</h3><span class="small muted">nur die letzten 5 Spiele</span></div>
+    </section><section data-tabellenpanel="form"><div class="abschnitt"><h3>Formtabelle</h3><span class="small muted">nur die letzten 5 Spiele</span></div>
     <div class="card tabelle-wrap"><table class="t">
       <thead><tr><th>#</th><th class="l">Team</th><th class="l">Form</th><th>Tore</th><th>Pkt</th></tr></thead>
-      <tbody>${zeilenForm}</tbody></table></div>`;
+      <tbody>${zeilenForm}</tbody></table></div></section>`;
+  const umschalten=()=>{inhalt.querySelectorAll("[data-tabellenpanel]").forEach(el=>el.hidden=el.dataset.tabellenpanel!==ZUSTAND.tabellenmodus);inhalt.querySelectorAll("[data-tabellenmodus]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.tabellenmodus===ZUSTAND.tabellenmodus)));};
+  inhalt.querySelectorAll("[data-tabellenmodus]").forEach(el=>el.addEventListener("click",()=>{ZUSTAND.tabellenmodus=el.dataset.tabellenmodus;umschalten();}));umschalten();
 }
 
 function eloChart(t) {
@@ -1188,7 +1176,7 @@ function zeichneTipprunde() {
   const ersterOffener = Math.min(...d.spiele.filter((s) => s.prognose && new Date(s.anstoss) > Date.now()).map((s) => s.st), d.spieltage);
   const st = (ZUSTAND.tippSt ||= {})[d.liga] ?? ersterOffener;
   const spiele = d.spiele.filter((s) => s.st === st).sort((a, b) => a.anstoss.localeCompare(b.anstoss) || a.id - b.id);
-  const offen = spiele.filter((s) => s.prognose && !s.beendet && !s.live);
+  const offen = spiele.filter((s) => s.prognose && !s.beendet && !s.live && new Date(s.anstoss).getTime() > Date.now());
   const tipps = new Map(offen.map((s) => [s.id, besterTipp(s, r)]));
   const summe = [...tipps.values()].reduce((x, t) => x + t.erw, 0);
   const mitMarkt = [...tipps.values()].filter((t) => t.quelle === "Buchmacher").length;
@@ -1246,8 +1234,7 @@ function zeichneTipprunde() {
       </div>
     </details>
 
-    <div class="abschnitt"><h3>Bonusfragen</h3><span class="small muted">Saisonende, aus ${(d.simulationen || 10000).toLocaleString("de")} Simulationen</span></div>
-    ${bonusfragen(d)}`;
+    <details class="score-highlights" id="bonus-details" ${ZUSTAND.bonusOffen?"open":""}><summary>Bonusfragen zur Saison</summary><p class="small muted">Aus ${(d.simulationen || 10000).toLocaleString("de")} Simulationen</p>${bonusfragen(d)}</details>`;
 
   // Bedienung
   const neu = (aenderung) => {
@@ -1272,17 +1259,21 @@ function zeichneTipprunde() {
   det.addEventListener("toggle", () => { ZUSTAND.regelOffen = det.open; });
   inhalt.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", () => { ZUSTAND.tippSt[d.liga] = +b.dataset.st; zeichne(); }));
   $("#tz-kopieren")?.addEventListener("click", (e) => kopiere(text, e.currentTarget));
+  $("#bonus-details")?.addEventListener("toggle",e=>{if(e.currentTarget.isConnected) ZUSTAND.bonusOffen=e.currentTarget.open;});
   ladeTorjaeger(d);
 }
 
 function zeichne() {
   if (!daten()) return;
-  document.querySelectorAll("#ligen button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.l===ZUSTAND.liga)));
-  document.querySelectorAll("#ansichten button[data-a]").forEach(b=>{if(b.dataset.a===ZUSTAND.ansicht)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+  const analyse=["teams","statistik","treffer"].includes(ZUSTAND.ansicht);
+  const haupt=analyse?"analyse":ZUSTAND.ansicht==="match"?"spieltag":ZUSTAND.ansicht;
+  document.querySelectorAll("#ligen button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===ZUSTAND.liga)));
+  document.querySelectorAll("#ansichten button[data-a]").forEach(b=>{if(b.dataset.a===haupt)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
   $("#seiten-titel").textContent=ANSICHTEN[ZUSTAND.ansicht];
   $("#seiten-liga").textContent=daten().name;
-  $("#nav-more").classList.toggle("aktiv",["teams","statistik","treffer"].includes(ZUSTAND.ansicht));
-  ({ uebersicht: zeichneUebersicht, spieltag: zeichneSpieltag, tabelle: zeichneTabelle, teams: zeichneTeams, treffer: zeichneTreffer, tipprunde: zeichneTipprunde, statistik: zeichneStatistik })[ZUSTAND.ansicht]();
+  inhalt.dataset.ansicht=ZUSTAND.ansicht;
+  ({spieltag:zeichneSpieltag,match:zeichneMatch,tipprunde:zeichneTipprunde,tabelle:zeichneTabelle,analyse:zeichneAnalyse,teams:zeichneTeams,treffer:zeichneTreffer,statistik:zeichneStatistik})[ZUSTAND.ansicht]();
+  if(analyse){const b=document.createElement("button");b.className="score-back";b.textContent="‹ Analyse";b.addEventListener("click",()=>zeigeAnsicht("analyse"));inhalt.prepend(b);}
 }
 
 /* Hinweise (data-tip): am PC beim Drüberfahren, am Handy beim Antippen – überall gleich.
@@ -1317,12 +1308,12 @@ function bindeTooltips() {
 
 /* ---------- Start ---------- */
 function speichereWahl() {
-  try { localStorage.setItem("fp-wahl", JSON.stringify({ liga: ZUSTAND.liga, ansicht: ZUSTAND.ansicht, layout: 2 })); } catch { /* egal */ }
+  try { localStorage.setItem("fp-wahl", JSON.stringify({ liga: ZUSTAND.liga, ansicht: ZUSTAND.ansicht==="match"?"spieltag":ZUSTAND.ansicht, layout: 3 })); } catch { /* egal */ }
 }
 async function wechsleLiga(liga) {
   if (!ZUSTAND.index?.ligen.some(l => l.id === liga)) return;
   const generation = ++ligaGeneration;
-  ZUSTAND.liga = liga; ZUSTAND.team = null; speichereWahl();
+  ZUSTAND.liga = liga; ZUSTAND.team = null; if(ZUSTAND.ansicht==="match"){ZUSTAND.ansicht="spieltag";ZUSTAND.matchId=null;} speichereWahl();
   document.querySelectorAll("#ligen button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === liga)));
   if (!ZUSTAND.daten[liga]) {
     inhalt.innerHTML = '<div class="card leer" role="status">Liga wird geladen …</div>';
@@ -1432,23 +1423,18 @@ async function start() {
     $("#start-neu").addEventListener("click", () => location.reload());
     return;
   }
-  ladeJson("data/trefferquote.json").then((x) => { ZUSTAND.treffer = x; if (["treffer","uebersicht"].includes(ZUSTAND.ansicht)) zeichne(); }).catch(() => {});
-  ladeJson("data/backtest.json").then((x) => { ZUSTAND.backtest = x; if (["treffer","uebersicht"].includes(ZUSTAND.ansicht)) zeichne(); }).catch(() => {});
+  ladeJson("data/trefferquote.json").then((x) => { ZUSTAND.treffer = x; if (["treffer","analyse"].includes(ZUSTAND.ansicht)) zeichne(); }).catch(() => {});
+  ladeJson("data/backtest.json").then((x) => { ZUSTAND.backtest = x; if (["treffer","analyse"].includes(ZUSTAND.ansicht)) zeichne(); }).catch(() => {});
   setzeStand();
   if (!Array.isArray(ZUSTAND.index.ligen)) { inhalt.textContent = "Ungültige Ligadaten."; return; }
   $("#ligen").innerHTML = ZUSTAND.index.ligen.map((l) => `<button data-l="${l.id}" aria-pressed="false">${esc(l.name)}</button>`).join("");
   $("#ligen").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) wechsleLiga(b.dataset.l); });
-  $("#ansichten").addEventListener("click", e=>{
-    const b=e.target.closest("button"); if(!b)return;
-    if(b.id==="nav-more"){const offen=$("#ansichten").classList.toggle("mehr-offen");b.setAttribute("aria-expanded",String(offen));return;}
-    if(b.dataset.a)zeigeAnsicht(b.dataset.a);
-  });
-  $(".brand").addEventListener("click",e=>{e.preventDefault();zeigeAnsicht("uebersicht");});
-  document.addEventListener("click",e=>{if(!$("#ansichten").contains(e.target)){$("#ansichten").classList.remove("mehr-offen");$("#nav-more").setAttribute("aria-expanded","false");}});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape" && $("#ansichten").classList.contains("mehr-offen")){$("#ansichten").classList.remove("mehr-offen");$("#nav-more").setAttribute("aria-expanded","false");$("#nav-more").focus();}});
+  $("#ansichten").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(b)zeigeAnsicht(b.dataset.a);});
+  $(".brand").addEventListener("click",e=>{e.preventDefault();zeigeAnsicht("spieltag");});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ZUSTAND.ansicht==="match")$("#match-zurueck")?.click();});
   let wahl = {};
   try { wahl = JSON.parse(localStorage.getItem("fp-wahl") || "{}"); } catch { /* egal */ }
-  if (wahl?.layout===2 && Object.hasOwn(ANSICHTEN,wahl.ansicht)) ZUSTAND.ansicht=wahl.ansicht;
+  if (wahl?.layout===3 && Object.hasOwn(ANSICHTEN,wahl.ansicht) && wahl.ansicht!=="match") ZUSTAND.ansicht=wahl.ansicht;
   if (!ZUSTAND.index.ligen?.length) { inhalt.textContent = "Keine Ligen verfügbar."; return; }
   const liga = ZUSTAND.index.ligen.some((l) => l.id === wahl?.liga) ? wahl.liga : ZUSTAND.index.ligen[0].id;
   await wechsleLiga(liga);

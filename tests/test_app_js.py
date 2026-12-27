@@ -120,3 +120,24 @@ def test_dashboard_auswahl_und_filter():
         filter:[passtSpiel("alle"," BAYERN ","offen","FC Bayern"),passtSpiel("live","","offen","FC Bayern"),passtSpiel("offen","Dortmund","offen","FC Bayern")]}));
     """
     assert _node(js) == {"live":[2],"offen":[3,4],"filter":[True,False,False]}
+
+
+def test_scoreboard_zeigt_keinen_tipp_nach_anpfiff():
+    src = APP.read_text(encoding="utf-8")
+    fn = re.search(r"^function spielKurz\(.*?^}", src, re.S | re.M).group(0)
+    js = fn + """
+      const nun=Date.parse("2026-12-27T18:00:00Z");
+      const b=s=>({tipp:[2,1],p:[0.5,0.3,0.2]}), l=s=>({p:[0.7,0.2,0.1]});
+      const basis={anstoss:"2026-12-28T18:00:00Z",prognose:{}};
+      console.log(JSON.stringify([
+        spielKurz(basis,nun,b,l),
+        spielKurz({...basis,anstoss:"2026-12-26T18:00:00Z"},nun,b,l),
+        spielKurz({...basis,live:true,erg:[1,0]},nun,b,l),
+        spielKurz({...basis,beendet:true,erg:[3,2],prognose_vorher:{tipprunde:{tipp:[2,1]}}},nun,b,l)
+      ]));
+    """
+    a,b,c,d=_node(js)
+    assert a["wert"]=="2:1" and a["label"]=="Tipp"
+    assert b["p"] is None and b["status"]=="Status offen"
+    assert c["wert"]=="1:0" and c["label"]=="Spielstand"
+    assert d["wert"]=="3:2" and d["tipp"]=="2:1" and d["p"] is None

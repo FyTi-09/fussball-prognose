@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#123c35">
+  <meta name="theme-color" content="#161925">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Prognose">
@@ -17,43 +17,19 @@
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-  <div class="wrap app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#inhalt" data-a="uebersicht"><span class="brand-mark" aria-hidden="true"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M7 12l3 3 7-7"/></svg></span><span>Fußball<span class="brand-sub">PROGNOSE</span></span></a>
-      <nav class="tabs ansicht" id="ansichten" aria-label="Hauptnavigation">
-        <span class="nav-caption">MENÜ</span>
-        <button data-a="uebersicht" aria-current="page"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Übersicht</span></button>
-        <button data-a="spieltag"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 9h16M9 3v4M15 3v4"/></svg><span>Spiele</span></button>
-        <button data-a="tipprunde"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg><span>Tippen</span></button>
-        <button data-a="tabelle"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Tabelle</span></button>
-        <span class="nav-caption nav-extra">ANALYSE</span>
-        <div class="nav-extra" id="nav-extra"><button data-a="teams"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg><span>Teams</span></button>
-          <button data-a="statistik"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg><span>Statistik</span></button>
-          <button data-a="treffer"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 10v4"/></svg><span>Trefferquote</span></button></div>
-        <button id="nav-more" aria-expanded="false" aria-controls="nav-extra"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.1M12 12h.1M19 12h.1"/></svg><span>Mehr</span></button>
-      </nav>
-      <div class="sidebar-note">Statistische Prognosen<br>Keine Ergebnisgarantie.</div>
-    </aside>
-    <div class="workspace">
-      <header class="top">
-        <div><p class="eyebrow" id="seiten-liga">Fußball-Prognose</p><h1 id="seiten-titel">Übersicht</h1><div class="stand" id="stand" role="status">Daten werden geladen …</div></div>
-        <div class="kopf-knoepfe">
-          <button class="icon-btn" id="installieren" hidden>App</button>
-          <button class="icon-btn" id="theme" title="Hell/Dunkel umschalten" aria-label="Hell/Dunkel umschalten">◐</button>
-        </div>
-      </header>
-      <nav class="tabs ligen" id="ligen" aria-label="Liga auswählen"></nav>
-      <div class="card install-hilfe" id="install-hilfe" hidden></div>
-      <div class="meldung" id="meldung" role="status" hidden></div>
-      <main id="inhalt" tabindex="-1"><div class="card leer" role="status">Daten werden geladen …</div></main>
-      <footer>
+  <header class="score-header"><div class="score-header-inner">
+  <a class="brand score-brand" href="#inhalt" aria-label="Fußball-Prognose Startseite"><span class="score-mark">FP<span>.</span></span><span class="score-wordmark">FUSSBALL<span>PROGNOSE</span></span></a>
+  <div class="score-header-right"><button class="score-header-button" id="installieren" hidden>App</button><button class="score-header-button" id="theme" title="Hell/Dunkel umschalten" aria-label="Hell/Dunkel umschalten">◐</button></div></div>
+  <nav id="ansichten" class="score-nav" aria-label="Hauptnavigation"><button data-a="spieltag" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Spiele</span></button><button data-a="tipprunde"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M5 15l4-4 4 2 6-7M15 6h4v4"/></svg><span>Tippcenter</span></button><button data-a="tabelle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M4 14h16M8 4v16"/></svg><span>Tabelle</span></button><button data-a="analyse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg><span>Analyse</span></button></nav></header>
+  <div class="score-content"><nav id="ligen" class="score-leagues" aria-label="Liga auswählen"></nav>
+  <div class="score-page-head"><div><p id="seiten-liga" class="score-kicker">WETTBEWERB</p><h1 id="seiten-titel">Spiele</h1></div><div class="score-freshness" id="stand" role="status">Lädt …</div></div>
+  <div class="card install-hilfe" id="install-hilfe" hidden></div><div class="meldung" id="meldung" role="status" hidden></div>
+  <main id="inhalt" tabindex="-1"><div class="score-empty" role="status">Spiele werden geladen …</div></main><footer>
       Prognosen aus einem statistischen Modell (Dixon-Coles-Poisson über 1. BL, 2. BL und 3. Liga,
       Elo-Rating, Simulation der Restsaison). Daten: OpenLigaDB, football-data.co.uk und je nach Einrichtung
       The Odds API, API-Football und Google News. KI-Inhalte sind gekennzeichnet und können Fehler enthalten.
       Fußball bleibt Zufall – keine Wettempfehlung.
-    </footer>
-    </div>
-  </div>
+    </footer></div>
   <div class="tooltip" id="tooltip"></div>
   <script src="live-math.js"></script>
   <script src="app.js"></script>
