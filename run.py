@@ -75,6 +75,8 @@ def main() -> int:
         print("3) Rückwärtstest (entscheidet, welche Einflüsse helfen) …")
         backtest.lauf(bestand, markt, xg_daten=xg.lade(bestand, erneuern=True))
         einst = lade_einstellungen()
+    if einst is None:
+        einst = {"merkmale": [], "quoten_gewicht": 0.0, "halbwertszeit": config.HALBWERTSZEIT_TAGE}
     print(f"   Aktive Einflüsse: {einst['merkmale'] or 'keine'}, Quoten-Gewicht: {einst['quoten_gewicht']}, "
           f"Halbwertszeit: {einst.get('halbwertszeit', config.HALBWERTSZEIT_TAGE)} Tage")
 

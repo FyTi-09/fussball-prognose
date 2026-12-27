@@ -792,6 +792,16 @@ function zeichneTreffer() {
       ${kal ? `<p class="small">Kalibrierung der Endprognose: nahe der Diagonalen = verlässlich; Punktgröße = Stichprobe.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px">${kal.map((b,i) => plot(b,["Heimsieg","Remis","Auswärtssieg"][i])).join("")}</div>` : ""}
       </div></details>`;
   }
+  const fair = tq?.fair_je_liga?.[d.liga] || {};
+  const horizon = tq?.horizonte_je_liga?.[d.liga] || {};
+  const fairRows = Object.entries(fair).map(([name,v]) => `<tr><td class="l">${esc(name)}</td><td>${v.basis.n}</td><td>${zahl(v.basis.punkte_schnitt,3)}</td><td>${zahl(v.variante.punkte_schnitt,3)}</td><td>${v.punkte_delta_ci95 ? v.punkte_delta_ci95.map(x=>zahl(x,3)).join(" bis ") : "zu wenig Wochen"}</td></tr>`).join("");
+  const horizonRows = Object.entries(horizon).flatMap(([h,vs]) => Object.entries(vs).map(([name,v]) => `<tr><td class="l">${esc(h)}</td><td>${esc(name)}</td><td>${v.n}</td><td>${zahl(v.punkte_schnitt,3)}</td><td>${v.logloss == null ? "–" : zahl(v.logloss,4)}</td></tr>`)).join("");
+  technik += `<details class="mehr card technik"><summary>Faire Vergleiche und Prognosezeitpunkt</summary><div class="mehr-inhalt">
+    <p class="small">Paarweiser Vergleich auf identischen Spielen. 95%-Intervall der Punktedifferenz per Wochen-Block-Bootstrap (ab acht Wochen); keine Garantie zukünftiger Leistung.</p>
+    ${fairRows ? `<div class="tabelle-wrap"><table class="t"><thead><tr><th>Variante</th><th>n</th><th>Endprognose</th><th>Variante</th><th>95%-Intervall Δ</th></tr></thead><tbody>${fairRows}</tbody></table></div>` : "<p>Keine gepaarten Daten.</p>"}
+    <p class="small">Nur tatsächlich gespeicherte Vor-Anpfiff-Stände; die Stichproben der Zeitfenster können sich unterscheiden.</p>
+    ${horizonRows ? `<div class="tabelle-wrap"><table class="t"><thead><tr><th>Zeitfenster</th><th>Variante</th><th>n</th><th>Ø Punkte</th><th>Log-Loss</th></tr></thead><tbody>${horizonRows}</tbody></table></div>` : "<p>Noch keine zeitbezogenen Daten.</p>"}
+    <p class="small">Historische CSV-Quoten besitzen keinen durchgängigen Abrufzeitnachweis. Rückwärtstest und tatsächlich archivierte Prognosen daher getrennt interpretieren.</p></div></details>`;
   // Einmalige historische Versuche (nicht aktuelle Testwerte).
   // Eingebaut wird nur, was mehr Punkte bringt.
   const versuche = [

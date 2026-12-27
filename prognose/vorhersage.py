@@ -122,7 +122,7 @@ def zerlege(modell: Modell, s: Spiel, xh=None, xg=None) -> dict:
     if xh is not None and len(modell.beta):
         wirkung = [(name, float(xh[k] * modell.beta[k]), float(xg[k] * modell.beta[k]))
                    for k, name in enumerate(modell.merkmale)]
-        wirkung = [w for w in wirkung if abs(w[1]) + abs(w[2]) > 0.005]
+        # Auch kleine Beiträge behalten, damit die Zerlegung vollständig bleibt.
         wirkung.sort(key=lambda w: abs(w[1]) + abs(w[2]), reverse=True)
         for name, a, b in wirkung[:4]:
             faktoren.append((f"einfluss_{name}", a, b, None))

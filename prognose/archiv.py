@@ -19,6 +19,9 @@ from __future__ import annotations
 import json
 import os
 import hashlib
+from datetime import datetime
+import random
+import math
 
 from . import config
 from .bewertung import grundregel, kennzahlen
@@ -36,7 +39,9 @@ def lade() -> dict[str, dict]:
 
 def speichere(archiv: dict):
     DATEI.parent.mkdir(parents=True, exist_ok=True)
-    DATEI.write_text(json.dumps(archiv, ensure_ascii=False, indent=0), encoding="utf-8")
+    tmp = DATEI.with_suffix('.tmp')
+    tmp.write_text(json.dumps(archiv, ensure_ascii=False, indent=0), encoding="utf-8")
+    tmp.replace(DATEI)
 
 
 def aktualisiere(bestand: Datenbestand, prognosen: dict[int, dict], ki: dict[str, dict]) -> dict:
@@ -105,6 +110,10 @@ def auswertung(bestand: Datenbestand, archiv: dict) -> dict:
         return aus
 
     erg["gesamt"] = sammle(lambda e: True)
+    erg['fair'] = faire_auswertung(zeilen)
+    erg['horizonte'] = horizont_auswertung(zeilen)
+    erg['fair_je_liga'] = {l: faire_auswertung([(e,s) for e,s in zeilen if e['liga']==l]) for l in config.LIGEN}
+    erg['horizonte_je_liga'] = {l: horizont_auswertung([(e,s) for e,s in zeilen if e['liga']==l]) for l in config.LIGEN}
     for liga in config.LIGEN:
         erg["je_liga"][liga] = sammle(lambda e, l=liga: e["liga"] == l)
     # die letzten Spiele zum Durchsehen
@@ -116,3 +125,60 @@ def auswertung(bestand: Datenbestand, archiv: dict) -> dict:
                   if v in e["varianten"] and e["varianten"][v].get("tipp")},
     } for e, s in zeilen[:120]]
     return erg
+
+
+def _zeile(v, s):
+    return {"p": v.get("p"), "tipp": v["tipp"], "h": s.tore_heim, "g": s.tore_gast}
+
+
+def faire_auswertung(zeilen):
+    """Paarweise Vergleiche auf exakt derselben Spielmenge."""
+    from .bewertung import kicktipp_punkte
+    erg = {}
+    for name in VARIANTEN:
+        if name == 'endprognose':
+            continue
+        paare = [(e['varianten']['endprognose'], e['varianten'][name], s) for e,s in zeilen
+                 if e.get('varianten',{}).get('endprognose',{}).get('tipp') and e['varianten'].get(name,{}).get('tipp')]
+        if not paare:
+            continue
+        a = [_zeile(x,s) for x,y,s in paare]
+        b = [_zeile(y,s) for x,y,s in paare]
+        # Block-Bootstrap nach ISO-Woche berücksichtigt gemeinsame Spieltags-Effekte.
+        gruppen = {}
+        for x,y,s in paare:
+            k = s.anstoss.isocalendar()[:2]
+            gruppen.setdefault(k, []).append(kicktipp_punkte(y['tipp'],s.tore_heim,s.tore_gast)-kicktipp_punkte(x['tipp'],s.tore_heim,s.tore_gast))
+        bloecke = list(gruppen.values())
+        ci = None
+        if len(bloecke) >= 8:
+            rng = random.Random(42)
+            werte = []
+            for _ in range(1000):
+                sample = rng.choices(bloecke,k=len(bloecke))
+                werte.append(sum(map(sum,sample))/sum(map(len,sample)))
+            werte.sort()
+            ci = [round(werte[25],4),round(werte[974],4)]
+        erg[name] = {'basis': kennzahlen(a), 'variante': kennzahlen(b), 'punkte_delta_ci95': ci, 'wochen':len(bloecke)}
+    return erg
+
+
+def horizont_auswertung(zeilen):
+    """Nur nachweislich vor Anpfiff gespeicherte Snapshots; keine Rückdatierung."""
+    gruppen = {}
+    for e,s in zeilen:
+        for name, snap in e.get('snapshots',{}).items():
+            try:
+                zeit = datetime.fromisoformat(snap['zeit'])
+                h = (s.anstoss-zeit).total_seconds()/3600
+            except (TypeError, ValueError, KeyError):
+                continue
+            if h <= 0:
+                continue
+            k = 'unter_1h' if h <= 1 else '1_bis_6h' if h <= 6 else '6_bis_24h' if h <= 24 else 'ueber_24h'
+            if k != name:
+                continue
+            for v, p in snap.get('varianten',{}).items():
+                if p.get('tipp'):
+                    gruppen.setdefault(k,{}).setdefault(v,[]).append(_zeile(p,s))
+    return {k:{v:kennzahlen(z) for v,z in varianten.items()} for k,varianten in gruppen.items()}
