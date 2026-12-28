@@ -35,7 +35,7 @@ def kandidaten(d, name, ensemble, marktphasen):
         m=bivariates_poisson(lam,mu,c)
         aus[f"bivariat_{int(c*100)}"]=passe_matrix_an(m,markt) if markt else m
     for n,m in d.get("alternative_matrix",{}).items():
-        if n=="xg120" and d["liga"]=="bl3":
+        if n=="xg120" and not d.get("xg_liga"):
             continue
         for w in (.5,1.):
             x=(1-w)*basis+w*m
@@ -98,4 +98,39 @@ def lauf(datensaetze, name, ensemble, opt_saisons, test_saison, marktphasen=None
             v["test"]=vergleiche(zeilen[n].get(test_saison,[]))
         aus[liga]={"auswahl":gewählt,"varianten":details,"test_saison":test_saison,
                    "status":"nur_retrospektiv","min_spiele":MIN_SPIELE,"min_vorteil":MIN_PLUS}
+    return aus
+
+
+def exaktvergleich(daten, name, opt_saisons, test_saison):
+    """Ergebnisverteilungen anhand der Log-Likelihood auf früheren Spielzeiten mischen."""
+    aus = {}
+    for liga in sorted({d["liga"] for d in daten}):
+        train, test = [], []
+        for d in daten:
+            if d["liga"] != liga or "dynamisch90" not in d.get("alternative_matrix", {}):
+                continue
+            basis = ergebnis_matrix(*d["var"][name])
+            alt = d["alternative_matrix"]["dynamisch90"]
+            if d.get("markt"):
+                basis, alt = (passe_matrix_an(m, d["markt"]) for m in (basis, alt))
+            h, g = d["h"], d["g"]
+            if d["saison"] in opt_saisons:
+                train.append([m[h,g] if max(h,g) < len(m) else 0 for m in (basis, alt)])
+            elif d["saison"] == test_saison:
+                test.append((basis, alt, h, g))
+        if len(train) < MIN_SPIELE or not test:
+            continue
+        a, b = np.asarray(train).T
+        gewicht = min((0., .25, .5, .75, 1.),
+                      key=lambda w: -np.log(np.maximum((1-w)*a + w*b, 1e-12)).mean())
+        def messung(w):
+            treffer, verlust = 0, 0.
+            for basis, alt, h, g in test:
+                m = (1-w)*basis + w*alt
+                treffer += int(np.unravel_index(m.argmax(), m.shape) == (h, g))
+                p = m[h,g] if max(h,g) < len(m) else 0
+                verlust -= math.log(max(p, 1e-12))
+            return {"treffer": treffer, "logloss": round(verlust/len(test), 4)}
+        aus[liga] = {"n": len(test), "training": len(train), "gewicht": gewicht,
+                     "basis": messung(0), "mischung": messung(gewicht)}
     return aus

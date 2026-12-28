@@ -184,3 +184,13 @@ Die ML-Varianten arbeiten ohne Marktquoten. Das Tippcenter nutzt verfügbare Quo
 Der zusätzliche xG-Wochenvergleich umfasst 294 gemeinsame Bundesliga-Partien in 33 Wochenblöcken. Gegenüber xG120 steigen die Punkte von 1,429 auf 1,469. Das näherungsweise 95%-Intervall der Differenz mit Wochenclustern beträgt −0,0265 bis +0,1082. Der Log-Loss steigt von 0,9799 auf 0,9826. Im Cache fehlen für die 2. Bundesliga passende historische Werte. Eine Freigabe lässt sich daraus nicht ableiten.
 
 Der nächste reguläre Lauf aktualisiert die Auswertung auf Version 8.
+
+## 4.8 · Überprüfbare Qualitätsziele
+
+Unter Analyse zeigt die Datenprüfung, welche der drei ML-Vergleiche abgeschlossen sind, wie viele Spiele in den nächsten 72 Stunden Marktquoten haben und für wie viele Saisonspiele xG vorliegen. Die Integration prüft alle drei ML-Ergebnisse. Der stündliche Lauf kann bei einem Ausfall der Forschungsmodelle weiterhin Tipps veröffentlichen.
+
+Für den exakten Spielstand wird eine Mischung aus Dixon-Coles und der dynamischen 90-Tage-Matrix auf früheren Spielzeiten nach dem Log-Loss der Torverteilung ausgewählt. Getestet wird auf dem jüngsten abgeschlossenen Jahr. Die Mischung bleibt experimentell.
+
+API-Football kann die xG-Abdeckung aller drei Ligen ergänzen. Nach den Live-Abfragen wird innerhalb des bestehenden Tageslimits eine Sammelabfrage für bereits zugeordnete Begegnungen versucht. Voraussetzung sind Status FT, passender Anpfiff, identischer Endstand und zwei verfügbare xG-Werte. Der historische Vergleich verwendet weiterhin den getrennten 11footy-Datensatz. Ab Minute 90 pausiert die Anzeige der Live-Siegchancen bis zur Bestätigung des Ergebnisses. Die Restzeit für Szenarien muss dann manuell gewählt werden.
+
+Für einen belastbaren Modellwechsel sind vollständige Zeitnachweise und neue, unabhängige Spiele erforderlich. Fehlende Daten, die 200 Trainingsspiele für das Personalmodell und die beiden Prüfphasen des adaptiven Modells werden getrennt von technischen Tests bewertet.

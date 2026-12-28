@@ -33,7 +33,7 @@ customElements.define("team-duell", class extends HTMLElement {
     this.innerHTML = `<details class="mehr card"><summary>Mannschaften vergleichen</summary>
       <div class="mehr-inhalt">${[0,1].map(i=>`<select aria-label="Verein ${i+1}">${ids.map((id,j)=>
         `<option value="${Number(id)}" ${i===j?"selected":""}>${esc(d.teams[id].kurz)}</option>`).join("")}</select>`).join("")}
-      <div aria-live="polite"></div><p class="small muted">xG und xGA · letzte 365 Tage, Halbwertszeit 120 Tage. Quelle 11footy (CC BY-NC 4.0). Fehlende Werte erscheinen als Strich.</p></div></details>`;
+      <div aria-live="polite"></div><p class="small muted">xG und xGA · letzte 365 Tage, Halbwertszeit 120 Tage. Quellen 11footy (CC BY-NC 4.0) und verfügbare Endwerte von API-Football. Fehlende Werte erscheinen als Strich.</p></div></details>`;
     this.onchange = () => {
       const paar = Array.from(this.querySelectorAll("select"), el=>Number(el.value));
       const teams = paar.map(id=>d.teams[id]);
@@ -95,12 +95,12 @@ function liveVersuch(sp, live) {
   const b = frischerStand(sp);
   const extra = Number.isInteger(b?.extra) && b.extra>0 ? b.extra : 0;
   const minute = live.minute + (b?.status==="2H" ? extra : 0);
-  const rest = Math.max(0,90-live.minute);
+  const rest = live.minute >= 90 ? "" : Math.round(90-live.minute);
   const feld = (name,key,value,max,step=1)=>`<label>${name} <input name="${key}" type="number" step="${step}" min="0" max="${max}" value="${value??""}" ${key.startsWith("x")?"":"required"}></label>`;
   return `<form class="live-test" data-match="${Number(sp.id)}">
     <strong>Experiment · eigene Annahmen</strong>
     <p>Gemeldete Zusatzminuten · ${extra||"–"}. Restzeit inklusive Nachspielzeit selbst wählen. Fehlende Karten starten bei 0. Leere xG-Felder bleiben unberücksichtigt.</p>
-    ${feld("Gespielt","minute",Math.round(minute),150)} ${feld("Restminuten","rest",Math.round(rest),100)}
+    ${feld("Gespielt","minute",Math.round(minute),150)} ${feld("Restminuten","rest",rest,100)}
     ${["Heim","Gast"].map((name,i)=>`<fieldset><legend>${name}</legend>
       ${feld("Rot","rot"+i,live.rot?.[i?"gast":"heim"]??0,5)}
       ${feld("xG","x"+i,b?.xg?.[i],30,.01)}
@@ -159,4 +159,18 @@ function marktZeiten(test) {
   return `<details><summary>Marktvergleich mit Abrufzeit · ${test.n} vollständige Spiele</summary>
     <p>Abdeckung zählt alle belegten Abrufe je Stichtag. Punkte und Log-Loss berücksichtigen nur Spiele mit allen vier Ständen.</p>
     ${analyseTabelle(["Stichtag","Abdeckung","Ø Punkte","Log-Loss"],rows)}</details>`;
+}
+
+function pruefstand(q, bt, liga) {
+  const x = bt?.exaktvergleich?.[liga];
+  const status = bt?.weitere_ml?.status || {};
+  const fehlt = ["catboost","xgboost","ensemble_50_50"].filter(k=>status[k]!=="historisch_getestet");
+  const markt = q?.naechste72 ? `${q.markt72} von ${q.naechste72} Spielen mit Marktquoten` : "Keine angesetzten Partien";
+  return `<details><summary>Datenprüfung und exakte Ergebnisse</summary>
+    ${q?.naechste72!=null ? `<p>Nächste 72 Stunden · ${markt}</p>
+    <p>xG in dieser Saison · ${q.xg} von ${q.gespielt} abgeschlossenen Partien</p>` : ""}
+    <p>${fehlt.length ? "Noch kein vollständiger Test für "+fehlt.map(esc).join(", ") : "CatBoost, XGBoost und Ensemble historisch getestet"}</p>
+    ${x ? `<p>Häufigster Spielstand auf ${x.n} Testspielen. Gewicht des dynamischen Modells aus ${x.training} früheren Partien · ${pct(x.gewicht)}. Kleinerer Log-Loss ist besser.</p>
+    ${analyseTabelle(["Ergebnismodell","Exakt","Log-Loss"],[["Basis",x.basis],["Mischung",x.mischung]].map(([name,v])=>[name,pct(v.treffer/x.n,2),zahl(v.logloss,4)]))}` : ""}
+    <p>Der Vergleich bewertet die gesamte Torverteilung. Die offiziellen Tipps bleiben unverändert.</p></details>`;
 }

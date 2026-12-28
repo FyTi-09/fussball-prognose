@@ -13,7 +13,7 @@ class Chancen:
         self.profile = {}
         self.basis = {}
         for s in spiele:
-            if not s.gespielt or s.id not in daten or s.liga not in ("bl1", "bl2"):
+            if not s.gespielt or s.id not in daten or s.liga not in ("bl1", "bl2", "bl3"):
                 continue
             alter = zeit - s.anstoss
             if timedelta(hours=3) <= alter <= timedelta(days=365):
@@ -65,7 +65,7 @@ def vergleich(spiele, daten, saison):
     from .modell import tendenz
     from .vorhersage import waehle_kicktipp
 
-    zeilen = {liga: {"xg120": [], "chancen_v1": []} for liga in ("bl1", "bl2")}
+    zeilen = {liga: {"xg120": [], "chancen_v1": []} for liga in ("bl1", "bl2", "bl3")}
     differenzen = defaultdict(list)
     for block in _bloecke([s for s in spiele if s.gespielt and s.saison == saison and s.liga in zeilen]):
         zeit = min(s.anstoss for s in block) - timedelta(hours=24)

@@ -109,6 +109,25 @@ def lade(bestand, nun=None):
             s = ids.get(str((f.get("fixture") or {}).get("id")))
             if s:
                 erfasse(s, f)
+    # Nach den Live-Abfragen höchstens eine Sammelabfrage je Lauf.
+    # Vorab zugeordnete IDs verwenden und das vorhandene Tagesbudget teilen.
+    fertig = {}
+    for s in bestand.spiele:
+        alt = spiele.get(str(s.id), {})
+        if (s.gespielt and alt.get("anbieter_id") and not alt.get("endwerte")
+                and timedelta(hours=3) <= nun - s.anstoss <= timedelta(days=2)
+                and alt.get("xg_tag") != tag):
+            fertig[str(alt["anbieter_id"])] = s
+    if fertig and budget["abrufe"] < 12:
+        for f in hole({"ids": "-".join(list(fertig)[:20])}):
+            s = fertig.get(str((f.get("fixture") or {}).get("id")))
+            if s is None:
+                continue
+            alt = spiele[str(s.id)]
+            alt["xg_tag"] = tag
+            werte = endwerte(s, f, datetime.now(timezone.utc))
+            if werte:
+                alt["endwerte"] = werte
     DATEI.parent.mkdir(parents=True, exist_ok=True)
     tmp = DATEI.with_suffix(".tmp")
     tmp.write_text(json.dumps(speicher, ensure_ascii=False), encoding="utf-8")
@@ -132,3 +151,39 @@ def live_xg(f):
     ids = [(f["teams"].get(k) or {}).get("id") for k in ("home", "away")]
     if len(set(ids)) == 2 and all(i in werte for i in ids):
         return [werte[i] for i in ids]
+
+
+def endwerte(s, f, zeit):
+    """xG erst nach Spielende und bei übereinstimmenden Ergebnissen sichern."""
+    fixture = f.get("fixture") or {}
+    if not s.gespielt or (fixture.get("status") or {}).get("short") != "FT":
+        return None
+    tore = f.get("goals") or {}
+    if (tore.get("home"), tore.get("away")) != (s.tore_heim, s.tore_gast):
+        return None
+    try:
+        start = datetime.fromisoformat(fixture["date"])
+        if abs(start - s.anstoss) >= timedelta(hours=1) or zeit <= s.anstoss:
+            return None
+        werte = live_xg(f)
+    except (KeyError, ValueError, TypeError, AttributeError):
+        return None
+    if werte and max(werte) <= 15:
+        return {"stand": zeit.isoformat(), "anstoss": s.anstoss.isoformat(),
+                "teams": [s.heim_id, s.gast_id], "erg": [s.tore_heim, s.tore_gast], "xg": werte}
+
+
+def bestaetigte_xg(bestand, cache, nun):
+    aus = {}
+    for s in bestand.spiele:
+        e = cache.get(str(s.id), {}).get("endwerte")
+        if not e or not s.gespielt or e.get("anstoss") != s.anstoss.isoformat():
+            continue
+        try:
+            if (e["teams"] == [s.heim_id, s.gast_id] and e["erg"] == [s.tore_heim, s.tore_gast]
+                    and s.anstoss < datetime.fromisoformat(e["stand"]) <= nun
+                    and len(e["xg"]) == 2 and all(0 <= v <= 15 for v in e["xg"])):
+                aus[s.id] = tuple(e["xg"])
+        except (ValueError, KeyError, TypeError):
+            continue
+    return aus

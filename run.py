@@ -98,7 +98,11 @@ def main() -> int:
     saison_spiele = [s for s in bestand.spiele if s.saison == config.AKTUELLE_SAISON]
     prognosen = {}
     matrizen = {}
-    labor_modelle = labor.modelle(bestand, nun, xg.lade(bestand))
+    aufstellung_daten = aufstellungen.lade(bestand, nun)
+    nun = daten.jetzt()
+    zusatz = aufstellungen.bestaetigte_xg(bestand, aufstellung_daten, nun)
+    chancen_daten = {**zusatz, **xg.lade(bestand)}
+    labor_modelle = labor.modelle(bestand, nun, chancen_daten)
     lernstand=adaptiv.lernstand(bestand,archiv.lade(),nun)
     for s in saison_spiele:
         if s.gespielt:
@@ -119,7 +123,6 @@ def main() -> int:
 
     print("5) Verletzungen (API-Football, optional) …")
     ausfaelle = verletzungen.lade(bestand)
-    aufstellung_daten = aufstellungen.lade(bestand, nun)
 
     print("6) KI-Teil …")
     if args.ohne_ki:
@@ -150,6 +153,12 @@ def main() -> int:
     arch = archiv.aktualisiere(bestand, prognosen, ki_daten)
     auswertung = archiv.auswertung(bestand, arch)
     auswertung["datenstatus"] = labor.datenstatus(bestand,prognosen,aufstellung_daten,ki_daten,daten.jetzt())
+    for liga, status in auswertung["datenstatus"].items():
+        aktuell = [s for s in saison_spiele if s.liga == liga]
+        fertig = [s for s in aktuell if s.gespielt]
+        bald = [s for s in aktuell if not s.gespielt and 0 < (s.anstoss-nun).total_seconds() <= 72*3600]
+        status.update(gespielt=len(fertig), xg=sum(s.id in chancen_daten for s in fertig),
+                      naechste72=len(bald), markt72=sum(bool(prognosen.get(s.id, {}).get("p_markt")) for s in bald))
     auswertung["adaptiv"]=adaptiv.bericht(lernstand)
     auswertung["personal"]=personal_info
     schreibe("trefferquote.json", auswertung)

@@ -95,3 +95,20 @@ def vergleiche_weitere(datensaetze,name,optimierung,test):
         aus["modelle"][typ]={l:kennzahlen(v) for l,v in z.items() if v}
         aus["status"][typ]="historisch_getestet"
     return aus
+
+
+def pruefe_installation():
+    """Prüft auch Fit und Wahrscheinlichkeiten der sklearn-Schnittstellen."""
+    from catboost import CatBoostClassifier
+    from xgboost import XGBClassifier
+    x = np.arange(60).reshape(30, 2)
+    y = np.arange(30) % 3
+    for clf in (CatBoostClassifier(iterations=2, verbose=False, allow_writing_files=False, thread_count=1),
+                XGBClassifier(n_estimators=2, n_jobs=1)):
+        p = clf.fit(x, y).predict_proba(x[:3])
+        if p.shape != (3, 3) or not np.allclose(p.sum(axis=1), 1):
+            raise RuntimeError(f"Ungültige Testprognose von {type(clf).__name__}")
+
+
+if __name__ == "__main__":
+    pruefe_installation()

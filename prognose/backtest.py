@@ -329,6 +329,7 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
         "weitere_ml":weitere_ml,
         "chancen_test": chancen_test,
         "tippwahl":optimierte_tipps,
+        "exaktvergleich": tippwahl.exaktvergleich(datensaetze, beste, optimierungs_saisons, test_saison),
         "marktphasen":phasen,
         "stand": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "saisons": [test_saison],

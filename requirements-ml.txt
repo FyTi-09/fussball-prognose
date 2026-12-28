@@ -1,3 +1,5 @@
-# Optionale Forschungsmodelle, kein Zwang für den produktiven Tipp.
-catboost>=1.2.8,<2
-xgboost>=3,<4
+# XGBClassifier benötigt scikit-learn. Ubuntu-Runner rechnen ausschließlich auf der CPU.
+scikit-learn==1.8.0
+catboost==1.2.10
+xgboost-cpu==3.5.0 ; sys_platform == "linux" and platform_machine == "x86_64"
+xgboost==3.5.0 ; sys_platform != "linux" or platform_machine != "x86_64"

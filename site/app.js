@@ -68,7 +68,7 @@ function liveWahrscheinlichkeit(sp) {
   const t = [0, 0, 0];
   m.forEach((z, i) => z.forEach((v, j) => { t[tendenz(sp.erg[0] + i, sp.erg[1] + j)] += v; }));
   const beob = frischerStand(sp);
-  return { p:t, minute, minutenquelle:beob ? "beobachtet" : "geschätzt", rot:beob?.rot };
+  return { p:minute >= 90 ? null : t, minute, minutenquelle:beob ? "beobachtet" : "geschätzt", rot:beob?.rot };
 }
 function istLiveFenster(sp) {
   const start = new Date(sp.anstoss).getTime();
@@ -120,7 +120,7 @@ async function liveAktualisieren() {
       sp.live = !beendet && erg != null && istLiveFenster(sp);
       if (sp.live) {
         const lw = liveWahrscheinlichkeit(sp);
-        if (lw) (ZUSTAND.liveVerlauf[sp.id] ||= []).push({ min: lw.minute, p: lw.p });
+        if (lw?.p) (ZUSTAND.liveVerlauf[sp.id] ||= []).push({ min: lw.minute, p: lw.p });
       }
     }
   }
@@ -383,7 +383,7 @@ function spielKarte(sp) {
   let unten = "";
   if (live) {
     const bt = besterTipp(sp, ladeRegel());
-    unten += balken(live.p) + `<div class="tipp" style="margin-top:6px">Vor dem Spiel: Heimsieg ${pct(bt.p[0])} · Tipp <b>${bt.tipp[0]}:${bt.tipp[1]}</b></div>`;
+    unten += (live.p ? balken(live.p) : "<p>Abpfiff noch offen. Für die Nachspielzeit fehlt eine verlässliche Restzeit.</p>") + `<div class="tipp" style="margin-top:6px">Vor dem Spiel: Heimsieg ${pct(bt.p[0])} · Tipp <b>${bt.tipp[0]}:${bt.tipp[1]}</b></div>`;
   } else if (p && !sp.beendet) {
     const bt = besterTipp(sp, ladeRegel());
     unten += balken(bt.p) + `<div class="tipp" style="margin-top:6px">Tipp <b class="tipp-gross">${bt.tipp[0]}:${bt.tipp[1]}</b> ${quelleMarke(bt)}
@@ -544,6 +544,7 @@ function laborHtml(d) {
   const zeilen=Object.entries(l).sort((a,b)=>b[1].n-a[1].n||((b[1].delta_punkte||0)-(a[1].delta_punkte||0)));
   const namen={168:"7 Tage",72:"72 Std.",48:"48 Std.",24:"24 Std.",6:"6 Std.",1:"1 Std."};
   return `<div class="card audit-panel"><h4>Datenabdeckung · kommende Spiele</h4>${q?`<div class="audit-grid">${[["Marktquoten",q.markt],["Quoten mit Abrufzeit",q.markt_mit_abrufzeit],["Torquoten (Über/Unter 2,5)",q.tor_markt??0],["Handicap-Quoten",q.handicap??0],["Startelf vor Anpfiff",q.aufstellung_vor_anpfiff],["KI-Analyse",q.ki_vor_anpfiff]].map(([n,v])=>`<div><span class="small muted">${n}</span><strong>${v} / ${q.offen}</strong></div>`).join("")}</div>`:"<p>Noch keine aktuellen Qualitätsdaten.</p>"}<p class="small muted">Aufstellungen und KI sind erst kurz vor Spielbeginn zu erwarten; fehlende Werte werden nicht erfunden.</p>
+  ${pruefstand(q,ZUSTAND.backtest,d.liga)}
   ${marktZeiten(st?.marktvergleich)}
   ${chancenLabor(ZUSTAND.backtest?.chancen_test?.[d.liga])}
   <h4>Gespeicherte Kicktipp-Stichtage</h4>${st?`<div class="tabelle-wrap"><table class="t"><thead><tr><th>Zeitpunkt</th><th>Spiele</th><th>Ø Punkte</th></tr></thead><tbody>${Object.entries(namen).sort((a,b)=>+b[0]-+a[0]).map(([h,n])=>`<tr><td>${n}</td><td>${st.fenster[h]?.n||0} / ${st.n}</td><td>${zahl(st.fenster[h]?.punkte_schnitt,3)}</td></tr>`).join("")}</tbody></table></div><p class="small">72/24h auf denselben Spielen: ${st.n_paare_72_24} Paare.</p>`:"<p>Keine Stichtagsdaten.</p>"}
