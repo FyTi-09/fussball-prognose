@@ -6,7 +6,7 @@ sagt dann die Spiele dieser Woche voraus – genau wie im echten Betrieb.
 Gleichzeitig entscheidet der Test, welche Einflüsse wirklich helfen:
 * Einflüsse (Ruhetage, Motivation, Form, Elo, Heimstärke, Auf-/Absteiger) werden
   schrittweise ausgewählt: Runde für Runde kommt der Einfluss dazu, der die
-  Prognosen am meisten verbessert – solange die Verbesserung kein Zufall ist.
+  Prognosen am meisten verbessert – bis zur Mindestverbesserung (kein Signifikanztest).
 * Für die Buchmacherquoten wird das beste Mischgewicht gesucht (nur 1./2. BL,
   weil es nur dort kostenlose alte Quoten gibt).
 * Für die Form wird die beste Halbwertszeit gesucht: Wie schnell verlieren alte
@@ -14,6 +14,7 @@ Gleichzeitig entscheidet der Test, welche Einflüsse wirklich helfen:
 Ergebnis: data/einstellungen.json und data/backtest.json (run.py kopiert es auf die Seite)
 """
 from __future__ import annotations
+from .chancen import vergleich as chancenvergleich
 
 import json
 from collections import defaultdict
@@ -113,6 +114,7 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
             modelle["xg120"] = Dynamisch(bestand.spiele, stichtag, 120, xg=xg_daten)
         for s in block:
             matrizen = {name: m.matrix(s) for name, m in modelle.items()}
+            datensaetze[i]["xg_liga"] = bool(xg_daten and s.liga in modelle["xg120"].xg_ligen)
             datensaetze[i]["alternative_matrix"] = matrizen
             datensaetze[i]["alternative"] = {name: tendenz(m) for name,m in matrizen.items()}
             i += 1
@@ -235,8 +237,8 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
         modellvergleich[liga] = {"dixon_coles": kennzahlen(eintraege(beste, filter_fn=f_test))}
         kandidaten = []
         for name in alternative_namen:
-            if name == "xg120" and liga not in ("bl1", "bl2"):
-                continue  # keine xG-Daten der 3. Liga
+            if name == "xg120" and not all(d["xg_liga"] for d in datensaetze if f_test(d)):
+                continue  # keine durchgängige xG-Historie in dieser Liga
             for w in (0.25, 0.5, 1.0):
                 ein = {liga: {"modell": name, "gewicht": w}}
                 score = kennzahlen(eintraege(beste, filter_fn=f_opt, ensemble=ein))
@@ -253,6 +255,8 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
         modellvergleich[liga]['lightgbm'] = score
 
     weitere_ml=ml.vergleiche_weitere(datensaetze,beste,optimierung,test)
+
+    chancen_test = chancenvergleich(bestand.spiele, xg_daten, test_saison) if xg_daten else {}
 
     # Gewichte nach Halbwertszeitwahl auf Optimierungsdaten neu bewerten.
     erlaubt = [w for w in GEWICHTE if w <= config.MAX_QUOTEN_GEWICHT]
@@ -323,6 +327,7 @@ def lauf(bestand: Datenbestand, markt: dict, ausgabe: bool = True, xg_daten: dic
     ergebnis = {
         "validierung_version":config.VALIDIERUNG_VERSION,
         "weitere_ml":weitere_ml,
+        "chancen_test": chancen_test,
         "tippwahl":optimierte_tipps,
         "marktphasen":phasen,
         "stand": datetime.now(timezone.utc).isoformat(timespec="minutes"),

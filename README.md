@@ -159,3 +159,28 @@ Fester Vergleichssatz (Basis, dynamisch90, hierarchie150, bivariat10), je Liga u
 Das Personalmodell lernt regularisierte Poisson-Offsets aus tatsächlich vor Anpfiff archivierten Startelf-Daten und Basisraten. Spieler, Trainer, Formation und vorhandener Schiedsrichter sind Merkmale; mindestens 200 Spiele, mindestens acht Beobachtungen je Merkmal und begrenzte Anpassungen. Keine kausalen Spielerwerte, keine rückwirkend erfundenen Aufstellungen. CatBoost/XGBoost werden optional installiert und auf identischen marktfreien historischen Merkmalen getestet; Ausfälle werden im Qualitätsmonitor ausgewiesen. Keine automatische Produktivfreigabe. Transferregister, Wetterdaten, tatsächliche Teilnehmer-Ranglisten und vollständige Live-Ereignisdaten bleiben externe Datenabhängigkeiten.
 
 Ergänzend: Vorab festgelegte Freigabeprüfung für adaptiv_v1 ab 28.12.2026 UTC, zwei Phasen mit fester Grenze nach 180 Tagen, jeweils 150 Spiele und 20 Kalenderwochen, konservative Wochen-Cluster-Untergrenze. Das Ergebnis ist ein Prüfhinweis, kein automatischer Modellwechsel. Beobachtete Trainerwechsel werden angezeigt; Live-Minutenquelle und verfügbare Kartenereignisse werden ausgewiesen, ohne ungetestete Kartenkorrektur. Lokaler Ein-Spiel-Duellrechner mit manuell eingegebenem Rivalentipp und Rückstand (Überholchance plus halbe Gleichstandschance). Keine Teilnehmerdaten werden übertragen; keine vollständige Ranglistenoptimierung.
+
+## 4.7 · Vergleich und Szenarien
+
+- **Tabelle → Prognose → Saison-Simulator** übernimmt mehrere Ergebnisse lokal. Eine erneute Eingabe ersetzt das Ergebnis derselben Partie. Die übrigen Spiele werden 10.000-mal simuliert. Die veröffentlichte Prognose bleibt unverändert. Bei einem Ansichtswechsel gehen Eingaben verloren.
+- **Analyse → Mannschaften** vergleicht zwei Teams. Die gewichteten xG- und xGA-Mittel stammen aus dem 11footy-Cache (CC BY-NC 4.0). Das experimentelle Modell schätzt Angriff und Abwehr gemeinsam per Ridge-Regression mit getrennten Heim- und Gastmittelwerten. Mindestumfang sind sechs Spiele und drei zeitgewichtete Spiele im letzten Jahr.
+- **Spieldetails** zeigen gespeicherte Rechenläufe und echte Stichtage. Jeder verfügbare Datenbereich zählt 25 Prozentpunkte. Der Index misst weder Aktualität noch Prognosegenauigkeit.
+- **Live-Rechner** verwendet bei passender Spielminute und passendem Ergebnis gemeldete Karten und xG, sofern die Fixture-Antwort sie enthält. Die Restzeit kann manuell korrigiert werden. Der Rechner gewichtet die bedingte Resttorverteilung neu. Die Faktoren bleiben zwischen 0,25 und 3. Es gibt keine automatische taktische Erkennung oder garantierte Nachspielzeit.
+- **Analyse** vergleicht den Standardtipp je Alternative auf identischen Spielen. Der strenge Marktvergleich benötigt bei 72, 24, 6 und 1 Stunde jeweils einen dokumentierten Abruf spätestens zum gespeicherten Stand und passende Wahrscheinlichkeiten. Historische CSV-Quoten allein erfüllen diese Bedingung nicht.
+- Neue KI-Meldungen erfordern eine wortgleiche Schlagzeile mit passender Teamzuordnung. Eine inhaltliche Überprüfung von Originalartikeln und frei generierten Vorschauen steht aus.
+
+### Testbericht für die Saison 2025/26
+
+Optimierung auf 2023/24 und 2024/25. Der erneute historische Lauf über 992 Spiele ergab 1,370 Punkte je Spiel für die Endprognose, 1,380 für das Tippcenter und 1,226 für den festen Heimtipp 2:1. Die Testsaison ist bereits bekannt. Die Ergebnisse eignen sich zur Kontrolle, eine unabhängige Bestätigung steht aus.
+
+| Liga | Spiele | Tippcenter | CatBoost | XGBoost | Ensemble 50/50 |
+|---|---:|---:|---:|---:|---:|
+| Bundesliga | 306 | 1,415 | 1,425 | 1,353 | 1,376 |
+| 2. Bundesliga | 306 | 1,408 | 1,255 | 1,229 | 1,239 |
+| 3. Liga | 380 | 1,329 | 1,329 | 1,295 | 1,316 |
+
+Die ML-Varianten arbeiten ohne Marktquoten. Das Tippcenter nutzt verfügbare Quoten. Der Vergleich beschreibt die Leistung des jeweiligen Gesamtsystems.
+
+Der zusätzliche xG-Wochenvergleich umfasst 294 gemeinsame Bundesliga-Partien in 33 Wochenblöcken. Gegenüber xG120 steigen die Punkte von 1,429 auf 1,469. Das näherungsweise 95%-Intervall der Differenz mit Wochenclustern beträgt −0,0265 bis +0,1082. Der Log-Loss steigt von 0,9799 auf 0,9826. Im Cache fehlen für die 2. Bundesliga passende historische Werte. Eine Freigabe lässt sich daraus nicht ableiten.
+
+Der nächste reguläre Lauf aktualisiert die Auswertung auf Version 8.

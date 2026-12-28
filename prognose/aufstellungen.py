@@ -72,6 +72,7 @@ def lade(bestand, nun=None):
                     rolle="heim" if tid==eintrag["heim_anbieter_id"] else "gast" if tid==eintrag["gast_anbieter_id"] else None
                     if rolle:rot[rolle]+=1
             eintrag["live"] = {"minute": status["elapsed"], "status": status["short"], "stand": abruf.isoformat(),
+                               "extra": status.get("extra"), "xg": live_xg(f),
                                "erg":[tore.get("home"),tore.get("away")], "rot":rot if isinstance(ereignisse,list) else None}
         auf = {}
         for l in f.get("lineups") or []:
@@ -113,3 +114,21 @@ def lade(bestand, nun=None):
     tmp.write_text(json.dumps(speicher, ensure_ascii=False), encoding="utf-8")
     tmp.replace(DATEI)
     return spiele
+
+
+def live_xg(f):
+    """Nur vollständige Paare aus derselben Fixture-Antwort."""
+    werte = {}
+    for team in f.get("statistics") or []:
+        tid = (team.get("team") or {}).get("id")
+        for stat in team.get("statistics") or []:
+            if tid and stat.get("type") == "expected_goals":
+                try:
+                    wert = float(stat.get("value"))
+                except (ValueError, TypeError):
+                    continue
+                if 0 <= wert <= 30:
+                    werte[tid] = wert
+    ids = [(f["teams"].get(k) or {}).get("id") for k in ("home", "away")]
+    if len(set(ids)) == 2 and all(i in werte for i in ids):
+        return [werte[i] for i in ids]

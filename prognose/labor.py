@@ -9,6 +9,7 @@ from datetime import datetime
 import numpy as np
 from . import config, mehrmarkt, adaptiv
 from .alternativ import Dynamisch
+from .chancen import Chancen
 from .hierarchie import Hierarchie
 from .bewertung import kennzahlen, kicktipp_punkte
 from .modell import ergebnis_matrix, tendenz
@@ -112,9 +113,11 @@ def kandidaten(p, spiel, modelle, lern=None):
             matrizen[name+"_markt"]=mm
     for name, modell in modelle.items():
         # xG nur bei tatsächlichen Daten in der Liga, keine falsche Bezeichnung.
-        if name == "xg120" and spiel.liga not in ("bl1", "bl2"):
+        if name == "xg120" and spiel.liga not in modell.xg_ligen:
             continue
         alt = modell.matrix(spiel)
+        if alt is None:
+            continue
         if name=="dynamisch90":
             familien.append(alt)
         for w in (0.5, 1.0):
@@ -144,6 +147,7 @@ def modelle(bestand, nun, xg):
     aus = {f"dynamisch{h}": Dynamisch(bestand.spiele, nun, h) for h in (90, 180)}
     aus["hierarchie150"] = Hierarchie(bestand.spiele,nun,150)
     if xg:
+        aus["chancen_v1"] = Chancen(bestand.spiele, nun, xg)
         kandidat = Dynamisch(bestand.spiele, nun, 120, xg=xg)
         if kandidat.xg_n:
             aus["xg120"] = kandidat

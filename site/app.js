@@ -67,9 +67,8 @@ function liveWahrscheinlichkeit(sp) {
   const m = liveMatrix(p, sp.erg, minute);
   const t = [0, 0, 0];
   m.forEach((z, i) => z.forEach((v, j) => { t[tendenz(sp.erg[0] + i, sp.erg[1] + j)] += v; }));
-  const beob=sp.live_beobachtet;
-  const alter=beob?(Date.now()-new Date(beob.stand).getTime())/60000:Infinity;
-  return { p: t, minute, minutenquelle:alter>=0&&alter<=2?"beobachtet":"geschätzt", rot:alter>=0&&alter<=2&&beob?.erg?.join(":")===sp.erg.join(":")?beob.rot:null };
+  const beob = frischerStand(sp);
+  return { p:t, minute, minutenquelle:beob ? "beobachtet" : "geschätzt", rot:beob?.rot };
 }
 function istLiveFenster(sp) {
   const start = new Date(sp.anstoss).getTime();
@@ -196,8 +195,8 @@ function kiBox(ki, sp) {
   if (!ki) return "";
   const infos = (ki.infos || []).map((i) => {
     const wer = i.team === "heim" ? team(sp.heim).kurz : i.team === "gast" ? team(sp.gast).kurz : "";
-    const quellen = (i.quellen || []).map((q) => `<a class="quelle" href="${esc(sicherUrl(q.link))}" target="_blank" rel="noopener noreferrer nofollow" title="${esc(q.titel)}">${esc(q.quelle || "Quelle")}</a>`).join(", ");
-    return `<li>${wer ? `<b>${esc(wer)}:</b> ` : ""}${esc(i.text)} <span class="muted">(${quellen})</span></li>`;
+    const quellen = (i.quellen || []).map((q) => `<a class="quelle" href="${esc(sicherUrl(q.link))}" target="_blank" rel="noopener noreferrer nofollow" title="${esc(q.titel)}">${esc(q.quelle || "Quelle")}${q.datum ? " · "+esc(datum(q.datum)) : ""}</a>`).join(", ");
+    return `<li>${wer ? `<b>${esc(wer)}:</b> ` : ""}${esc(i.text)} <span class="muted">(Schlagzeilen, Inhalt ungeprüft · ${quellen})</span></li>`;
   }).join("");
   return `<div class="ki-box"><h4>KI-Einschätzung <span class="badge">${esc(ki.anbieter || "KI")}</span></h4>
     ${ki.vorschau ? `<div>${esc(ki.vorschau)}</div>` : ""}
@@ -373,7 +372,7 @@ function spielKarte(sp) {
   const vorher = sp.prognose_vorher;
   const live = sp.live ? liveWahrscheinlichkeit(sp) : null;
   let badges = "";
-  if (sp.live) badges += `<span class="badge live">Live ${sp.live_beobachtet && Math.abs(Date.now()-new Date(sp.live_beobachtet.stand).getTime()) <= 120000 ? "" : "~"}${Math.round(live?.minute ?? 0)}'</span>`;
+  if (sp.live) badges += `<span class="badge live">Live ${frischerStand(sp) ? "" : "~"}${Math.round(live?.minute ?? 0)}'</span>`;
   else if (sp.beendet) badges += `<span class="badge">Beendet</span>`;
   if (sp.ki) badges += ` <span class="badge">KI</span>`;
   let mitte;
@@ -408,7 +407,7 @@ function spielKarte(sp) {
     const a=sp.aufstellung;
     teile.push(`<div><h4>Aufstellung (API-Football)</h4><div class="small muted">Abgerufen ${esc(datum(a.stand))}; noch kein Einfluss auf die Modellprozente.</div><div class="zwei-spalten">${[ ['heim',h], ['gast',g] ].map(([rolle,t])=>{const x=a.teams[rolle];return x?`<div><b>${esc(t.kurz)} · ${esc(x.formation || '–')}</b><ol>${x.spieler.map(p=>`<li>${esc(p.name || '–')} · ${esc(p.position || '–')}</li>`).join('')}</ol></div>`:'';}).join('')}</div></div>`);
   }
-  if(live)teile.push(`<div><h4>Live-Datenqualität</h4><p>Spielminute: ${Math.round(live.minute)} (${esc(live.minutenquelle)}). ${live.rot?`Gemeldete rote Karten: ${live.rot.heim} / ${live.rot.gast}.`:"Keine zeitlich passende Kartenmeldung."}</p><p class="small muted">Karten werden angezeigt, aber noch nicht als validierter Einfluss auf Resttore gerechnet. Spielzeit kann in der Nachspielzeit abweichen.</p></div>`);
+  if(live)teile.push(`<div><h4>Live-Datenqualität</h4><p>Spielminute: ${Math.round(live.minute)} (${esc(live.minutenquelle)}). ${live.rot?`Gemeldete rote Karten: ${live.rot.heim} / ${live.rot.gast}.`:"Keine zeitlich passende Kartenmeldung."}</p><p class="small muted">Karten werden angezeigt, aber noch nicht als validierter Einfluss auf Resttore gerechnet. Spielzeit kann in der Nachspielzeit abweichen.</p>${liveVersuch(sp,live)}</div>`);
   if (live && ZUSTAND.liveVerlauf[sp.id]?.length > 1) {
     teile.push(`<div><h4>Verlauf der Siegchancen (seit Öffnen der Seite)</h4>${sparkline(ZUSTAND.liveVerlauf[sp.id])}</div>`);
   }
@@ -460,6 +459,7 @@ function spielKarte(sp) {
   if (ausf.length) {
     teile.push(`<div><h4>Ausfälle (API-Football)</h4>${ausf.map(([t]) => `<div><b>${esc(t.kurz)}:</b> ${t.ausfaelle.map((a) => `${esc(a.name)}${a.grund ? ` (${esc(a.grund)})` : ""}`).join(", ")}</div>`).join("")}</div>`);
   }
+  teile.push(spielAnalyse(sp));
   if (sp.ki) teile.push(kiBox(sp.ki, sp));
 
   const offen = ZUSTAND.offen.has(sp.id) ? " open" : "";
@@ -544,6 +544,8 @@ function laborHtml(d) {
   const zeilen=Object.entries(l).sort((a,b)=>b[1].n-a[1].n||((b[1].delta_punkte||0)-(a[1].delta_punkte||0)));
   const namen={168:"7 Tage",72:"72 Std.",48:"48 Std.",24:"24 Std.",6:"6 Std.",1:"1 Std."};
   return `<div class="card audit-panel"><h4>Datenabdeckung · kommende Spiele</h4>${q?`<div class="audit-grid">${[["Marktquoten",q.markt],["Quoten mit Abrufzeit",q.markt_mit_abrufzeit],["Torquoten (Über/Unter 2,5)",q.tor_markt??0],["Handicap-Quoten",q.handicap??0],["Startelf vor Anpfiff",q.aufstellung_vor_anpfiff],["KI-Analyse",q.ki_vor_anpfiff]].map(([n,v])=>`<div><span class="small muted">${n}</span><strong>${v} / ${q.offen}</strong></div>`).join("")}</div>`:"<p>Noch keine aktuellen Qualitätsdaten.</p>"}<p class="small muted">Aufstellungen und KI sind erst kurz vor Spielbeginn zu erwarten; fehlende Werte werden nicht erfunden.</p>
+  ${marktZeiten(st?.marktvergleich)}
+  ${chancenLabor(ZUSTAND.backtest?.chancen_test?.[d.liga])}
   <h4>Gespeicherte Kicktipp-Stichtage</h4>${st?`<div class="tabelle-wrap"><table class="t"><thead><tr><th>Zeitpunkt</th><th>Spiele</th><th>Ø Punkte</th></tr></thead><tbody>${Object.entries(namen).sort((a,b)=>+b[0]-+a[0]).map(([h,n])=>`<tr><td>${n}</td><td>${st.fenster[h]?.n||0} / ${st.n}</td><td>${zahl(st.fenster[h]?.punkte_schnitt,3)}</td></tr>`).join("")}</tbody></table></div><p class="small">72/24h auf denselben Spielen: ${st.n_paare_72_24} Paare.</p>`:"<p>Keine Stichtagsdaten.</p>"}
   <details><summary>Modellfreigabe · unabhängige Folgeprüfung</summary><p class="small muted">Vorab festgelegter adaptiver Kandidat, zwei zeitlich getrennte Phasen, jeweils mindestens 150 Spiele und 20 Wochen, positiver Punktevorteil mit konservativer Wochen-Untergrenze. Kein automatischer Wechsel.</p>${freigabe?`<p><b>${esc(freigabe.status)}</b></p><p>Phasengrenze: ${esc(datum(freigabe.grenze))}</p><div class="tabelle-wrap"><table class="t"><thead><tr><th>Phase</th><th>n</th><th>Wochen</th><th>Δ Punkte</th><th>Untergrenze</th></tr></thead><tbody>${[freigabe.phase1,freigabe.phase2].map((v,i)=>`<tr><td>${i+1}</td><td>${v.n}</td><td>${v.wochen}</td><td>${zahl(v.delta,3)}</td><td>${zahl(v.untergrenze,3)}</td></tr>`).join("")}</tbody></table></div>`:"<p>Noch kein Freigabebericht.</p>"}</details>
   <details><summary>Spieler, Trainer und weitere KI-Modelle</summary><p class="small muted">Personalmodell: nur vor Anpfiff beobachtete Startelf und archivierte Basisraten, mindestens 200 Spiele. Keine kausale Spielerbewertung.</p><p>${personal?esc(personal.status)+" · "+personal.n+" Spiele · "+personal.merkmale+" Merkmale":"Noch kein Lernstand"}</p>${ml?Object.entries(ml.status).map(([k,v])=>`<p><b>${esc(k)}</b>: ${esc(v)}${ml.modelle[k]?.[d.liga]?" · "+zahl(ml.modelle[k][d.liga].punkte_schnitt,3)+" Ø Punkte (marktfreier historischer Test)":""}</p>`).join(""):"<p>Noch kein neuer ML-Vergleich.</p>"}</details>
@@ -736,7 +738,7 @@ function zeichneTabelle() {
     <div class="card tabelle-wrap"><table class="t">
       <thead><tr><th>#</th><th class="l">Team</th><th>Sp</th><th>S</th><th>U</th><th>N</th><th>Tore</th><th>Diff</th><th>Pkt</th></tr></thead>
       <tbody>${zeilenJetzt}</tbody></table></div></section>
-    <section data-tabellenpanel="prognose"><div class="abschnitt"><h3>Tabellenprognose ${simLive ? '<span class="badge live">Live</span>' : ""}</h3>
+    <section data-tabellenpanel="prognose"><liga-rechner></liga-rechner><div class="abschnitt"><h3>Tabellenprognose ${simLive ? '<span class="badge live">Live</span>' : ""}</h3>
       <span class="small muted">${simLive ? `Live neu simuliert (${LIVE_SIMULATIONEN.toLocaleString("de")} Durchläufe), ${ZUSTAND.liveStand.toLocaleTimeString("de")}` : `${(d.simulationen || 10000).toLocaleString("de")} simulierte Restsaisons, Stand ${datum(d.stand)}`}</span></div>
     <p class="hinweis">Wahrscheinlichkeit für jede Zone am Saisonende. Rechts die Verteilung über alle Plätze (links = Platz 1); dunkler = wahrscheinlicher.</p>
     <div class="card tabelle-wrap"><table class="t">
@@ -796,7 +798,7 @@ function zeichneTeams() {
       }).join("")}</div>` : ""}
     </section>`;
   }
-  inhalt.innerHTML = `${detail}
+  inhalt.innerHTML = `${detail}<team-duell></team-duell>
     <p class="hinweis">Sortiert nach Elo-Wert (gemeinsame Skala über alle drei Ligen; Bundesliga-Schnitt etwa 1500). Klick auf ein Team für den Verlauf.</p>
     <div class="team-grid">${ids.map((id) => {
       const t = d.teams[id];
@@ -969,7 +971,7 @@ function zeichneTreffer() {
     ${blick || '<div class="card leer">Noch keine Auswertung vorhanden.</div>'}
 
     <div class="abschnitt"><h3>Echte Prognosen</h3><span class="small muted">vor Anpfiff eingefroren</span></div>
-    ${echt ? vergleich(echt) + (letzteHtml ? `<h4 class="mini" style="margin:14px 0 6px">Letzte Spiele</h4>${letzteHtml}` : "")
+    ${echt ? paarvergleich(tq.direktvergleich?.[d.liga]) + (letzteHtml ? `<h4 class="mini" style="margin:14px 0 6px">Letzte Spiele</h4>${letzteHtml}` : "")
       : `<div class="card hinweis-karte">Noch keine abgeschlossenen Spiele mit gespeicherter Prognose. Ab jetzt wird vor jedem Anpfiff festgehalten, was das Tool tippt – hier erscheint dann Spiel für Spiel, was getroffen wurde.</div>`}
 
     <div class="abschnitt"><h3>Prognose-Zeitpunkte</h3><span class="small muted">echte Archivdaten</span></div>

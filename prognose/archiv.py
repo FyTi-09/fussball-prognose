@@ -80,6 +80,8 @@ def aktualisiere(bestand: Datenbestand, prognosen: dict[int, dict], ki: dict[str
             continue
         p = prognosen[s.id]
         alt = archiv.get(str(s.id), {})
+        if (alt.get("anstoss"), alt.get("heim"), alt.get("gast")) != (s.anstoss.isoformat(), s.heim_id, s.gast_id):
+            alt = {}
         varianten = {
             "endprognose": {"p": p["p"], "tipp": p["tipp"]},
             "modell": {"p": p["p_modell"], "tipp": p["tipp_modell"]},
@@ -154,6 +156,13 @@ def auswertung(bestand: Datenbestand, archiv: dict) -> dict:
     erg["gesamt"] = sammle(lambda e: True)
     for liga in config.LIGEN:
         erg["je_liga"][liga] = sammle(lambda e, l=liga: e["liga"] == l)
+    erg["direktvergleich"] = {}
+    for liga in config.LIGEN:
+        gruppe = [(e, s) for e, s in zeilen if s.liga == liga]
+        ref = "tipprunde" if "tipprunde" in erg["je_liga"][liga] else "kicktipp"
+        erg["direktvergleich"][liga] = {
+            name: labor.gepaart(gruppe, name, ref) for name in ("modell", "markt", "ki")
+        }
     # Gleiche Spielmenge für den direkten 72/24h-Vergleich; fehlende Stände
     # bleiben fehlend. Ungepaarte Abdeckung separat ausweisen.
     def stichtage(liga=None):
@@ -195,7 +204,7 @@ def auswertung(bestand: Datenbestand, archiv: dict) -> dict:
             if 72 in werte and 24 in werte:
                 paare.append(werte)
         erg["tipp_stichtage"][liga]={"n":len(gruppe),"fenster":{h:kennzahlen(v) for h,v in fenster.items()},
-            "n_paare_72_24":len(paare),"vergleich_72_24":{str(h):kennzahlen([v[h] for v in paare]) for h in (72,24)}}
+            "marktvergleich": marktvergleich(gruppe), "n_paare_72_24":len(paare),"vergleich_72_24":{str(h):kennzahlen([v[h] for v in paare]) for h in (72,24)}}
     # die letzten Spiele zum Durchsehen
     zeilen.sort(key=lambda x: x[1].anstoss, reverse=True)
     erg["letzte"] = [{
@@ -205,3 +214,65 @@ def auswertung(bestand: Datenbestand, archiv: dict) -> dict:
                   if v in e["varianten"] and e["varianten"][v].get("tipp")},
     } for e, s in zeilen[:120]]
     return erg
+
+
+def verlauf(e, spiel):
+    """Nur beobachtete Endprognosen für diese konkrete Ansetzung."""
+    if (e.get("heim"), e.get("gast")) != (spiel.heim_id, spiel.gast_id):
+        return []
+    if e.get("anstoss") != spiel.anstoss.isoformat():
+        return []
+    result = {}
+
+    def add(snap, h=None):
+        try:
+            zeit = datetime.fromisoformat(snap["zeit"])
+            p = snap["varianten"]["endprognose"]["p"]
+            if zeit < spiel.anstoss and len(p) == 3 and all(0 <= v <= 1 for v in p):
+                result[zeit] = {"stunden": h, "zeit": snap["zeit"], "p": p}
+        except (ValueError, KeyError, TypeError):
+            return
+
+    for snap in e.get("snapshots", {}).values():
+        add(snap)
+    add({"zeit": e.get("gespeichert"), "varianten": e.get("varianten")})
+    for h in HORIZONTE:
+        snap = e.get("stichtage", {}).get(str(h), {})
+        if snapshot_gueltig(snap, spiel.anstoss, h):
+            add(snap, h)
+    return [result[t] for t in sorted(result)]
+
+
+def marktvergleich(gruppe):
+    """Gemeinsame Stichprobe mit belegtem Abruf an allen vier Stichtagen."""
+    zeiten = (72, 24, 6, 1)
+    voll = []
+    abdeckung = {str(h): 0 for h in zeiten}
+    for e, s in gruppe:
+        if (e.get("anstoss"), e.get("heim"), e.get("gast")) != (
+                s.anstoss.isoformat(), s.heim_id, s.gast_id):
+            continue
+        werte = {}
+        for h in zeiten:
+            snap = e.get("stichtage", {}).get(str(h), {})
+            if not snapshot_gueltig(snap, s.anstoss, h):
+                continue
+            info = snap.get("markt_info") or {}
+            v = snap.get("varianten", {}).get("tipprunde", {})
+            if info.get("zeitart") != "abruf" or not v.get("tipp"):
+                continue
+            try:
+                if datetime.fromisoformat(info["stand"]) > datetime.fromisoformat(snap["zeit"]):
+                    continue
+                p = v["p"]
+                if (len(p) != 3 or len(info["p"]) != 3 or not abs(sum(p)-1) < .002
+                        or not all(0 <= a <= 1 and abs(a-b) <= .0001 for a, b in zip(p, info["p"]))):
+                    continue
+            except (TypeError, KeyError, ValueError):
+                continue
+            abdeckung[str(h)] += 1
+            werte[h] = dict(p=p, tipp=v["tipp"], h=s.tore_heim, g=s.tore_gast)
+        if len(werte) == len(zeiten):
+            voll.append(werte)
+    return {"n": len(voll), "abdeckung": abdeckung,
+            "vergleich": {str(h): kennzahlen([w[h] for w in voll]) for h in zeiten}}

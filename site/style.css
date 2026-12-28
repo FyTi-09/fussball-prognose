@@ -542,3 +542,18 @@ footer{font-size:11px;margin-top:32px;color:var(--text-3);border-top:1px solid v
 .audit-panel details{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}.audit-panel summary{cursor:pointer;font-weight:650;color:var(--accent)}.audit-panel h4{margin:14px 0 8px}.audit-panel h4:first-child{margin-top:0}
 
 .diag-punkte{display:grid;gap:12px;margin:12px 0}.diag-punkte>div{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;font-size:13px;border-bottom:1px solid var(--border);padding-bottom:5px}.diag-punkte i{grid-column:1/-1;background:var(--accent);height:5px;border-radius:4px}.diag-punkte>div>span:last-of-type{color:var(--text-3);min-width:45px;text-align:right}
+
+team-duell, liga-rechner { display:block; margin-bottom:1rem }
+:is(team-duell,liga-rechner) :is(input,select,button) {
+  max-width:100%; min-height:44px; margin:4px 2px; padding:6px 10px;
+  font:inherit; border:1px solid currentColor; border-radius:8px;
+}
+liga-rechner input {width:5em}
+:is(team-duell,liga-rechner) .tabelle-wrap {margin-top:12px;overflow-x:auto}
+:is(team-duell,liga-rechner,.score-detail-group) .mehr-inhalt {grid-template-columns:minmax(0,1fr)}
+liga-rechner form.mehr-inhalt {display:block}
+liga-rechner select {max-width:calc(100% - 4px)}
+.live-test fieldset {min-width:0;margin:8px 0;border:1px solid var(--border)}
+.live-test label {display:inline-block;margin:4px}
+.live-test input {width:5em;padding:6px}
+.live-test output {display:block;font-weight:bold;margin-top:8px}

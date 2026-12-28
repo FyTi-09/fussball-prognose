@@ -70,7 +70,11 @@ def main() -> int:
     markt.update(quoten.archiv_vor_anpfiff(bestand, markt, nun, beobachtungen=quoten.BEOBACHTUNGEN))
     print(f"   {len(markt)} Spiele mit Quoten ({len(aktuell)} aktuell über The Odds API)")
 
+    # Ein reiner KI-Lauf darf beim Erststart ohne Backtest arbeiten.
     einst = lade_einstellungen()
+    if args.nur_ki and einst is None:
+        print("Keine Einstellungen vorhanden. KI-Vorschau mit reinem Basismodell.")
+        einst = {"merkmale": [], "quoten_gewicht": 0.0}
     veraltet = (einst is None or einst.get("validierung_version") != config.VALIDIERUNG_VERSION or datetime.fromisoformat(einst["stand"])
                 < nun - timedelta(days=7))
     if (args.backtest or veraltet) and not args.nur_ki:
@@ -176,6 +180,7 @@ def main() -> int:
             verlauf = [v for v in elo_verlauf.get(t, []) if v["saison"] == config.AKTUELLE_SAISON]
             a, d = modell.staerke(t, liga)
             teams[t] = {
+                "chancen": labor_modelle["chancen_v1"].profile.get((liga, t)) if "chancen_v1" in labor_modelle else None,
                 **bestand.teams[t],
                 "elo": round(elo_werte.get(t, 0)),
                 "elo_verlauf": [{"st": v["spieltag"], "elo": v["elo"], "e": v["ergebnis"],
@@ -203,6 +208,7 @@ def main() -> int:
                 eintrag["prognose_vorher"] = arch[str(s.id)]["varianten"]
             if str(s.id) in ki_daten:
                 eintrag["ki"] = ki_daten[str(s.id)]
+            eintrag["verlauf"] = archiv.verlauf(arch.get(str(s.id), {}), s)
             spiele_aus.append(eintrag)
         schreibe(f"{liga}.json", {
             "liga": liga, "name": info["name"], "kurz": info["kurz"],

@@ -65,10 +65,16 @@ function liveMatrix(p, erg, minute) {
     : matrix(p.lam * (1-zeit), p.mu * (1-zeit), 0, n);
 }
 
-function liveMinute(sp) {
+function frischerStand(sp) {
   const beob = sp.live_beobachtet;
   const alter = beob ? (Date.now() - new Date(beob.stand).getTime()) / 60000 : Infinity;
-  if (beob && alter >= 0 && alter <= 2 && Number.isFinite(beob.minute)) {
+  return alter >= 0 && alter <= 2 && Number.isFinite(beob?.minute)
+    && beob.erg?.join(":") === sp.erg?.join(":") ? beob : null;
+}
+
+function liveMinute(sp) {
+  const beob = frischerStand(sp);
+  if (beob) {
     return beob.status==="HT"?45:Math.max(0,Math.min(90,beob.minute));
   }
   const letzte = Math.max(0, ...(sp.tore || []).map(g => Number(g.minute) || 0));
@@ -180,4 +186,21 @@ function simuliere(d) {
     };
   });
   return erg;
+}
+
+// Bedingte Resttorverteilung für frei gewählte Szenarien.
+// Faktor 1 lässt die Ausgangsverteilung unverändert.
+function liveSzenario(p, erg, minute, rest, rot, xg, tempo) {
+  const dauer = minute + rest;
+  const m = liveMatrix(p, erg, dauer ? 90*minute/dauer : 90);
+  const faktoren = [p.lam,p.mu].map((rate,i)=>{
+    const form = xg && rate>0 ? (rate+xg[i])/(rate*(1+minute/90)) : 1;
+    return Math.max(.25, Math.min(3, form * .75**rot[i] * tempo[i]));
+  });
+  const result = [0,0,0];
+  m.forEach((row,i)=>row.forEach((v,j)=>{
+    result[tendenz(erg[0]+i,erg[1]+j)] += v*faktoren[0]**i*faktoren[1]**j;
+  }));
+  const summe = result.reduce((a,b)=>a+b);
+  return result.map(v=>v/summe);
 }

@@ -22,6 +22,7 @@ class Dynamisch:
     def __init__(self, spiele, stichtag, halbwert=120, prior=8.0, xg=None):
         self.prior = prior
         self.xg_n = 0
+        self.xg_ligen = set()
         self.n = 0
         self.ligen = defaultdict(lambda: [0.0, 0.0, 0.0])
         self.teams = defaultdict(lambda: [0.0, 0.0, 0.0, 0.0])
@@ -39,6 +40,7 @@ class Dynamisch:
                 if all(math.isfinite(x) and 0 <= x <= 15 for x in (xh, xg_)):
                     h, g = (h + 2 * xh) / 3, (g + 2 * xg_) / 3
                     self.xg_n += 1
+                    self.xg_ligen.add(s.liga)
             self.n += 1
             werte.append((s, h, g, w))
             l = self.ligen[s.liga]

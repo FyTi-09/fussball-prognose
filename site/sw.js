@@ -1,8 +1,8 @@
 /* Offline-Unterstützung: immer zuerst das Netz (damit Prognosen aktuell sind),
    ohne Verbindung der zuletzt geladene Stand. Nur Dateien dieser Seite. */
 const CACHE_PREFIX = "fussball-prognose-";
-const CACHE = CACHE_PREFIX + "v13";
-const GRUNDGERUEST = ["./", "index.html", "style.css", "live-math.js", "live-worker.js", "app.js", "manifest.webmanifest", "icons/icon-192.png"];
+const CACHE = CACHE_PREFIX + "v14";
+const GRUNDGERUEST = ["./", "index.html", "style.css", "live-math.js", "live-worker.js", "app.js", "analyse.js", "manifest.webmanifest", "icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(GRUNDGERUEST)).then(() => self.skipWaiting()));

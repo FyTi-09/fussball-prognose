@@ -29,7 +29,7 @@ jobs:
           node-version: '22'
       - run: python -m pip install -r requirements-lock.txt pytest==9.2.0
       - run: python -m compileall -q prognose run.py tests
-      - run: node --check site/app.js && node --check site/sw.js && node --check site/live-math.js && node --check site/live-worker.js
+      - run: node --check site/app.js && node --check site/analyse.js && node --check site/sw.js && node --check site/live-math.js && node --check site/live-worker.js
       - run: python -m pytest tests -q
 
   integration:

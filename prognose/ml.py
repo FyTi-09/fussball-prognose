@@ -62,6 +62,7 @@ def vergleiche_weitere(datensaetze,name,optimierung,test):
     x=np.asarray([_merkmale(d,name) for d in train])
     xt=np.asarray([_merkmale(d,name) for d in holdout])
     aus={"status":{},"modelle":{}}
+    prognosen = {}
     for typ in ("catboost","xgboost"):
         try:
             if typ=="catboost":
@@ -78,10 +79,17 @@ def vergleiche_weitere(datensaetze,name,optimierung,test):
         except Exception as exc:
             aus["status"][typ]="fit_fehler_"+type(exc).__name__
             continue
+        pred = np.asarray(pred, dtype=float)
+        if (pred.shape != (len(holdout), 3) or not np.isfinite(pred).all()
+                or (pred < 0).any() or (pred.sum(axis=1) <= 0).any()):
+            aus["status"][typ] = "ungueltige_prognosen"
+            continue
+        prognosen[typ] = pred / pred.sum(axis=1, keepdims=True)
+    if len(prognosen) == 2:
+        prognosen["ensemble_50_50"] = (prognosen["catboost"] + prognosen["xgboost"]) / 2
+    for typ, pred in prognosen.items():
         z={l:[] for l in config.LIGEN}
         for d,p in zip(holdout,pred):
-            if not np.isfinite(p).all() or (p<0).any() or p.sum()<=0:continue
-            p=p/p.sum()
             m=passe_matrix_an(ergebnis_matrix(*d["var"][name]),tuple(p))
             z[d["liga"]].append({"p":list(p),"tipp":list(waehle_kicktipp(m)[0]),"h":d["h"],"g":d["g"]})
         aus["modelle"][typ]={l:kennzahlen(v) for l,v in z.items() if v}

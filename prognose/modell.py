@@ -150,7 +150,7 @@ def anpassen(daten: Trainingsdaten, team_ids: list[int], team_liga: np.ndarray,
         start = np.zeros(n_par)
         start[0] = np.log(max((xh * w).sum() + (xg * w).sum(), 1e-6) / (2 * w.sum()))
         start[o_h:o_h + L] = 0.25
-    erg = minimize(ziel, start, jac=True, method="L-BFGS-B", options={"maxiter": 500})
+    erg = minimize(ziel, start, jac=True, method="L-BFGS-B", bounds=[(-5., 5.)] * n_par, options={"maxiter": 500})
     if not erg.success or not np.isfinite(erg.fun) or not np.all(np.isfinite(erg.x)):
         raise RuntimeError(f"Modelloptimierung fehlgeschlagen: {erg.message}")
     p = erg.x
